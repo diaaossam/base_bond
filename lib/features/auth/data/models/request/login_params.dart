@@ -1,25 +1,25 @@
 class LoginParams {
-  LoginParams({this.phone, this.password, this.deviceToken, this.deviceType});
+  LoginParams({this.email, this.password, this.deviceToken, this.deviceType});
 
   LoginParams.fromJson(dynamic json) {
-    phone = json['phone'];
+    email = json['email'];
     password = json['password'];
     deviceToken = json['device_token'];
     deviceType = json['device_type'];
   }
 
-  String? phone;
+  String? email;
   String? password;
   String? deviceToken;
   String? deviceType;
 
   LoginParams copyWith({
-    String? phone,
+    String? email,
     String? password,
     String? deviceToken,
     String? deviceType,
   }) => LoginParams(
-    phone: phone ?? this.phone,
+    email: email ?? this.email,
     password: password ?? this.password,
     deviceToken: deviceToken ?? this.deviceToken,
     deviceType: deviceType ?? this.deviceType,
@@ -27,9 +27,8 @@ class LoginParams {
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
-   // map['phone'] = phone;
-    map['email'] = "diaaossam@yahoo.com";
-    map['password'] = "123456";
+    map['email'] = email;
+    map['password'] = password;
     map['device_token'] = deviceToken;
     map['device_type'] = deviceType;
     return map;

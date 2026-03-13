@@ -22,8 +22,6 @@ import '../models/request/social_model.dart';
 abstract class AuthRemoteDataSource {
   Future<UserModel> verifyOtp({required OtpParams otpParams});
 
-  Future<Unit> resendOtp({required String phone});
-
   Future<bool> deleteUser();
 
   Future<bool> logOut();
@@ -82,16 +80,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }
 
   @override
-  Future<Unit> resendOtp({required String phone}) async {
-    await dioConsumer
-        .post(EndPoints.resendOtp)
-        .body({'phone': '+20$phone'})
-        .factory((json) => true)
-        .execute();
-    return unit;
-  }
-
-  @override
   Future<UserModel> getUserData() async {
     return await dioConsumer
         .get(EndPoints.profile)
@@ -128,7 +116,10 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<bool> deleteUser() async {
-    return true;
+    return await dioConsumer
+        .deleteRequest(EndPoints.deleteUser)
+        .factory((json) => true)
+        .execute();
   }
 
   @override
@@ -138,7 +129,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       socialModel = await googleAccountLoginService.login();
     }
     if (socialEnum == SocialEnum.apple) {
-      socialModel = await appleAccountLoginService.login();
+      socialModel = await appleAccountLoginService.signIn();
     }
     print(socialModel?.uid);
     final response = await dioConsumer

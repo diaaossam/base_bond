@@ -47,6 +47,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/category.svg
   String get category => 'assets/icons/category.svg';
 
+  /// File path: assets/icons/delete.svg
+  String get delete => 'assets/icons/delete.svg';
+
   /// File path: assets/icons/edit-2.svg
   String get edit2 => 'assets/icons/edit-2.svg';
 
@@ -165,6 +168,7 @@ class $AssetsIconsGen {
     arrowTop,
     camera,
     category,
+    delete,
     edit2,
     egypt,
     email,

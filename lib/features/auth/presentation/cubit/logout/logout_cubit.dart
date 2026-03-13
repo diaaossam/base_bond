@@ -16,4 +16,11 @@ class LogoutCubit extends Cubit<BaseState<bool>> with AsyncHandler<bool> {
       onSuccess: (data) => data,
     );
   }
+
+  Future<void> deleteAccount() async {
+    handleAsync(
+      call: () => authRepositoryImpl.deleteUser(),
+      onSuccess: (data) => data,
+    );
+  }
 }

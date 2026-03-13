@@ -12,6 +12,8 @@ import 'package:bond/features/settings/presentation/widgets/settings_item_design
 import 'package:bond/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 
+import 'dialogs/delete_dialog.dart';
+
 class SettingsListDesign extends StatelessWidget {
   const SettingsListDesign({super.key});
 
@@ -147,6 +149,17 @@ class SettingsListDesign extends StatelessWidget {
               text: context.localizations.language,
               press: () => LanguageDialog.show(context),
               image: Assets.images.languageCircle.path,
+            ),
+            SettingsItemDesign(
+              text: context.localizations.deleteAccount,
+              press: () {
+                if (ApiConfig.isGuest == true) {
+                  SettingsHelper().showGuestDialog(context);
+                  return;
+                }
+                DeleteAccountDialog.show(context);
+              },
+              image: Assets.icons.delete,
             ),
             SettingsItemDesign(
               text: context.localizations.logOut,

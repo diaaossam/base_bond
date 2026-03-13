@@ -172,7 +172,7 @@ class _LogoutDialogState extends State<LogoutDialog>
             builder: (context, child) {
               return CustomPaint(
                 size: Size(90.w, 90.w),
-                painter: _RipplePainter(
+                painter: RipplePainter(
                   animation: _rippleController.value,
                   color: const Color(0xFFef4444),
                 ),
@@ -221,11 +221,11 @@ class _LogoutDialogState extends State<LogoutDialog>
   }
 }
 
-class _RipplePainter extends CustomPainter {
+class RipplePainter extends CustomPainter {
   final double animation;
   final Color color;
 
-  _RipplePainter({required this.animation, required this.color});
+  RipplePainter({required this.animation, required this.color});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -247,7 +247,7 @@ class _RipplePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _RipplePainter oldDelegate) {
+  bool shouldRepaint(covariant RipplePainter oldDelegate) {
     return oldDelegate.animation != animation;
   }
 }

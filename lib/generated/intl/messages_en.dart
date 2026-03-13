@@ -159,9 +159,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "deleiverd": MessageLookupByLibrary.simpleMessage("Delivered"),
     "deleiveryType": MessageLookupByLibrary.simpleMessage("Delivery Method"),
     "delete": MessageLookupByLibrary.simpleMessage("Delete"),
+    "deleteAccount": MessageLookupByLibrary.simpleMessage("Delete Account"),
     "deleteAddress": MessageLookupByLibrary.simpleMessage("Delete Address"),
     "deleteAddressConfirm": MessageLookupByLibrary.simpleMessage(
       "Are you sure you want to delete this address?",
+    ),
+    "deleteBody": MessageLookupByLibrary.simpleMessage(
+      "Are you sure you want to Delete ?",
     ),
     "delivered_desc": MessageLookupByLibrary.simpleMessage(
       "Your order has been delivered successfully",

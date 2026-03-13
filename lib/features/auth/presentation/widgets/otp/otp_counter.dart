@@ -5,22 +5,15 @@ import '../../../../../core/extensions/color_extensions.dart';
 import '../../../../../widgets/main_widget/app_text.dart';
 
 class OtpTimerDesign extends StatefulWidget {
-  final VoidCallback? onFinish;
-  final VoidCallback? onResendTap;
-  final bool canResend;
+  final Function() onFinish;
 
-  const OtpTimerDesign({
-    super.key,
-    this.onFinish,
-    this.onResendTap,
-    this.canResend = false,
-  });
+  const OtpTimerDesign({super.key, required this.onFinish});
 
   @override
-  State<OtpTimerDesign> createState() => OtpTimerDesignState();
+  State<OtpTimerDesign> createState() => _OtpTimerDesignState();
 }
 
-class OtpTimerDesignState extends State<OtpTimerDesign> {
+class _OtpTimerDesignState extends State<OtpTimerDesign> {
   Timer? _timer;
   late int _countdown;
 
@@ -33,14 +26,35 @@ class OtpTimerDesignState extends State<OtpTimerDesign> {
 
   @override
   void dispose() {
-    _timer?.cancel();
+    _timer!.cancel();
     super.dispose();
   }
 
-  void resetTimer() {
-    _timer?.cancel();
-    _countdown = 60;
-    startTimer();
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        AppText(
+          text: context.localizations.dontReceiveCode,
+          color: context.colorScheme.shadow,
+          fontWeight: FontWeight.w500,
+        ),
+        const SizedBox(width: 5),
+        AppText(
+          text: context.localizations.resendCode,
+          color: context.colorScheme.tertiary,
+          fontWeight: FontWeight.w600,
+        ),
+        const SizedBox(width: 5),
+        AppText(
+          text: "($_countdown)",
+          color: context.colorScheme.shadow,
+          fontWeight: FontWeight.w600,
+        ),
+      ],
+    );
   }
 
   void startTimer() {
@@ -49,7 +63,7 @@ class OtpTimerDesignState extends State<OtpTimerDesign> {
       oneSecond,
       (Timer timer) => setState(() {
         if (_countdown < 1) {
-          widget.onFinish?.call();
+          widget.onFinish();
           timer.cancel();
         } else {
           _countdown--;
@@ -58,39 +72,9 @@ class OtpTimerDesignState extends State<OtpTimerDesign> {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final canTap = widget.canResend || _countdown < 1;
-    return GestureDetector(
-      onTap: canTap ? widget.onResendTap : null,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisAlignment: MainAxisAlignment.center,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          AppText(
-            text: context.localizations.dontReceiveCode,
-            color: context.colorScheme.shadow,
-            fontWeight: FontWeight.w500,
-          ),
-          const SizedBox(width: 5),
-          AppText(
-            text: context.localizations.resendCode,
-            color: canTap
-                ? context.colorScheme.tertiary
-                : context.colorScheme.shadow,
-            fontWeight: FontWeight.w600,
-          ),
-          if (_countdown > 0) ...[
-            const SizedBox(width: 5),
-            AppText(
-              text: "($_countdown)",
-              color: context.colorScheme.shadow,
-              fontWeight: FontWeight.w600,
-            ),
-          ],
-        ],
-      ),
-    );
+  void resetTimer() {
+    _timer!.cancel();
+    _countdown = 60;
+    startTimer();
   }
 }

@@ -5,7 +5,7 @@
 		<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
 		<key>CFBundleDisplayName</key>
-		<string>Bond</string>
+	<string>ITI Sales Ecommerce</string>
 		<key>CFBundleExecutable</key>
 		<string>$(EXECUTABLE_NAME)</string>
 		<key>CFBundleIdentifier</key>
@@ -13,7 +13,7 @@
 		<key>CFBundleInfoDictionaryVersion</key>
 		<string>6.0</string>
 		<key>CFBundleName</key>
-		<string>bond</string>
+	<string>ITI Sales Ecommerce</string>
 		<key>CFBundlePackageType</key>
 		<string>APPL</string>
 		<key>CFBundleShortVersionString</key>
@@ -24,6 +24,22 @@
 		<string>$(FLUTTER_BUILD_NUMBER)</string>
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
+
+        <key>GIDClientID</key>
+        <string>61178869974-h7f33cfp328oju4rpi7oretf1u0p3eji.apps.googleusercontent.com</string>
+        <key>CFBundleURLTypes</key>
+        <array>
+            <dict>
+                <key>CFBundleTypeRole</key>
+                <string>Editor</string>
+                <key>CFBundleURLSchemes</key>
+                <array>
+                    <string>com.googleusercontent.apps.61178869974-h7f33cfp328oju4rpi7oretf1u0p3eji</string>
+                </array>
+            </dict>
+        </array>
+        <!-- End of the Google Sign-in Section -->
+
 		<key>NSCameraUsageDescription</key>
 		<string>Alqahira needs access to your camera to allow you to take a profile photo.</string>
 		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>

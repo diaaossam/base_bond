@@ -9,7 +9,7 @@
     <application
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
-        android:label="Alqahira"
+        android:label="ITI Sales Ecommerce"
         android:usesCleartextTraffic="true"
         tools:targetApi="m">
         <activity

@@ -7,6 +7,7 @@ import 'package:bond/widgets/main_widget/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import '../../../../../core/bloc/helper/base_state.dart';
 import '../../../../../core/enum/social_enum.dart';
 import '../../../../../core/extensions/color_extensions.dart';
@@ -60,11 +61,16 @@ class SocialButtonDesign extends StatelessWidget {
                 ),
                 if(Platform.isIOS)...[
                   20.verticalSpace,
-                  socialButton(
+                  SignInWithAppleButton(
+                    onPressed: () async {
+                      bloc.loginWithSocial(socialEnum: SocialEnum.apple);
+                    },
+                  )
+                  /*socialButton(
                     socialEnum: SocialEnum.apple,
                     bloc: bloc,
                     context: context,
-                  ),
+                  ),*/
                 ]
 
               ],
