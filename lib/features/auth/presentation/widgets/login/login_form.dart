@@ -30,7 +30,7 @@ class LoginForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.only(top: SizeConfig.bodyHeight * .25),
+      margin: EdgeInsets.only(top: SizeConfig.bodyHeight * .3),
       padding: EdgeInsets.symmetric(horizontal: SizeConfig.screenWidth * .04),
       decoration: BoxDecoration(
         color: context.colorScheme.surface,
@@ -49,48 +49,10 @@ class LoginForm extends StatelessWidget {
               SizedBox(height: SizeConfig.bodyHeight*.02,),
               AppText(text: context.localizations.loginBody,textSize: 12,fontWeight: FontWeight.w500  ,),
               SizedBox(height: SizeConfig.bodyHeight * .04),
-              CustomTextFormField(
-                name: "email",
-                hintText: context.localizations.email,
-                keyboardType: TextInputType.emailAddress,
-                prefixIcon: AppImage.asset(Assets.icons.email),
-                validator: FormBuilderValidators.required(
-                  errorText: context.localizations.validation,
-                ),
+              MobileNumberField(
+                title: context.localizations.phoneNumber,
               ),
-              SizedBox(height: SizeConfig.bodyHeight * .02),
-              ValueListenableBuilder(
-                valueListenable: isPasswordVisible,
-                builder: (context, value, child) {
-                  return CustomTextFormField(
-                    name: "password",
-                    hintText: context.localizations.password,
-                    keyboardType: TextInputType.visiblePassword,
-                    obscureText: !isPasswordVisible.value,
-                    prefixIcon: AppImage.asset(Assets.icons.password),
-                    suffixIcon: InkWell(
-                      onTap: () =>
-                          isPasswordVisible.value = !isPasswordVisible.value,
-                      child: Icon(
-                        value ? Icons.remove_red_eye : Icons.visibility_off,
-                      ),
-                    ),
-                    validator: FormBuilderValidators.required(
-                      errorText: context.localizations.validation,
-                    ),
-                  );
-                },
-              ),
-              SizedBox(height: SizeConfig.bodyHeight * .01),
-              Align(
-                alignment: AlignmentDirectional.topStart,
-                child: TextButton(
-                  onPressed: () =>
-                      context.router.push(const ForgotPasswordRoute()),
-                  child: AppText(text: context.localizations.forgetPassword),
-                ),
-              ),
-              SizedBox(height: SizeConfig.bodyHeight * .01),
+              SizedBox(height: SizeConfig.bodyHeight * .04),
               BlocConsumer<LoginCubit, BaseState>(
                 listener: (context, state) {
                   if (state.isSuccess) {

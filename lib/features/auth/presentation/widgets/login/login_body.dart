@@ -20,17 +20,20 @@ class LoginBodyWidget extends StatelessWidget {
           height: SizeConfig.bodyHeight * .5,
         ),
         LoginForm(),
-        Center(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Center(
-                child: AppImage.asset(
-                  fit: BoxFit.cover,
-                  Assets.images.logo.path,
-                  height: SizeConfig.bodyHeight * .25,
-                ),
-              ),],
+        SafeArea(
+          child: Center(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SizedBox(height: SizeConfig.bodyHeight*.02,),
+                Center(
+                  child: AppImage.asset(
+                    fit: BoxFit.cover,
+                    Assets.images.logoWhite.path,
+                    height: SizeConfig.bodyHeight * .15,
+                  ),
+                ),],
+            ),
           ),
         ),
       ],

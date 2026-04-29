@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui';
 
 import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:flutter/material.dart';
@@ -18,17 +19,27 @@ class GlobalCubit extends Cubit<BaseState<void>> {
   Future<void> getAppSettings() async {
     try {
       emit(
-        state.copyWith(identifier: "AppSettings", status: BaseStatus.loading),
+        state.copyWith(
+          identifier: "AppSettings",
+          status: BaseStatus.loading,
+        ),
       );
 
       final cachedLangCode = sharedPreferences.getString(AppStrings.locale);
       final cachedTheme = sharedPreferences.getString(AppStrings.theme);
-      locale = Locale(cachedLangCode ??  Platform.localeName);
-      language = handleLanguageByString(code: cachedLangCode ?? "ar");
+
+      final systemLocale = PlatformDispatcher.instance.locale;
+
+      final langCode = cachedLangCode ?? systemLocale.languageCode;
+
+      locale = Locale(langCode);
+
+      language = handleLanguageByString(code: langCode);
+
       themeMode = cachedTheme != null
           ? cachedTheme == "light"
-                ? ThemeMode.light
-                : ThemeMode.dark
+          ? ThemeMode.light
+          : ThemeMode.dark
           : ThemeMode.light;
 
       emit(state.copyWith(status: BaseStatus.success));

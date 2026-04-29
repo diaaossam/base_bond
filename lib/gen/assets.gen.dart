@@ -237,6 +237,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/logo.png
   AssetGenImage get logo => const AssetGenImage('assets/images/logo.png');
 
+  /// File path: assets/images/logo_white.png
+  AssetGenImage get logoWhite =>
+      const AssetGenImage('assets/images/logo_white.png');
+
   /// File path: assets/images/logout.png
   AssetGenImage get logout => const AssetGenImage('assets/images/logout.png');
 
@@ -283,6 +287,7 @@ class $AssetsImagesGen {
     insurance,
     languageCircle,
     logo,
+    logoWhite,
     logout,
     map,
     medical,
