@@ -696,11 +696,11 @@ class OrdersRouteArgs {
 class OtpRoute extends _i33.PageRouteInfo<OtpRouteArgs> {
   OtpRoute({
     _i34.Key? key,
-    required String email,
+    required String phone,
     List<_i33.PageRouteInfo>? children,
   }) : super(
          OtpRoute.name,
-         args: OtpRouteArgs(key: key, email: email),
+         args: OtpRouteArgs(key: key, phone: phone),
          initialChildren: children,
        );
 
@@ -710,32 +710,32 @@ class OtpRoute extends _i33.PageRouteInfo<OtpRouteArgs> {
     name,
     builder: (data) {
       final args = data.argsAs<OtpRouteArgs>();
-      return _i20.OtpScreen(key: args.key, email: args.email);
+      return _i20.OtpScreen(key: args.key, phone: args.phone);
     },
   );
 }
 
 class OtpRouteArgs {
-  const OtpRouteArgs({this.key, required this.email});
+  const OtpRouteArgs({this.key, required this.phone});
 
   final _i34.Key? key;
 
-  final String email;
+  final String phone;
 
   @override
   String toString() {
-    return 'OtpRouteArgs{key: $key, email: $email}';
+    return 'OtpRouteArgs{key: $key, phone: $phone}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! OtpRouteArgs) return false;
-    return key == other.key && email == other.email;
+    return key == other.key && phone == other.phone;
   }
 
   @override
-  int get hashCode => key.hashCode ^ email.hashCode;
+  int get hashCode => key.hashCode ^ phone.hashCode;
 }
 
 /// generated route for

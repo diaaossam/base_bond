@@ -8,14 +8,16 @@ class HomeInfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadiusGeometry.circular(16),
-      child: AppImage.asset(
-          Assets.images.logo.path,
-          width: 120.w,
-          height: 120.h,
-        fit: BoxFit.cover,
-        ),
+    return Container(
+      margin: EdgeInsets.only(top: 55.h),
+      child: ClipRRect(
+        borderRadius: BorderRadiusGeometry.circular(16),
+        child: AppImage.asset(
+            Assets.images.logo.path,
+            width: 100.w,
+            height: 100.h,
+          ),
+      ),
     );
   }
 }

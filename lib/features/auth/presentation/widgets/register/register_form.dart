@@ -38,10 +38,6 @@ class RegisterForm extends StatefulWidget {
 class _RegisterFormState extends State<RegisterForm> {
   final GlobalKey<FormBuilderState> _formKey = GlobalKey<FormBuilderState>();
 
-  final isPasswordVisible = ValueNotifier(false);
-  final isPasswordConfirmationVisible = ValueNotifier(false);
-  final ValueNotifier<LocationEntity?> _location = ValueNotifier(null);
-
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -77,6 +73,8 @@ class _RegisterFormState extends State<RegisterForm> {
                 ),
               ),
               SizedBox(height: SizeConfig.bodyHeight * .02),
+              MobileNumberField(),
+              SizedBox(height: SizeConfig.bodyHeight * .02),
               CustomTextFormField(
                 name: "email",
                 hintText: context.localizations.email,
@@ -86,150 +84,12 @@ class _RegisterFormState extends State<RegisterForm> {
                   errorText: context.localizations.validation,
                 ),
               ),
-              SizedBox(height: SizeConfig.bodyHeight * .02),
-              ValueListenableBuilder(
-                valueListenable: isPasswordVisible,
-                builder: (context, value, child) {
-                  return CustomTextFormField(
-                    name: "password",
-                    hintText: context.localizations.password,
-                    keyboardType: TextInputType.visiblePassword,
-                    obscureText: !isPasswordVisible.value,
-                    prefixIcon: AppImage.asset(Assets.icons.password),
-                    suffixIcon: InkWell(
-                      onTap: () =>
-                          isPasswordVisible.value = !isPasswordVisible.value,
-                      child: Icon(
-                        value ? Icons.remove_red_eye : Icons.visibility_off,
-                      ),
-                    ),
-                    validator: FormBuilderValidators.required(
-                      errorText: context.localizations.validation,
-                    ),
-                  );
-                },
-              ),
-              SizedBox(height: SizeConfig.bodyHeight * .02),
-              ValueListenableBuilder(
-                valueListenable: isPasswordConfirmationVisible,
-                builder: (context, value, child) {
-                  return CustomTextFormField(
-                    name: "passwordConfirmation",
-                    hintText: context.localizations.passwordConfirmation,
-                    keyboardType: TextInputType.visiblePassword,
-                    obscureText: !isPasswordConfirmationVisible.value,
-                    prefixIcon: AppImage.asset(Assets.icons.password),
-                    suffixIcon: InkWell(
-                      onTap: () => isPasswordConfirmationVisible.value =
-                          !isPasswordConfirmationVisible.value,
-                      child: Icon(
-                        value ? Icons.remove_red_eye : Icons.visibility_off,
-                      ),
-                    ),
-                    validator: FormBuilderValidators.required(
-                      errorText: context.localizations.validation,
-                    ),
-                  );
-                },
-              ),
-              SizedBox(height: SizeConfig.bodyHeight * .02),
-              MobileNumberField(),
-              SizedBox(height: SizeConfig.bodyHeight * .02),
-              BlocBuilder<AppCubit, BaseState<AppStateData>>(
-                builder: (context, state) {
-                  final data = state.data ?? const AppStateData();
-                  return Column(
-                    children: [
-                      AppDropDown(
-                        name: "governorate",
-                        hint: context.localizations.governorate,
-                        isLoading:
-                            state.isLoading &&
-                            state.identifier == "governorate",
-                        validator: FormBuilderValidators.required(
-                          errorText: context.localizations.validation,
-                        ),
-                        onChanged: (int? value) {
-                          if (value != null) {
-                            context.read<AppCubit>().getRegion(id: value);
-                            _formKey.currentState?.fields['region']?.reset();
-                          }
-                        },
-                        items: data.governorates
-                            .map(
-                              (e) => DropdownMenuItem(
-                                value: e.id,
-                                child: AppText(text: e.title ?? ''),
-                              ),
-                            )
-                            .toList(),
-                      ),
-                      SizedBox(height: SizeConfig.bodyHeight * .02),
-                      AppDropDown(
-                        name: "region",
-                        isLoading:
-                            state.isLoading && state.identifier == "cities",
-                        hint: context.localizations.region,
-                        validator: FormBuilderValidators.required(
-                          errorText: context.localizations.validation,
-                        ),
-                        items: data.cities
-                            .map(
-                              (e) => DropdownMenuItem(
-                                value: e.id,
-                                child: AppText(text: e.title ?? ''),
-                              ),
-                            )
-                            .toList(),
-                      ),
-                      SizedBox(height: SizeConfig.bodyHeight * .02),
-                      CustomTextFormField(
-                        name: "address",
-                        hintText: context.localizations.address,
-                        prefixIcon: AppImage.asset(Assets.icons.mapsLocation01),
-                        validator: FormBuilderValidators.required(
-                          errorText: context.localizations.validation,
-                        ),
-                      ),
-                      SizedBox(height: SizeConfig.bodyHeight * .02),
-                      ValueListenableBuilder(
-                        valueListenable: _location,
-                        builder: (context, value, child) => CustomTextFormField(
-                          name: "mapLocation",
-                          hintText: context.localizations.locationOnMap,
-                          prefixIcon: AppImage.asset(
-                            Assets.icons.pinLocation02,
-                          ),
-                          suffixIcon: AppImage.asset(Assets.icons.arrowForward),
-                          validator: FormBuilderValidators.required(
-                            errorText: context.localizations.validation,
-                          ),
-                          onTap: () async {
-                            final result = await context.router.push(
-                              PickLocationRoute(),
-                            );
-                            print(result);
-                            if (result != null) {
-                              final data = result as LocationEntity;
-                              _location.value = data;
-                              _formKey.currentState?.patchValue({
-                                "mapLocation": data.address,
-                              });
-                            }
-                          },
-                          readOnly: true,
-                        ),
-                      ),
-                    ],
-                  );
-                },
-              ),
               SizedBox(height: SizeConfig.bodyHeight * .06),
               BlocConsumer<RegisterCubit, BaseState>(
                 listener: (context, state) {
                   if (state.isSuccess) {
                     context.router.push(
-                      OtpRoute(email: _formKey.fieldValue("email")),
+                      OtpRoute(phone: _formKey.fieldValue("phone")),
                     );
                   }
                 },
@@ -256,14 +116,8 @@ class _RegisterFormState extends State<RegisterForm> {
                       final params = RegisterParams(
                         name: fields['username']?.value as String?,
                         phone: fields['phone']?.value as String?,
-                        address: fields['address']?.value as String?,
-                        latitude: _location.value?.lat.toString(),
-                        longitude: _location.value?.lon.toString(),
-                        governorateId: fields['governorate']?.value as int?,
-                        cityId: fields['region']?.value as int?,
                         image: (fields['media']?.value as File?)?.path,
                         email: fields['email']?.value as String?,
-                        password: password,
                       );
 
                       context.read<RegisterCubit>().register(params: params);

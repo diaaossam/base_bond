@@ -241,7 +241,7 @@ class _ProductItemWidgetState extends State<ProductItemWidget>
                                   ),
                                 ],
                               ),
-                              10.horizontalSpace,
+                             /* 10.horizontalSpace,
                               if (widget.product.averageRating != null)
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
@@ -262,7 +262,7 @@ class _ProductItemWidgetState extends State<ProductItemWidget>
                                       color: context.colorScheme.shadow,
                                     ),
                                   ],
-                                ),
+                                ),*/
                             ],
                           ),
                           5.verticalSpace,
