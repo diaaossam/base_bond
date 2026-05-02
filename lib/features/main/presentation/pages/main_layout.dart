@@ -1,19 +1,34 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/core/extensions/color_extensions.dart';
 import 'package:bond/core/utils/api_config.dart';
 import 'package:bond/features/main/data/models/nav_enum.dart';
+import 'package:bond/features/orders/presentation/cubit/cart/cart_cubit.dart';
+import 'package:bond/features/orders/presentation/cubit/cart/cart_state_data.dart';
 import 'package:bond/features/settings/presentation/widgets/settings_helper.dart';
 import 'package:bond/widgets/image_picker/app_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../config/router/app_router.gr.dart';
 import '../../../../core/extensions/app_localizations_extension.dart';
 
 @RoutePage()
-class MainLayoutScreen extends StatelessWidget {
+class MainLayoutScreen extends StatefulWidget {
   final int? initialIndex;
 
   const MainLayoutScreen({super.key, this.initialIndex});
+
+  @override
+  State<MainLayoutScreen> createState() => _MainLayoutScreenState();
+}
+
+class _MainLayoutScreenState extends State<MainLayoutScreen> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<CartCubit>().getCartData();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +43,7 @@ class MainLayoutScreen extends StatelessWidget {
       bottomNavigationBuilder: (context, tabsRouter) {
         return BottomNavigationBar(
           onTap: (value) {
-            if((value==1 ||value==2) && ApiConfig.isGuest == true){
+            if ((value == 1 || value == 2) && ApiConfig.isGuest == true) {
               SettingsHelper().showGuestDialog(context);
               return;
             }
@@ -52,10 +67,7 @@ class MainLayoutScreen extends StatelessWidget {
                     color: context.colorScheme.primary,
                   ),
                   SizedBox(height: 4.h),
-                  AppImage.asset(
-                    e.activeIcon,
-                    color: context.colorScheme.primary,
-                  ),
+                  _NavBarIcon(item: e, isActive: true),
                 ],
               ),
               icon: Column(
@@ -67,14 +79,56 @@ class MainLayoutScreen extends StatelessWidget {
                     color: Colors.transparent,
                   ),
                   SizedBox(height: 4.h),
-                  AppImage.asset(
-                    e.inActiveIcon,
-                    color: context.colorScheme.shadow,
-                  ),
+                  _NavBarIcon(item: e, isActive: false),
                 ],
               ),
             );
           }).toList(),
+        );
+      },
+    );
+  }
+}
+
+class _NavBarIcon extends StatelessWidget {
+  final UserNavItem item;
+  final bool isActive;
+
+  const _NavBarIcon({required this.item, required this.isActive});
+
+  @override
+  Widget build(BuildContext context) {
+    final color = isActive
+        ? context.colorScheme.primary
+        : context.colorScheme.shadow;
+
+    final icon = AppImage.asset(
+      isActive ? item.activeIcon : item.inActiveIcon,
+      color: color,
+    );
+
+    if (item != UserNavItem.cart) return icon;
+
+    return BlocSelector<CartCubit, BaseState<CartStateData>, int>(
+      selector: (state) => (state.data?.totalCount ?? 0).toInt(),
+      builder: (context, cartCount) {
+        return Badge(
+          alignment: AlignmentDirectional.topEnd,
+          backgroundColor: context.colorScheme.error,
+          isLabelVisible: cartCount > 0,
+          largeSize: 16.r,
+          offset: Offset(6.w, -5.h),
+          padding: EdgeInsets.symmetric(horizontal: 4.w),
+          label: Text(
+            cartCount > 99 ? '99+' : cartCount.toString(),
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 9.sp,
+              fontWeight: FontWeight.w700,
+              height: 1,
+            ),
+          ),
+          child: icon,
         );
       },
     );
