@@ -130,7 +130,10 @@ class _MediaFormFieldState extends State<MediaFormField> {
           );
         }
       } else {
-        return AppImage.asset(Assets.images.person.path, width: 120.w);
+        return Padding(
+          padding: const EdgeInsets.all(20.0),
+          child: AppImage.asset(Assets.icons.user, width: 100.w),
+        );
       }
     }
   }

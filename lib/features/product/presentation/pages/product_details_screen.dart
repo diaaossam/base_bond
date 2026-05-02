@@ -41,7 +41,10 @@ class ProductDetailsScreen extends StatelessWidget {
               builder: (context, state) {
                 return InkWell(
                   onTap: () => context.router.pushAndPopUntil(
-                    MainLayoutRoute(initialIndex: 3),
+                    MainLayoutRoute(
+                      initialIndex: 3,
+                      children: const [CartRoute()],
+                    ),
                     predicate: (route) => false,
                   ),
                   child: ElasticIn(

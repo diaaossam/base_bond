@@ -24,23 +24,44 @@ class MainLayoutScreen extends StatefulWidget {
 }
 
 class _MainLayoutScreenState extends State<MainLayoutScreen> {
+  bool _initialIndexApplied = false;
+
   @override
   void initState() {
     super.initState();
     context.read<CartCubit>().getCartData();
   }
 
+  List<PageRouteInfo> _buildRoutes(BuildContext context) {
+    return [
+      HomeRoute(),
+      FavouriteProductsRoute(),
+      OrdersRoute(type: "orders", title: context.localizations.myOrders),
+      CartRoute(),
+      SettingsRoute(),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
+    final routes = _buildRoutes(context);
     return AutoTabsScaffold(
-      routes: [
-        HomeRoute(),
-        FavouriteProductsRoute(),
-        OrdersRoute(type: "orders", title: context.localizations.myOrders),
-        CartRoute(),
-        SettingsRoute(),
-      ],
+      routes: routes,
       bottomNavigationBuilder: (context, tabsRouter) {
+        if (!_initialIndexApplied) {
+          _initialIndexApplied = true;
+          final targetIndex = widget.initialIndex;
+          if (targetIndex != null &&
+              targetIndex >= 0 &&
+              targetIndex < routes.length &&
+              targetIndex != tabsRouter.activeIndex) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) {
+                tabsRouter.navigate(routes[targetIndex]);
+              }
+            });
+          }
+        }
         return BottomNavigationBar(
           onTap: (value) {
             if ((value == 1 || value == 2) && ApiConfig.isGuest == true) {

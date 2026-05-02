@@ -30,13 +30,20 @@ class MobileNumberField extends StatelessWidget {
       child: CustomTextFormField(
         initialValue: data,
         inputFormatters: [
-          FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9]')),
+          FilteringTextInputFormatter.deny(RegExp(r'^0+')),
         ],
         textDirection: TextDirection.ltr,
         validator: isRequired
-            ? FormBuilderValidators.required(
-                errorText: context.localizations.validation,
-              )
+            ? FormBuilderValidators.compose([
+                FormBuilderValidators.phoneNumber(
+                  errorText: context.localizations.validation,
+                ),
+                FormBuilderValidators.max(10),
+                FormBuilderValidators.min(10),
+                FormBuilderValidators.required(
+                  errorText: context.localizations.validation,
+                ),
+              ])
             : null,
         name: name ?? 'phone',
         hintText: context.localizations.phoneNumber,
@@ -46,19 +53,19 @@ class MobileNumberField extends StatelessWidget {
           minWidth: 40.w,
         ),
         keyboardType: TextInputType.phone,
-        maxLength: 11,
+        maxLength: 10,
         prefixIcon: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             20.horizontalSpace,
-            AppImage.asset(Assets.icons.egypt,size: 20.h,),
+            AppImage.asset(Assets.icons.egypt, size: 20.h),
             10.horizontalSpace,
-            AppText(text: "+20",fontWeight: FontWeight.w500,),
+            AppText(text: "+20", fontWeight: FontWeight.w500),
             10.horizontalSpace,
           ],
         ),
-
-        suffixIcon: AppImage.asset(Assets.icons.phone,size: 20,),
+        autovalidateMode: AutovalidateMode.always,
+        suffixIcon: AppImage.asset(Assets.icons.phone, size: 20),
       ),
     );
   }

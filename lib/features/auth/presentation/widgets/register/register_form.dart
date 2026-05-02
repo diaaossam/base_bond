@@ -66,6 +66,7 @@ class _RegisterFormState extends State<RegisterForm> {
               SizedBox(height: SizeConfig.bodyHeight * .04),
               CustomTextFormField(
                 name: "username",
+                autovalidateMode: AutovalidateMode.always,
                 hintText: context.localizations.fullName,
                 prefixIcon: AppImage.asset(Assets.icons.user),
                 validator: FormBuilderValidators.required(
@@ -73,15 +74,26 @@ class _RegisterFormState extends State<RegisterForm> {
                 ),
               ),
               SizedBox(height: SizeConfig.bodyHeight * .02),
-              MobileNumberField(),
+              MobileNumberField(
+                isRequired: true,
+              ),
               SizedBox(height: SizeConfig.bodyHeight * .02),
               CustomTextFormField(
                 name: "email",
+                autovalidateMode: AutovalidateMode.always,
                 hintText: context.localizations.email,
                 keyboardType: TextInputType.emailAddress,
                 prefixIcon: AppImage.asset(Assets.icons.email),
-                validator: FormBuilderValidators.required(
-                  errorText: context.localizations.validation,
+                validator: FormBuilderValidators.compose(
+                  [
+                    FormBuilderValidators.required(
+                      errorText: context.localizations.validation,
+                    ),
+                    FormBuilderValidators.email(
+                      errorText: context.localizations.emailValidation,
+                    ),
+
+                  ]
                 ),
               ),
               SizedBox(height: SizeConfig.bodyHeight * .06),
