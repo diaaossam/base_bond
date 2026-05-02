@@ -9,14 +9,15 @@ import '../widgets/otp/otp_body.dart';
 @RoutePage()
 class OtpScreen extends StatelessWidget {
   final String phone;
+  final bool isLogin;
 
-  const OtpScreen({super.key, required this.phone});
+  const OtpScreen({super.key, required this.phone, required this.isLogin});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => sl<OtpCubit>(),
-      child: Scaffold(body: OtpBodyWidget(phone: phone)),
+      child: Scaffold(body: OtpBodyWidget(phone: phone,isLogin: isLogin,)),
     );
   }
 }

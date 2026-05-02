@@ -1,3 +1,4 @@
+import 'package:bond/core/services/keyboard_dismis.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -38,7 +39,7 @@ class MyApp extends StatelessWidget {
                       left: false,
                       right: false,
                       top: false,
-                      child: child!,
+                      child: DismissKeyboard(child: child ?? Center()),
                     );
                   },
                   debugShowCheckedModeBanner: false,

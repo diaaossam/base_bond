@@ -1,5 +1,11 @@
 class OtpParams {
-  OtpParams({this.phone, this.otpCode, this.deviceToken, this.deviceType});
+  OtpParams({
+    this.phone,
+    this.otpCode,
+    this.deviceToken,
+    this.deviceType,
+    this.isLogin,
+  });
 
   OtpParams.fromJson(dynamic json) {
     phone = json['phone'];
@@ -12,17 +18,20 @@ class OtpParams {
   String? otpCode;
   String? deviceToken;
   String? deviceType;
+  bool? isLogin;
 
   OtpParams copyWith({
     String? phone,
     String? otpCode,
     String? deviceToken,
     String? deviceType,
+    bool? isLogin,
   }) => OtpParams(
     phone: phone ?? this.phone,
     otpCode: otpCode ?? this.otpCode,
     deviceToken: deviceToken ?? this.deviceToken,
     deviceType: deviceType ?? this.deviceType,
+    isLogin: isLogin ?? this.isLogin,
   );
 
   Map<String, dynamic> toJson() {

@@ -16,8 +16,9 @@ import 'otp_counter.dart';
 
 class OtpFormWidget extends StatefulWidget {
   final String phone;
+  final bool isLogin;
 
-  const OtpFormWidget({super.key, required this.phone});
+  const OtpFormWidget({super.key, required this.phone, required this.isLogin});
 
   @override
   State<OtpFormWidget> createState() => _OtpFormWidgetState();
@@ -28,81 +29,87 @@ class _OtpFormWidgetState extends State<OtpFormWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(top: SizeConfig.bodyHeight * .3),
-      padding: EdgeInsets.symmetric(
-        vertical: SizeConfig.bodyHeight * .04,
-        horizontal: SizeConfig.screenWidth * .04,
-      ),
-      decoration: BoxDecoration(
-        color: context.colorScheme.surface,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            SizedBox(height: SizeConfig.bodyHeight * .02),
-            AppText.title(text: context.localizations.otpTitle),
-            SizedBox(height: SizeConfig.bodyHeight * .02),
-            AppText.body(text: context.localizations.otpBody),
-            SizedBox(height: SizeConfig.bodyHeight * .05),
-            Directionality(
-              textDirection: TextDirection.ltr,
-              child: PinCodeTextField(
-                appContext: context,
-                autoFocus: true,
-                cursorColor: context.colorScheme.primary,
-                keyboardType: TextInputType.number,
-                length: 6,
-                textStyle: const TextStyle(color: Colors.black),
-                obscureText: false,
-                animationType: AnimationType.scale,
-                pinTheme: PinTheme(
-                  shape: PinCodeFieldShape.box,
-                  borderRadius: BorderRadius.circular(8.r),
-                  fieldHeight: 60,
-                  fieldWidth: 50,
-                  borderWidth: 1,
-                  inactiveColor: context.colorScheme.surface,
-                  activeFillColor: const Color(0xFFE4EAE8),
-                  activeColor: context.colorScheme.tertiary,
-                  inactiveFillColor: context.colorScheme.inversePrimary,
-                  selectedColor: context.colorScheme.tertiary,
-                  selectedFillColor: const Color(0xFFE4EAE8),
+    return BlocConsumer<OtpCubit, BaseState<void>>(
+      listener: (context, state) {
+        if (state.isSuccess) {
+          context.router.pushAndPopUntil(
+            MainLayoutRoute(),
+            predicate: (route) => false,
+          );
+        }
+      },
+      builder: (context, state) {
+        return Container(
+          margin: EdgeInsets.only(top: SizeConfig.bodyHeight * .4),
+          padding: EdgeInsets.symmetric(
+            vertical: SizeConfig.bodyHeight * .04,
+            horizontal: SizeConfig.screenWidth * .04,
+          ),
+          decoration: BoxDecoration(
+            color: context.colorScheme.surface,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+          ),
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                SizedBox(height: SizeConfig.bodyHeight * .02),
+                AppText.title(text: context.localizations.otpTitle),
+                SizedBox(height: SizeConfig.bodyHeight * .02),
+                AppText.body(text: context.localizations.otpBody),
+                SizedBox(height: SizeConfig.bodyHeight * .05),
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: PinCodeTextField(
+                    appContext: context,
+                    autoFocus: true,
+                    cursorColor: context.colorScheme.primary,
+                    keyboardType: TextInputType.number,
+                    length: 6,
+                    textStyle: const TextStyle(color: Colors.black),
+                    obscureText: false,
+                    animationType: AnimationType.scale,
+                    pinTheme: PinTheme(
+                      shape: PinCodeFieldShape.box,
+                      borderRadius: BorderRadius.circular(8.r),
+                      fieldHeight: 60,
+                      fieldWidth: 50,
+                      borderWidth: 1,
+                      inactiveColor: context.colorScheme.surface,
+                      activeFillColor: const Color(0xFFE4EAE8),
+                      activeColor: context.colorScheme.tertiary,
+                      inactiveFillColor: context.colorScheme.inversePrimary,
+                      selectedColor: context.colorScheme.tertiary,
+                      selectedFillColor: const Color(0xFFE4EAE8),
+                    ),
+                    animationDuration: const Duration(milliseconds: 300),
+                    onCompleted: (value) {
+                      context.read<OtpCubit>().verifyOtp(
+                        params: OtpParams(
+                          phone: widget.phone,
+                          otpCode: value,
+                          isLogin: widget.isLogin,
+                        ),
+                      );
+                    },
+                    enableActiveFill: true,
+                    onChanged: (String value) {},
+                  ),
                 ),
-                animationDuration: const Duration(milliseconds: 300),
-                onCompleted: (value) => setState(() => otpCode = value),
-                enableActiveFill: true,
-                onChanged: (String value) {},
-              ),
-            ),
-            SizedBox(height: SizeConfig.bodyHeight * .04),
-            OtpTimerDesign(onFinish: () {}),
-            SizedBox(height: SizeConfig.bodyHeight * .1),
-            BlocConsumer<OtpCubit, BaseState<void>>(
-              listener: (context, state) {
-                if (state.isSuccess) {
-                  context.router.pushAndPopUntil(
-                    MainLayoutRoute(),
-                    predicate: (route) => false,
-                  );
-                }
-              },
-              builder: (context, state) {
-                return CustomButton(
-                  isLoading: state.isLoading,
-                  text: context.localizations.confirm,
-                  press: () {
-                    context.read<OtpCubit>().verifyOtp(
-                      params: OtpParams(phone: widget.phone, otpCode: otpCode),
+                SizedBox(height: SizeConfig.bodyHeight * .04),
+                OtpTimerDesign(
+                  onFinish: () {
+                    context.read<OtpCubit>().resendOtp(
+                      phone: widget.phone,
+                      isLogin: widget.isLogin,
                     );
                   },
-                );
-              },
+                ),
+
+              ],
             ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }

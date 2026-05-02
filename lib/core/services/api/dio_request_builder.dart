@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:bond/config/helper/token_helper.dart';
+import 'package:bond/core/utils/app_strings.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:logger/logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -131,9 +132,8 @@ class DioRequestBuilder<T> {
   DioRequestBuilder<T> cacheToken({String? value}) {
     return onResponse((responseJson) async {
       final String token = value ?? responseJson['data']['access_token'];
-      const storage = FlutterSecureStorage();
-      await storage.write(key: 'token', value: token);
-      TokenDataService().setTokenData(token);
+      final SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
+      await sharedPreferences.setString(AppStrings.userToken, token);
     });
   }
 

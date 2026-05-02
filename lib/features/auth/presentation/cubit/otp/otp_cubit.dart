@@ -22,4 +22,12 @@ class OtpCubit extends Cubit<BaseState<void>> with AsyncHandler<void> {
       onSuccess: (data) => data,
     );
   }
+
+  Future<void> resendOtp({required String phone,required bool isLogin}) async {
+    handleAsync(
+      call: () => authRepositoryImpl.resendOtp(isLogin: isLogin,phone: phone),
+      identifier: 'otp',
+      onSuccess: (data) => data,
+    );
+  }
 }

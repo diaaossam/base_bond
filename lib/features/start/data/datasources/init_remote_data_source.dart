@@ -22,29 +22,25 @@ abstract class InitRemoteDataSource {
 class RegisterRemoteDataSourceImpl implements InitRemoteDataSource {
   final DioConsumer dioConsumer;
   final SharedPreferences sharedPreferences;
-  final TokenRepository tokenRepository;
   final AuthRemoteDataSource remoteDataSource;
 
   RegisterRemoteDataSourceImpl({
     required this.dioConsumer,
     required this.sharedPreferences,
-    required this.tokenRepository,
     required this.remoteDataSource,
   });
 
   @override
   Future<PageRouteInfo> initUser() async {
-    final userToken = await tokenRepository.getToken();
-
     final bool onBoarding =
         sharedPreferences.getBool(AppStrings.onBoarding) ?? false;
+    final userToken = sharedPreferences.getString(AppStrings.userToken);
     if (!onBoarding) {
       return OnBoardingRoute();
     } else {
       if (userToken == null) {
         return LoginRoute();
       } else {
-        TokenDataService().setTokenData(userToken);
         final response = await remoteDataSource.getUserData();
         UserDataService().setUserData(response);
         CommonCaching.address = response.address;

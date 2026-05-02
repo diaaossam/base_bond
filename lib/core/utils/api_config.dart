@@ -7,14 +7,14 @@ class ApiConfig {
   static late Language? language;
   static late bool? isGuest;
   static late ThemeMode? themeMode;
+  static late String? userToken;
 
   Future<void> init() async {
     SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
     isGuest = sharedPreferences.getBool(AppStrings.isGuest) ?? true;
-    String mode =
-        sharedPreferences.getString(AppStrings.theme) ?? AppStrings.light;
-    String stringLanguage =
-        sharedPreferences.getString(AppStrings.locale) ?? AppStrings.arabicCode;
+    String mode = sharedPreferences.getString(AppStrings.theme) ?? AppStrings.light;
+    userToken = sharedPreferences.getString(AppStrings.userToken);
+    String stringLanguage = sharedPreferences.getString(AppStrings.locale) ?? AppStrings.arabicCode;
     language = handleLanguageByString(code: stringLanguage);
     themeMode = mode == AppStrings.light ? ThemeMode.light : ThemeMode.dark;
   }

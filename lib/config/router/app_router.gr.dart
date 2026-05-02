@@ -697,10 +697,11 @@ class OtpRoute extends _i33.PageRouteInfo<OtpRouteArgs> {
   OtpRoute({
     _i34.Key? key,
     required String phone,
+    required bool isLogin,
     List<_i33.PageRouteInfo>? children,
   }) : super(
          OtpRoute.name,
-         args: OtpRouteArgs(key: key, phone: phone),
+         args: OtpRouteArgs(key: key, phone: phone, isLogin: isLogin),
          initialChildren: children,
        );
 
@@ -710,32 +711,38 @@ class OtpRoute extends _i33.PageRouteInfo<OtpRouteArgs> {
     name,
     builder: (data) {
       final args = data.argsAs<OtpRouteArgs>();
-      return _i20.OtpScreen(key: args.key, phone: args.phone);
+      return _i20.OtpScreen(
+        key: args.key,
+        phone: args.phone,
+        isLogin: args.isLogin,
+      );
     },
   );
 }
 
 class OtpRouteArgs {
-  const OtpRouteArgs({this.key, required this.phone});
+  const OtpRouteArgs({this.key, required this.phone, required this.isLogin});
 
   final _i34.Key? key;
 
   final String phone;
 
+  final bool isLogin;
+
   @override
   String toString() {
-    return 'OtpRouteArgs{key: $key, phone: $phone}';
+    return 'OtpRouteArgs{key: $key, phone: $phone, isLogin: $isLogin}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! OtpRouteArgs) return false;
-    return key == other.key && phone == other.phone;
+    return key == other.key && phone == other.phone && isLogin == other.isLogin;
   }
 
   @override
-  int get hashCode => key.hashCode ^ phone.hashCode;
+  int get hashCode => key.hashCode ^ phone.hashCode ^ isLogin.hashCode;
 }
 
 /// generated route for

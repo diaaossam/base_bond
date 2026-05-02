@@ -26,8 +26,10 @@ class EndPoints {
   static const String login = "auth/login";
   static const String update = "profile/update";
   static const String socialLogin = "auth/social";
-  static const String verifyUser = "auth/verify-email";
-  static const String resendOtp = "auth/resend-verification";
+  static const String verifyRegister = "auth/verify-register";
+  static const String verifyLogin = "auth/verify-login";
+  static const String resendLogin = "auth/resend-login-otp";
+  static const String resendRegister = "auth/resend-register-otp";
   static const String forgotPassword = "auth/forgot-password";
   static const String verifyForgotPassword = "auth/verify-forgot-password";
   static String logOut = "profile/logout";

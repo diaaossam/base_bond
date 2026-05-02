@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class AppColorScheme {
   static const light = ColorScheme.light(
-    primary: Color(0xFF202b6d),
+    primary: Color(0xFF331963),
     onPrimary: Color(0xffe6dcff),
     secondary: Color(0xffaed465),
     surface: Color(0xFFf7f8fa),
@@ -28,7 +28,7 @@ class AppColorScheme {
   );
 
   static const dark = ColorScheme.dark(
-    primary: Color(0xFF7b4ce0),
+    primary: Color(0xFF331963),
     onPrimary: Color(0xffe6dcff),
     secondary: Color(0xff322d78),
     surface: Color(0xFF0F1220),

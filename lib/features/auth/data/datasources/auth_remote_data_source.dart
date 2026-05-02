@@ -1,4 +1,3 @@
-import 'package:bond/config/helper/token_repository.dart';
 import 'package:bond/core/services/caching/common_caching.dart';
 import 'package:bond/core/utils/api_config.dart';
 import 'package:bond/core/utils/app_strings.dart';
@@ -22,19 +21,21 @@ import '../models/request/social_model.dart';
 abstract class AuthRemoteDataSource {
   Future<UserModel> verifyOtp({required OtpParams otpParams});
 
+  Future<Unit> resendOtp({required String phone, required bool isLogin});
+
   Future<bool> deleteUser();
 
   Future<bool> logOut();
 
   Future<UserModel> getUserData();
 
-  Future<UserModel> loginUser({required LoginParams loginParams});
+  Future<Unit> loginUser({required LoginParams loginParams});
 
   Future<bool> socialLogin({required SocialEnum socialEnum});
 
   Future<bool> updateUserData({required RegisterParams params});
 
-  Future<Unit> register({required RegisterParams params});
+  Future<String> register({required RegisterParams params});
 
   Future<Unit> forgotPassword({required ForgotPasswordParams params});
 
@@ -47,7 +48,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final SharedPreferences sharedPreferences;
   final GoogleAccountLoginService googleAccountLoginService;
   final AppleAccountLoginService appleAccountLoginService;
-  final TokenRepository tokenRepository;
   final DeviceHelper deviceHelper;
 
   AuthRemoteDataSourceImpl({
@@ -56,7 +56,6 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     required this.sharedPreferences,
     required this.deviceHelper,
     required this.appleAccountLoginService,
-    required this.tokenRepository,
   });
 
   @override
@@ -68,7 +67,12 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     final data = otpParams.toJson();
 
     final response = await dioConsumer
-        .post(EndPoints.verifyUser, data: data)
+        .post(
+          otpParams.isLogin == true
+              ? EndPoints.verifyLogin
+              : EndPoints.verifyRegister,
+          data: data,
+        )
         .factory((json) => UserModel.fromJson(json['data']['user']))
         .cacheToken()
         .execute();
@@ -94,23 +98,18 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         .factory((json) => true)
         .execute();
     await sharedPreferences.clear();
-    await tokenRepository.deleteToken();
     await ApiConfig().init();
     return response;
   }
 
   @override
-  Future<UserModel> loginUser({required LoginParams loginParams}) async {
+  Future<Unit> loginUser({required LoginParams loginParams}) async {
     final data = await dioConsumer
         .post(EndPoints.login)
         .body(loginParams.toJson())
         .factory((json) => UserModel.fromJson(json['data']['user']))
-        .cacheToken()
         .execute();
-    UserDataService().setUserData(data);
-    CommonCaching.address = (data as UserModel).address;
-    sharedPreferences.setBool(AppStrings.isGuest, false);
-    await ApiConfig().init();
+
     return data;
   }
 
@@ -159,7 +158,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }
 
   @override
-  Future<Unit> register({required RegisterParams params}) async {
+  Future<String> register({required RegisterParams params}) async {
     params = params.copyWith(
       deviceToken: await deviceHelper.deviceToken,
       deviceType: deviceHelper.devicePlatform,
@@ -168,14 +167,10 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     final response = await dioConsumer
         .post(EndPoints.register)
         .body(await params.toFormData())
-        .factory((json) => UserModel.fromJson(json['data']['user']))
+        .factory((json) => json['message'])
         .execute();
 
-    UserDataService().setUserData(response);
-    CommonCaching.address = (response as UserModel).address;
-    sharedPreferences.setBool(AppStrings.isGuest, false);
-    await ApiConfig().init();
-    return unit;
+    return response;
   }
 
   @override
@@ -209,5 +204,17 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     sharedPreferences.setBool(AppStrings.isGuest, false);
     await ApiConfig().init();
     return response;
+  }
+
+  @override
+  Future<Unit> resendOtp({required String phone, required bool isLogin}) async {
+    await dioConsumer
+        .post(
+          isLogin ? EndPoints.resendLogin : EndPoints.resendRegister,
+          data: {"phone": phone},
+        )
+        .factory((json) => unit)
+        .execute();
+    return unit;
   }
 }

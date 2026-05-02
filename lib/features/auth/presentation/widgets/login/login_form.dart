@@ -56,9 +56,8 @@ class LoginForm extends StatelessWidget {
               BlocConsumer<LoginCubit, BaseState>(
                 listener: (context, state) {
                   if (state.isSuccess) {
-                    context.router.pushAndPopUntil(
-                      MainLayoutRoute(),
-                      predicate: (route) => false,
+                    context.router.push(
+                      OtpRoute(phone: _formKey.fieldValue("phone"),isLogin: true),
                     );
                   }
                 },
@@ -72,8 +71,7 @@ class LoginForm extends StatelessWidget {
                       }
                       context.read<LoginCubit>().sendOtp(
                         loginParams: LoginParams(
-                          email: _formKey.fieldValue("email"),
-                          password: _formKey.fieldValue("password"),
+                          phone: _formKey.fieldValue("phone"),
                         ),
                       );
                     },

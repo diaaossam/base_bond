@@ -36,9 +36,8 @@ class AppInterceptors extends Interceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    if (TokenDataService().getTokenData() != null) {
-      options.headers['Authorization'] =
-          'Bearer ${TokenDataService().getTokenData()}';
+    if (ApiConfig.userToken != null) {
+      options.headers['Authorization'] = 'Bearer ${ApiConfig.userToken}';
     }
     options.headers[AppStrings.acceptLanguage] = ApiConfig.language?.name;
     options.headers[AppStrings.contentType] = AppStrings.applicationJson;

@@ -1,14 +1,13 @@
 import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/core/bloc/helper/either_extensions.dart';
+import 'package:dartz/dartz.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import '../../../data/models/request/login_params.dart';
-import '../../../data/models/response/user_model.dart';
 import '../../../data/repositories/auth_repo_impl.dart';
 
 @injectable
-class LoginCubit extends Cubit<BaseState<UserModel>>
-    with AsyncHandler<UserModel> {
+class LoginCubit extends Cubit<BaseState<Unit>> with AsyncHandler<Unit> {
   final AuthRepositoryImpl authRepositoryImpl;
 
   LoginCubit(this.authRepositoryImpl) : super(BaseState());

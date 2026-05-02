@@ -33,11 +33,11 @@ class RegisterParams {
     final map = <String, dynamic>{};
     map['name'] = name;
     map['phone'] = "+20$phone";
-    map['governorate_id'] = governorateId;
-    map['city_id'] = cityId;
-    map['address'] = address;
-    map['latitude'] = latitude;
-    map['longitude'] = longitude;
+    map['governorate_id'] = '1';
+    map['city_id'] = "1";
+    map['address'] = "address";
+    map['latitude'] = "0";
+    map['longitude'] = "0";
     map['device_token'] = deviceToken;
     map['device_type'] = deviceType;
     map['email'] = email;

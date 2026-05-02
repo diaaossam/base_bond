@@ -88,8 +88,9 @@ class _RegisterFormState extends State<RegisterForm> {
               BlocConsumer<RegisterCubit, BaseState>(
                 listener: (context, state) {
                   if (state.isSuccess) {
+                    AppConstant.showCustomSnakeBar(context, state.data, true);
                     context.router.push(
-                      OtpRoute(phone: _formKey.fieldValue("phone")),
+                      OtpRoute(phone: _formKey.fieldValue("phone"),isLogin: false),
                     );
                   }
                 },
@@ -102,17 +103,6 @@ class _RegisterFormState extends State<RegisterForm> {
                         return;
                       }
                       final fields = _formKey.currentState!.fields;
-                      String password = fields['password']?.value as String;
-                      String passwordConfirmation =
-                          fields['passwordConfirmation']?.value as String;
-                      if (password != passwordConfirmation) {
-                        AppConstant.showCustomSnakeBar(
-                          context,
-                          context.localizations.passwordValidation,
-                          false,
-                        );
-                        return;
-                      }
                       final params = RegisterParams(
                         name: fields['username']?.value as String?,
                         phone: fields['phone']?.value as String?,

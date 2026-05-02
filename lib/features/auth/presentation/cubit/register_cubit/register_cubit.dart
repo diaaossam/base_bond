@@ -8,7 +8,7 @@ import 'package:injectable/injectable.dart';
 import '../../../data/repositories/auth_repo_impl.dart';
 
 @Injectable()
-class RegisterCubit extends Cubit<BaseState<Unit>> with AsyncHandler<Unit> {
+class RegisterCubit extends Cubit<BaseState<String>> with AsyncHandler<String> {
   final AuthRepositoryImpl authRepositoryImpl;
 
   RegisterCubit(this.authRepositoryImpl) : super(BaseState());

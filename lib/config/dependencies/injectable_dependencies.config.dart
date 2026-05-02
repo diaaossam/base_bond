@@ -232,6 +232,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i162.AppDataSource>(
       () => _i162.AppRemoteDataSourceImpl(dioConsumer: gh<_i384.DioConsumer>()),
     );
+    gh.factory<_i107.AuthRemoteDataSource>(
+      () => _i107.AuthRemoteDataSourceImpl(
+        dioConsumer: gh<_i384.DioConsumer>(),
+        googleAccountLoginService: gh<_i845.GoogleAccountLoginService>(),
+        sharedPreferences: gh<_i460.SharedPreferences>(),
+        deviceHelper: gh<_i620.DeviceHelper>(),
+        appleAccountLoginService: gh<_i946.AppleAccountLoginService>(),
+      ),
+    );
     gh.lazySingleton<_i1040.ProductRepositoryImpl>(
       () => _i1040.ProductRepositoryImpl(
         productRemoteDataSource: gh<_i1.ProductRemoteDataSource>(),
@@ -258,16 +267,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i504.ChatRepositoryImpl>(
       () => _i504.ChatRepositoryImpl(
         chatRemoteDataSource: gh<_i980.ChatRemoteDataSource>(),
-      ),
-    );
-    gh.factory<_i107.AuthRemoteDataSource>(
-      () => _i107.AuthRemoteDataSourceImpl(
-        dioConsumer: gh<_i384.DioConsumer>(),
-        googleAccountLoginService: gh<_i845.GoogleAccountLoginService>(),
-        sharedPreferences: gh<_i460.SharedPreferences>(),
-        deviceHelper: gh<_i620.DeviceHelper>(),
-        appleAccountLoginService: gh<_i946.AppleAccountLoginService>(),
-        tokenRepository: gh<_i734.TokenRepository>(),
       ),
     );
     gh.lazySingleton<_i662.AuthRepositoryImpl>(
@@ -327,19 +326,18 @@ extension GetItInjectableX on _i174.GetIt {
         settingsRemoteDataSource: gh<_i188.SettingsRemoteDataSource>(),
       ),
     );
+    gh.factory<_i95.InitRemoteDataSource>(
+      () => _i95.RegisterRemoteDataSourceImpl(
+        dioConsumer: gh<_i384.DioConsumer>(),
+        sharedPreferences: gh<_i460.SharedPreferences>(),
+        remoteDataSource: gh<_i107.AuthRemoteDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i344.AppRepositoryImpl>(
       () => _i344.AppRepositoryImpl(appDataSource: gh<_i162.AppDataSource>()),
     );
     gh.factory<_i933.BannersCubit>(
       () => _i933.BannersCubit(gh<_i411.MainRepositoryImpl>()),
-    );
-    gh.factory<_i95.InitRemoteDataSource>(
-      () => _i95.RegisterRemoteDataSourceImpl(
-        dioConsumer: gh<_i384.DioConsumer>(),
-        sharedPreferences: gh<_i460.SharedPreferences>(),
-        tokenRepository: gh<_i734.TokenRepository>(),
-        remoteDataSource: gh<_i107.AuthRemoteDataSource>(),
-      ),
     );
     gh.factory<_i704.UpdateProfileCubit>(
       () => _i704.UpdateProfileCubit(gh<_i662.AuthRepositoryImpl>()),

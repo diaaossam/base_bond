@@ -24,6 +24,12 @@ class AuthRepositoryImpl with ApiHandlerMixin {
     );
     return response;
   }
+  Future<Either<Failure, Unit>> resendOtp({required String phone,required bool isLogin}) async {
+    final response = await handleApi(
+      () => authRemoteDataSource.resendOtp(phone: phone,isLogin: isLogin),
+    );
+    return response;
+  }
 
   Future<Either<Failure, UserModel>> getUserData() async {
     final response = await handleApi(() => authRemoteDataSource.getUserData());
@@ -40,7 +46,7 @@ class AuthRepositoryImpl with ApiHandlerMixin {
     return response;
   }
 
-  Future<Either<Failure, UserModel>> loginUser({
+  Future<Either<Failure, Unit>> loginUser({
     required LoginParams loginParams,
   }) async {
     final response = await handleApi(
@@ -67,7 +73,7 @@ class AuthRepositoryImpl with ApiHandlerMixin {
     return response;
   }
 
-  Future<Either<Failure, Unit>> register({
+  Future<Either<Failure, String>> register({
     required RegisterParams params,
   }) async {
     final response = await handleApi(
