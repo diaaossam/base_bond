@@ -6,7 +6,6 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../../../core/utils/app_size.dart';
-import '../../../../../../config/dependencies/injectable_dependencies.dart';
 import '../../../../../../config/router/app_router.gr.dart';
 import '../../../../../../core/extensions/app_localizations_extension.dart';
 import '../../../../../product/data/models/request/product_params.dart';
@@ -46,32 +45,54 @@ class _HomeBannersImageState extends State<HomeBannersImage>
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => sl<BannersCubit>()..getBanners(),
-      child: BlocBuilder<BannersCubit, BaseState<List<BannersModel>>>(
-        builder: (context, state) {
-          final data = state.data ?? [];
-          if (state.isLoading) {
-            return SliverToBoxAdapter(child: BannerShimmer());
-          }
-          return SliverToBoxAdapter(
-            child: Visibility(
-              visible: data.isNotEmpty,
-              child: Column(
-                children: [
-                  _buildAnimatedCarousel(data),
-                  SizedBox(height: SizeConfig.bodyHeight * .02),
-                  BannerIndicatorDesign(
-                    count: data.length,
-                    currentIndex: _currentIndex,
-                  ),
-                ],
-              ),
+    return BlocBuilder<BannersCubit, BaseState<List<BannersModel>>>(
+      builder: (context, state) {
+        final data = _orderedBanners(state.data ?? []);
+        if (state.isLoading) {
+          return SliverToBoxAdapter(child: BannerShimmer());
+        }
+        return SliverToBoxAdapter(
+          child: Visibility(
+            visible: data.isNotEmpty,
+            child: Column(
+              children: [
+                _buildAnimatedCarousel(data),
+                SizedBox(height: SizeConfig.bodyHeight * .02),
+                BannerIndicatorDesign(
+                  count: data.length,
+                  currentIndex: _currentIndex,
+                ),
+              ],
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
+  }
+
+  List<BannersModel> _orderedBanners(List<BannersModel> data) {
+    final banners = data.where((banner) => banner.isBanner).toList()
+      ..sort(_compareByDisplayOrder);
+
+    if (_currentIndex >= banners.length && banners.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          setState(() => _currentIndex = banners.length - 1);
+        }
+      });
+    }
+
+    return banners;
+  }
+
+  int _compareByDisplayOrder(BannersModel first, BannersModel second) {
+    final orderCompare = first.normalizedDisplayOrder.compareTo(
+      second.normalizedDisplayOrder,
+    );
+    if (orderCompare != 0) {
+      return orderCompare;
+    }
+    return (first.id ?? 0).compareTo(second.id ?? 0);
   }
 
   Widget _buildAnimatedCarousel(List<BannersModel> data) {
@@ -106,7 +127,7 @@ class _HomeBannersImageState extends State<HomeBannersImage>
     final isActive = index == _currentIndex;
     return GestureDetector(
       onTap: () {
-        if(banner.ids != null && banner.ids!.isNotEmpty){
+        if (banner.ids != null && banner.ids!.isNotEmpty) {
           context.router.push(
             AllProductsRoute(
               title: context.localizations.products,
@@ -115,7 +136,6 @@ class _HomeBannersImageState extends State<HomeBannersImage>
             ),
           );
         }
-
       },
       child: AnimatedBuilder(
         animation: _animationController,

@@ -46,7 +46,7 @@ class AuthRepositoryImpl with ApiHandlerMixin {
     return response;
   }
 
-  Future<Either<Failure, Unit>> loginUser({
+  Future<Either<Failure, String>> loginUser({
     required LoginParams loginParams,
   }) async {
     final response = await handleApi(

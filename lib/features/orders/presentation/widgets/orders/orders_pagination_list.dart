@@ -33,10 +33,8 @@ class OrdersPaginationList extends StatelessWidget {
             newPageProgressIndicatorBuilder: _buildNewPageLoading,
             noItemsFoundIndicatorBuilder: _buildEmptyState,
             firstPageErrorIndicatorBuilder: _buildErrorState,
-            itemBuilder: (context, order, index) => OrderItemCard(
-              order: order,
-              index: index,
-            ),
+            itemBuilder: (context, order, index) =>
+                OrderItemCard(order: order, index: index),
           ),
         ),
       ),
@@ -46,14 +44,14 @@ class OrdersPaginationList extends StatelessWidget {
   Widget _buildFirstPageLoading(BuildContext context) {
     return Padding(
       padding: EdgeInsets.only(top: SizeConfig.bodyHeight * 0.2),
-      child: const LoadingWidget(size: LoadingSize.small),
+      child: const LoadingWidget(),
     );
   }
 
   Widget _buildNewPageLoading(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 20.h),
-      child: const LoadingWidget(size: LoadingSize.small),
+      child: const LoadingWidget(),
     );
   }
 

@@ -454,10 +454,10 @@ class S {
     );
   }
 
-  /// `We’ve sent a 6-digit code to your email address`
+  /// `We’ve sent a 6-digit code to your phone number`
   String get otpBody {
     return Intl.message(
-      'We’ve sent a 6-digit code to your email address',
+      'We’ve sent a 6-digit code to your phone number',
       name: 'otpBody',
       desc: '',
       args: [],
@@ -1339,9 +1339,9 @@ class S {
     );
   }
 
-  /// `IQD`
+  /// `EGP`
   String get iqd {
-    return Intl.message('IQD', name: 'iqd', desc: '', args: []);
+    return Intl.message('EGP', name: 'iqd', desc: '', args: []);
   }
 
   /// `My Addresses`
@@ -1507,6 +1507,11 @@ class S {
       desc: '',
       args: [],
     );
+  }
+
+  /// `(optional)`
+  String get optional {
+    return Intl.message('(optional)', name: 'optional', desc: '', args: []);
   }
 
   /// `Active Substances`

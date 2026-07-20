@@ -307,7 +307,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تتبع طلباتك بسهولة",
     ),
     "invoice": MessageLookupByLibrary.simpleMessage("الفاتورة"),
-    "iqd": MessageLookupByLibrary.simpleMessage("د.ع"),
+    "iqd": MessageLookupByLibrary.simpleMessage("ج.م"),
     "kg": MessageLookupByLibrary.simpleMessage("كجم"),
     "km": MessageLookupByLibrary.simpleMessage("كم"),
     "language": MessageLookupByLibrary.simpleMessage("اللغة"),

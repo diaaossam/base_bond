@@ -49,7 +49,6 @@ class _QuantityDesignState extends State<QuantityDesign> {
     if (widget.isCart) {
       return Container(
         decoration: BoxDecoration(
-          color: context.colorScheme.onTertiaryFixed,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Row(

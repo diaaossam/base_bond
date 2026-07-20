@@ -42,5 +42,6 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: CreateInsuranceProfileRoute.page),
     AutoRoute(page: PrescriptionOrderDetailsRoute.page),
     AutoRoute(page: OurBranchesRoute.page),
+    AutoRoute(page: ImagePreviewRoute.page),
   ];
 }

@@ -33,8 +33,7 @@ class ProductsPaginationGridList extends StatelessWidget {
                 state: state,
                 fetchNextPage: fetchNextPage,
                 builderDelegate: PagedChildBuilderDelegate<ProductModel>(
-                  firstPageProgressIndicatorBuilder: (context) =>
-                      LoadingWidget(size: LoadingSize.small),
+                  firstPageProgressIndicatorBuilder: (context) => LoadingWidget(),
                   itemBuilder: (context, item, index) => _AnimatedItemWrapper(
                     key: ValueKey('grid_${item.id}'),
                     child: ProductItemWidget(
@@ -49,14 +48,13 @@ class ProductsPaginationGridList extends StatelessWidget {
                   ),
                   noItemsFoundIndicatorBuilder: (context) =>
                       EmptyProductsWidget(),
-                  newPageProgressIndicatorBuilder: (context) =>
-                      LoadingWidget(size: LoadingSize.small),
+                  newPageProgressIndicatorBuilder: (context) => LoadingWidget(),
                 ),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
-                  childAspectRatio: .98,
-                  mainAxisSpacing: 10.h,
-                  crossAxisSpacing: 10.h,
+                  childAspectRatio: 0.8,
+                  mainAxisSpacing: 5.h,
+                  crossAxisSpacing: 5.h,
                 ),
               )
             : PagedSliverList(
@@ -64,7 +62,7 @@ class ProductsPaginationGridList extends StatelessWidget {
                 fetchNextPage: fetchNextPage,
                 builderDelegate: PagedChildBuilderDelegate<ProductModel>(
                   firstPageProgressIndicatorBuilder: (context) =>
-                      LoadingWidget(size: LoadingSize.small),
+                      LoadingWidget(),
                   itemBuilder: (context, item, index) => _AnimatedItemWrapper(
                     key: ValueKey('list_${item.id}'),
                     child: Padding(
@@ -82,8 +80,7 @@ class ProductsPaginationGridList extends StatelessWidget {
                   ),
                   noItemsFoundIndicatorBuilder: (context) =>
                       EmptyProductsWidget(),
-                  newPageProgressIndicatorBuilder: (context) =>
-                      LoadingWidget(size: LoadingSize.small),
+                  newPageProgressIndicatorBuilder: (context) => LoadingWidget(),
                 ),
               ),
       ),
@@ -94,10 +91,7 @@ class ProductsPaginationGridList extends StatelessWidget {
 class _AnimatedItemWrapper extends StatefulWidget {
   final Widget child;
 
-  const _AnimatedItemWrapper({
-    super.key,
-    required this.child,
-  });
+  const _AnimatedItemWrapper({super.key, required this.child});
 
   @override
   State<_AnimatedItemWrapper> createState() => _AnimatedItemWrapperState();
@@ -120,18 +114,12 @@ class _AnimatedItemWrapperState extends State<_AnimatedItemWrapper>
     _opacityAnimation = Tween<double>(
       begin: 0.0,
       end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeOutCubic,
-    ));
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
 
     _slideAnimation = Tween<Offset>(
       begin: const Offset(0, 0.1),
       end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeOutCubic,
-    ));
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
 
     _controller.forward();
   }
@@ -146,10 +134,7 @@ class _AnimatedItemWrapperState extends State<_AnimatedItemWrapper>
   Widget build(BuildContext context) {
     return FadeTransition(
       opacity: _opacityAnimation,
-      child: SlideTransition(
-        position: _slideAnimation,
-        child: widget.child,
-      ),
+      child: SlideTransition(position: _slideAnimation, child: widget.child),
     );
   }
 }

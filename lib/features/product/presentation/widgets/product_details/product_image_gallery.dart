@@ -1,3 +1,5 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:bond/config/router/app_router.gr.dart';
 import 'package:bond/core/extensions/color_extensions.dart';
 import 'package:bond/widgets/image_picker/app_image.dart';
 import 'package:flutter/material.dart';
@@ -77,11 +79,14 @@ class _ProductImageGalleryState extends State<ProductImageGallery> with SingleTi
                 onPageChanged: (value) => setState(() => _selectedImageIndex = value),
                 itemCount: widget.images.length,
                 itemBuilder: (context, index) {
-                  return AppImage.network(
-                    remoteImage: widget.images[index],
-                    fit: BoxFit.cover,
-                    width: double.infinity,
-                    height: double.infinity,
+                  return InkWell(
+                    onTap: () => context.router.push(ImagePreviewRoute(image: widget.images)),
+                    child: AppImage.network(
+                      remoteImage: widget.images[index],
+                      fit: BoxFit.cover,
+                      width: double.infinity,
+                      height: double.infinity,
+                    ),
                   );
                 },
               ),

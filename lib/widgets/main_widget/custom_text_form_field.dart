@@ -208,7 +208,9 @@ class CustomTextFormField extends StatelessWidget {
             initialValue: initialValue,
             focusNode: focusNode,
             onSubmitted: onSubmitted,
-            decoration: decoration ?? InputDecoration(
+            decoration:
+                decoration ??
+                InputDecoration(
                   isDense: true,
                   counter: const SizedBox.shrink(),
                   counterStyle: const TextStyle(height: 0),
@@ -234,7 +236,7 @@ class CustomTextFormField extends StatelessWidget {
                   ),
                   constraints: constraints ?? BoxConstraints(minHeight: 48.h),
                   prefixIconConstraints:
-                  prefixIconConstraints ??
+                      prefixIconConstraints ??
                       BoxConstraints(
                         maxHeight: 40.h,
                         minHeight: 10.h,
@@ -243,13 +245,15 @@ class CustomTextFormField extends StatelessWidget {
                   prefixIcon: prefixIcon,
                   filled: true,
                   border: ThemeHelper().buildMainTffBorder(context: context),
-                  disabledBorder: ThemeHelper().buildMainTffBorder(context: context),
+                  disabledBorder: ThemeHelper().buildMainTffBorder(
+                    context: context,
+                  ),
                   errorBorder: ThemeHelper().buildErrorBorder(),
                   enabledBorder:
-                  enabledBorder ??
+                      enabledBorder ??
                       ThemeHelper().buildMainTffBorder(context: context),
                   focusedBorder:
-                  focusedBorder ??
+                      focusedBorder ??
                       ThemeHelper().buildMainTffBorder(context: context),
                 ),
             keyboardType: keyboardType,
@@ -297,7 +301,7 @@ class CustomTextFormField extends StatelessWidget {
             magnifierConfiguration: magnifierConfiguration,
             dragStartBehavior: dragStartBehavior ?? DragStartBehavior.start,
             contentInsertionConfiguration: contentInsertionConfiguration,
-          )
+          ),
         ],
       ),
     );

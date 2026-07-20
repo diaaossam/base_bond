@@ -9,91 +9,94 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:auto_route/auto_route.dart' as _i33;
+import 'package:auto_route/auto_route.dart' as _i34;
 import 'package:bond/features/auth/presentation/pages/forgot_password_screen.dart'
     as _i10;
 import 'package:bond/features/auth/presentation/pages/login_screen.dart'
-    as _i14;
-import 'package:bond/features/auth/presentation/pages/otp_screen.dart' as _i20;
+    as _i15;
+import 'package:bond/features/auth/presentation/pages/otp_screen.dart' as _i21;
 import 'package:bond/features/auth/presentation/pages/register_screen.dart'
-    as _i27;
-import 'package:bond/features/auth/presentation/pages/reset_password_screen.dart'
     as _i28;
+import 'package:bond/features/auth/presentation/pages/reset_password_screen.dart'
+    as _i29;
 import 'package:bond/features/auth/presentation/pages/update_profile_screen.dart'
-    as _i32;
+    as _i33;
 import 'package:bond/features/chat/data/models/response/ticket_model.dart'
-    as _i38;
+    as _i39;
 import 'package:bond/features/chat/presentation/pages/chat_messages_screen.dart'
     as _i7;
 import 'package:bond/features/chat/presentation/pages/support_chat_screen.dart'
-    as _i31;
+    as _i32;
 import 'package:bond/features/insurance_profile/data/models/insurance_profile_model.dart'
-    as _i39;
+    as _i40;
 import 'package:bond/features/insurance_profile/presentation/pages/create_insurance_profile_screen.dart'
     as _i8;
 import 'package:bond/features/insurance_profile/presentation/pages/insurance_profile_screen.dart'
-    as _i12;
+    as _i13;
 import 'package:bond/features/location/data/models/response/my_address.dart'
-    as _i35;
+    as _i36;
 import 'package:bond/features/location/presentation/pages/add_address_screen.dart'
     as _i1;
 import 'package:bond/features/location/presentation/pages/locations_screen.dart'
-    as _i13;
+    as _i14;
 import 'package:bond/features/location/presentation/pages/pick_location_page.dart'
-    as _i22;
-import 'package:bond/features/main/data/models/category_model.dart' as _i37;
+    as _i23;
+import 'package:bond/features/main/data/models/category_model.dart' as _i38;
 import 'package:bond/features/main/presentation/pages/categories_details_screen.dart'
     as _i5;
 import 'package:bond/features/main/presentation/pages/categories_screen.dart'
     as _i6;
 import 'package:bond/features/main/presentation/pages/home_screen.dart' as _i11;
-import 'package:bond/features/main/presentation/pages/main_layout.dart' as _i15;
+import 'package:bond/features/main/presentation/pages/main_layout.dart' as _i16;
 import 'package:bond/features/main/presentation/pages/our_branches.dart'
-    as _i21;
+    as _i22;
 import 'package:bond/features/notifications/presentation/pages/notifications_screen.dart'
-    as _i16;
-import 'package:bond/features/orders/data/models/response/orders.dart' as _i40;
+    as _i17;
+import 'package:bond/features/orders/data/models/response/orders.dart' as _i42;
 import 'package:bond/features/orders/data/models/response/prescription_order_model.dart'
-    as _i41;
+    as _i43;
 import 'package:bond/features/orders/presentation/pages/cart_screen.dart'
     as _i4;
 import 'package:bond/features/orders/presentation/pages/order_details_page.dart'
-    as _i18;
-import 'package:bond/features/orders/presentation/pages/orders_screen.dart'
     as _i19;
+import 'package:bond/features/orders/presentation/pages/orders_screen.dart'
+    as _i20;
 import 'package:bond/features/orders/presentation/pages/prescription.dart'
-    as _i24;
+    as _i25;
 import 'package:bond/features/orders/presentation/pages/prescription_order_details_page.dart'
-    as _i23;
+    as _i24;
 import 'package:bond/features/product/data/models/request/product_params.dart'
-    as _i36;
+    as _i37;
 import 'package:bond/features/product/data/models/response/product_model.dart'
-    as _i42;
+    as _i44;
 import 'package:bond/features/product/presentation/pages/all_active_substances_page.dart'
     as _i2;
 import 'package:bond/features/product/presentation/pages/all_products_screen.dart'
     as _i3;
 import 'package:bond/features/product/presentation/pages/favourite_products.dart'
     as _i9;
+import 'package:bond/features/product/presentation/pages/image_preivew_screen.dart'
+    as _i12;
 import 'package:bond/features/product/presentation/pages/product_details_screen.dart'
-    as _i26;
+    as _i27;
 import 'package:bond/features/settings/presentation/pages/privacy_screen.dart'
-    as _i25;
+    as _i26;
 import 'package:bond/features/settings/presentation/pages/settings_screen.dart'
-    as _i29;
-import 'package:bond/features/start/presentation/pages/on_boarding_screen.dart'
-    as _i17;
-import 'package:bond/features/start/presentation/pages/splash_screen.dart'
     as _i30;
-import 'package:flutter/material.dart' as _i34;
+import 'package:bond/features/start/presentation/pages/on_boarding_screen.dart'
+    as _i18;
+import 'package:bond/features/start/presentation/pages/splash_screen.dart'
+    as _i31;
+import 'package:collection/collection.dart' as _i41;
+import 'package:flutter/material.dart' as _i35;
 
 /// generated route for
 /// [_i1.AddAddressScreen]
-class AddAddressRoute extends _i33.PageRouteInfo<AddAddressRouteArgs> {
+class AddAddressRoute extends _i34.PageRouteInfo<AddAddressRouteArgs> {
   AddAddressRoute({
-    _i34.Key? key,
-    _i35.MyAddress? address,
-    List<_i33.PageRouteInfo>? children,
+    _i35.Key? key,
+    _i36.MyAddress? address,
+    List<_i34.PageRouteInfo>? children,
   }) : super(
          AddAddressRoute.name,
          args: AddAddressRouteArgs(key: key, address: address),
@@ -102,7 +105,7 @@ class AddAddressRoute extends _i33.PageRouteInfo<AddAddressRouteArgs> {
 
   static const String name = 'AddAddressRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<AddAddressRouteArgs>(
@@ -116,9 +119,9 @@ class AddAddressRoute extends _i33.PageRouteInfo<AddAddressRouteArgs> {
 class AddAddressRouteArgs {
   const AddAddressRouteArgs({this.key, this.address});
 
-  final _i34.Key? key;
+  final _i35.Key? key;
 
-  final _i35.MyAddress? address;
+  final _i36.MyAddress? address;
 
   @override
   String toString() {
@@ -138,13 +141,13 @@ class AddAddressRouteArgs {
 
 /// generated route for
 /// [_i2.AllActiveSubstancesPage]
-class AllActiveSubstancesRoute extends _i33.PageRouteInfo<void> {
-  const AllActiveSubstancesRoute({List<_i33.PageRouteInfo>? children})
+class AllActiveSubstancesRoute extends _i34.PageRouteInfo<void> {
+  const AllActiveSubstancesRoute({List<_i34.PageRouteInfo>? children})
     : super(AllActiveSubstancesRoute.name, initialChildren: children);
 
   static const String name = 'AllActiveSubstancesRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
       return const _i2.AllActiveSubstancesPage();
@@ -154,13 +157,13 @@ class AllActiveSubstancesRoute extends _i33.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i3.AllProductsScreen]
-class AllProductsRoute extends _i33.PageRouteInfo<AllProductsRouteArgs> {
+class AllProductsRoute extends _i34.PageRouteInfo<AllProductsRouteArgs> {
   AllProductsRoute({
-    _i34.Key? key,
+    _i35.Key? key,
     required String title,
-    required _i36.ProductParams initialParams,
+    required _i37.ProductParams initialParams,
     bool fromHome = false,
-    List<_i33.PageRouteInfo>? children,
+    List<_i34.PageRouteInfo>? children,
   }) : super(
          AllProductsRoute.name,
          args: AllProductsRouteArgs(
@@ -174,7 +177,7 @@ class AllProductsRoute extends _i33.PageRouteInfo<AllProductsRouteArgs> {
 
   static const String name = 'AllProductsRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<AllProductsRouteArgs>();
@@ -196,11 +199,11 @@ class AllProductsRouteArgs {
     this.fromHome = false,
   });
 
-  final _i34.Key? key;
+  final _i35.Key? key;
 
   final String title;
 
-  final _i36.ProductParams initialParams;
+  final _i37.ProductParams initialParams;
 
   final bool fromHome;
 
@@ -229,13 +232,13 @@ class AllProductsRouteArgs {
 
 /// generated route for
 /// [_i4.CartScreen]
-class CartRoute extends _i33.PageRouteInfo<void> {
-  const CartRoute({List<_i33.PageRouteInfo>? children})
+class CartRoute extends _i34.PageRouteInfo<void> {
+  const CartRoute({List<_i34.PageRouteInfo>? children})
     : super(CartRoute.name, initialChildren: children);
 
   static const String name = 'CartRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
       return const _i4.CartScreen();
@@ -246,11 +249,11 @@ class CartRoute extends _i33.PageRouteInfo<void> {
 /// generated route for
 /// [_i5.CategoriesDetailsScreen]
 class CategoriesDetailsRoute
-    extends _i33.PageRouteInfo<CategoriesDetailsRouteArgs> {
+    extends _i34.PageRouteInfo<CategoriesDetailsRouteArgs> {
   CategoriesDetailsRoute({
-    _i34.Key? key,
-    required _i37.CategoryModel category,
-    List<_i33.PageRouteInfo>? children,
+    _i35.Key? key,
+    required _i38.CategoryModel category,
+    List<_i34.PageRouteInfo>? children,
   }) : super(
          CategoriesDetailsRoute.name,
          args: CategoriesDetailsRouteArgs(key: key, category: category),
@@ -259,7 +262,7 @@ class CategoriesDetailsRoute
 
   static const String name = 'CategoriesDetailsRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<CategoriesDetailsRouteArgs>();
@@ -274,9 +277,9 @@ class CategoriesDetailsRoute
 class CategoriesDetailsRouteArgs {
   const CategoriesDetailsRouteArgs({this.key, required this.category});
 
-  final _i34.Key? key;
+  final _i35.Key? key;
 
-  final _i37.CategoryModel category;
+  final _i38.CategoryModel category;
 
   @override
   String toString() {
@@ -296,13 +299,13 @@ class CategoriesDetailsRouteArgs {
 
 /// generated route for
 /// [_i6.CategoriesScreen]
-class CategoriesRoute extends _i33.PageRouteInfo<void> {
-  const CategoriesRoute({List<_i33.PageRouteInfo>? children})
+class CategoriesRoute extends _i34.PageRouteInfo<void> {
+  const CategoriesRoute({List<_i34.PageRouteInfo>? children})
     : super(CategoriesRoute.name, initialChildren: children);
 
   static const String name = 'CategoriesRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
       return const _i6.CategoriesScreen();
@@ -312,11 +315,11 @@ class CategoriesRoute extends _i33.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i7.ChatMessagesScreen]
-class ChatMessagesRoute extends _i33.PageRouteInfo<ChatMessagesRouteArgs> {
+class ChatMessagesRoute extends _i34.PageRouteInfo<ChatMessagesRouteArgs> {
   ChatMessagesRoute({
-    _i34.Key? key,
-    required _i38.TicketModel ticketModel,
-    List<_i33.PageRouteInfo>? children,
+    _i35.Key? key,
+    required _i39.TicketModel ticketModel,
+    List<_i34.PageRouteInfo>? children,
   }) : super(
          ChatMessagesRoute.name,
          args: ChatMessagesRouteArgs(key: key, ticketModel: ticketModel),
@@ -325,7 +328,7 @@ class ChatMessagesRoute extends _i33.PageRouteInfo<ChatMessagesRouteArgs> {
 
   static const String name = 'ChatMessagesRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ChatMessagesRouteArgs>();
@@ -340,9 +343,9 @@ class ChatMessagesRoute extends _i33.PageRouteInfo<ChatMessagesRouteArgs> {
 class ChatMessagesRouteArgs {
   const ChatMessagesRouteArgs({this.key, required this.ticketModel});
 
-  final _i34.Key? key;
+  final _i35.Key? key;
 
-  final _i38.TicketModel ticketModel;
+  final _i39.TicketModel ticketModel;
 
   @override
   String toString() {
@@ -363,11 +366,11 @@ class ChatMessagesRouteArgs {
 /// generated route for
 /// [_i8.CreateInsuranceProfileScreen]
 class CreateInsuranceProfileRoute
-    extends _i33.PageRouteInfo<CreateInsuranceProfileRouteArgs> {
+    extends _i34.PageRouteInfo<CreateInsuranceProfileRouteArgs> {
   CreateInsuranceProfileRoute({
-    _i34.Key? key,
-    _i39.InsuranceProfileModel? model,
-    List<_i33.PageRouteInfo>? children,
+    _i35.Key? key,
+    _i40.InsuranceProfileModel? model,
+    List<_i34.PageRouteInfo>? children,
   }) : super(
          CreateInsuranceProfileRoute.name,
          args: CreateInsuranceProfileRouteArgs(key: key, model: model),
@@ -376,7 +379,7 @@ class CreateInsuranceProfileRoute
 
   static const String name = 'CreateInsuranceProfileRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<CreateInsuranceProfileRouteArgs>(
@@ -390,9 +393,9 @@ class CreateInsuranceProfileRoute
 class CreateInsuranceProfileRouteArgs {
   const CreateInsuranceProfileRouteArgs({this.key, this.model});
 
-  final _i34.Key? key;
+  final _i35.Key? key;
 
-  final _i39.InsuranceProfileModel? model;
+  final _i40.InsuranceProfileModel? model;
 
   @override
   String toString() {
@@ -412,13 +415,13 @@ class CreateInsuranceProfileRouteArgs {
 
 /// generated route for
 /// [_i9.FavouriteProductsScreen]
-class FavouriteProductsRoute extends _i33.PageRouteInfo<void> {
-  const FavouriteProductsRoute({List<_i33.PageRouteInfo>? children})
+class FavouriteProductsRoute extends _i34.PageRouteInfo<void> {
+  const FavouriteProductsRoute({List<_i34.PageRouteInfo>? children})
     : super(FavouriteProductsRoute.name, initialChildren: children);
 
   static const String name = 'FavouriteProductsRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
       return const _i9.FavouriteProductsScreen();
@@ -428,13 +431,13 @@ class FavouriteProductsRoute extends _i33.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i10.ForgotPasswordScreen]
-class ForgotPasswordRoute extends _i33.PageRouteInfo<void> {
-  const ForgotPasswordRoute({List<_i33.PageRouteInfo>? children})
+class ForgotPasswordRoute extends _i34.PageRouteInfo<void> {
+  const ForgotPasswordRoute({List<_i34.PageRouteInfo>? children})
     : super(ForgotPasswordRoute.name, initialChildren: children);
 
   static const String name = 'ForgotPasswordRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
       return const _i10.ForgotPasswordScreen();
@@ -444,13 +447,13 @@ class ForgotPasswordRoute extends _i33.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i11.HomeScreen]
-class HomeRoute extends _i33.PageRouteInfo<void> {
-  const HomeRoute({List<_i33.PageRouteInfo>? children})
+class HomeRoute extends _i34.PageRouteInfo<void> {
+  const HomeRoute({List<_i34.PageRouteInfo>? children})
     : super(HomeRoute.name, initialChildren: children);
 
   static const String name = 'HomeRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
       return const _i11.HomeScreen();
@@ -459,60 +462,109 @@ class HomeRoute extends _i33.PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [_i12.InsuranceProfileScreen]
-class InsuranceProfileRoute extends _i33.PageRouteInfo<void> {
-  const InsuranceProfileRoute({List<_i33.PageRouteInfo>? children})
+/// [_i12.ImagePreviewScreen]
+class ImagePreviewRoute extends _i34.PageRouteInfo<ImagePreviewRouteArgs> {
+  ImagePreviewRoute({
+    _i35.Key? key,
+    required List<String> image,
+    List<_i34.PageRouteInfo>? children,
+  }) : super(
+         ImagePreviewRoute.name,
+         args: ImagePreviewRouteArgs(key: key, image: image),
+         initialChildren: children,
+       );
+
+  static const String name = 'ImagePreviewRoute';
+
+  static _i34.PageInfo page = _i34.PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<ImagePreviewRouteArgs>();
+      return _i12.ImagePreviewScreen(key: args.key, image: args.image);
+    },
+  );
+}
+
+class ImagePreviewRouteArgs {
+  const ImagePreviewRouteArgs({this.key, required this.image});
+
+  final _i35.Key? key;
+
+  final List<String> image;
+
+  @override
+  String toString() {
+    return 'ImagePreviewRouteArgs{key: $key, image: $image}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! ImagePreviewRouteArgs) return false;
+    return key == other.key &&
+        const _i41.ListEquality<String>().equals(image, other.image);
+  }
+
+  @override
+  int get hashCode =>
+      key.hashCode ^ const _i41.ListEquality<String>().hash(image);
+}
+
+/// generated route for
+/// [_i13.InsuranceProfileScreen]
+class InsuranceProfileRoute extends _i34.PageRouteInfo<void> {
+  const InsuranceProfileRoute({List<_i34.PageRouteInfo>? children})
     : super(InsuranceProfileRoute.name, initialChildren: children);
 
   static const String name = 'InsuranceProfileRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
-      return const _i12.InsuranceProfileScreen();
+      return const _i13.InsuranceProfileScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i13.LocationsScreen]
-class LocationsRoute extends _i33.PageRouteInfo<void> {
-  const LocationsRoute({List<_i33.PageRouteInfo>? children})
+/// [_i14.LocationsScreen]
+class LocationsRoute extends _i34.PageRouteInfo<void> {
+  const LocationsRoute({List<_i34.PageRouteInfo>? children})
     : super(LocationsRoute.name, initialChildren: children);
 
   static const String name = 'LocationsRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
-      return const _i13.LocationsScreen();
+      return const _i14.LocationsScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i14.LoginScreen]
-class LoginRoute extends _i33.PageRouteInfo<void> {
-  const LoginRoute({List<_i33.PageRouteInfo>? children})
+/// [_i15.LoginScreen]
+class LoginRoute extends _i34.PageRouteInfo<void> {
+  const LoginRoute({List<_i34.PageRouteInfo>? children})
     : super(LoginRoute.name, initialChildren: children);
 
   static const String name = 'LoginRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
-      return const _i14.LoginScreen();
+      return const _i15.LoginScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i15.MainLayoutScreen]
-class MainLayoutRoute extends _i33.PageRouteInfo<MainLayoutRouteArgs> {
+/// [_i16.MainLayoutScreen]
+class MainLayoutRoute extends _i34.PageRouteInfo<MainLayoutRouteArgs> {
   MainLayoutRoute({
-    _i34.Key? key,
+    _i35.Key? key,
     int? initialIndex,
-    List<_i33.PageRouteInfo>? children,
+    List<_i34.PageRouteInfo>? children,
   }) : super(
          MainLayoutRoute.name,
          args: MainLayoutRouteArgs(key: key, initialIndex: initialIndex),
@@ -521,13 +573,13 @@ class MainLayoutRoute extends _i33.PageRouteInfo<MainLayoutRouteArgs> {
 
   static const String name = 'MainLayoutRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<MainLayoutRouteArgs>(
         orElse: () => const MainLayoutRouteArgs(),
       );
-      return _i15.MainLayoutScreen(
+      return _i16.MainLayoutScreen(
         key: args.key,
         initialIndex: args.initialIndex,
       );
@@ -538,7 +590,7 @@ class MainLayoutRoute extends _i33.PageRouteInfo<MainLayoutRouteArgs> {
 class MainLayoutRouteArgs {
   const MainLayoutRouteArgs({this.key, this.initialIndex});
 
-  final _i34.Key? key;
+  final _i35.Key? key;
 
   final int? initialIndex;
 
@@ -559,44 +611,44 @@ class MainLayoutRouteArgs {
 }
 
 /// generated route for
-/// [_i16.NotificationsScreen]
-class NotificationsRoute extends _i33.PageRouteInfo<void> {
-  const NotificationsRoute({List<_i33.PageRouteInfo>? children})
+/// [_i17.NotificationsScreen]
+class NotificationsRoute extends _i34.PageRouteInfo<void> {
+  const NotificationsRoute({List<_i34.PageRouteInfo>? children})
     : super(NotificationsRoute.name, initialChildren: children);
 
   static const String name = 'NotificationsRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
-      return const _i16.NotificationsScreen();
+      return const _i17.NotificationsScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i17.OnBoardingScreen]
-class OnBoardingRoute extends _i33.PageRouteInfo<void> {
-  const OnBoardingRoute({List<_i33.PageRouteInfo>? children})
+/// [_i18.OnBoardingScreen]
+class OnBoardingRoute extends _i34.PageRouteInfo<void> {
+  const OnBoardingRoute({List<_i34.PageRouteInfo>? children})
     : super(OnBoardingRoute.name, initialChildren: children);
 
   static const String name = 'OnBoardingRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
-      return const _i17.OnBoardingScreen();
+      return const _i18.OnBoardingScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i18.OrderDetailsPage]
-class OrderDetailsRoute extends _i33.PageRouteInfo<OrderDetailsRouteArgs> {
+/// [_i19.OrderDetailsPage]
+class OrderDetailsRoute extends _i34.PageRouteInfo<OrderDetailsRouteArgs> {
   OrderDetailsRoute({
-    _i34.Key? key,
-    required _i40.Orders order,
-    List<_i33.PageRouteInfo>? children,
+    _i35.Key? key,
+    required _i42.Orders order,
+    List<_i34.PageRouteInfo>? children,
   }) : super(
          OrderDetailsRoute.name,
          args: OrderDetailsRouteArgs(key: key, order: order),
@@ -605,11 +657,11 @@ class OrderDetailsRoute extends _i33.PageRouteInfo<OrderDetailsRouteArgs> {
 
   static const String name = 'OrderDetailsRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<OrderDetailsRouteArgs>();
-      return _i18.OrderDetailsPage(key: args.key, order: args.order);
+      return _i19.OrderDetailsPage(key: args.key, order: args.order);
     },
   );
 }
@@ -617,9 +669,9 @@ class OrderDetailsRoute extends _i33.PageRouteInfo<OrderDetailsRouteArgs> {
 class OrderDetailsRouteArgs {
   const OrderDetailsRouteArgs({this.key, required this.order});
 
-  final _i34.Key? key;
+  final _i35.Key? key;
 
-  final _i40.Orders order;
+  final _i42.Orders order;
 
   @override
   String toString() {
@@ -638,13 +690,13 @@ class OrderDetailsRouteArgs {
 }
 
 /// generated route for
-/// [_i19.OrdersScreen]
-class OrdersRoute extends _i33.PageRouteInfo<OrdersRouteArgs> {
+/// [_i20.OrdersScreen]
+class OrdersRoute extends _i34.PageRouteInfo<OrdersRouteArgs> {
   OrdersRoute({
-    _i34.Key? key,
+    _i35.Key? key,
     required String type,
     required String title,
-    List<_i33.PageRouteInfo>? children,
+    List<_i34.PageRouteInfo>? children,
   }) : super(
          OrdersRoute.name,
          args: OrdersRouteArgs(key: key, type: type, title: title),
@@ -653,11 +705,11 @@ class OrdersRoute extends _i33.PageRouteInfo<OrdersRouteArgs> {
 
   static const String name = 'OrdersRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<OrdersRouteArgs>();
-      return _i19.OrdersScreen(
+      return _i20.OrdersScreen(
         key: args.key,
         type: args.type,
         title: args.title,
@@ -669,7 +721,7 @@ class OrdersRoute extends _i33.PageRouteInfo<OrdersRouteArgs> {
 class OrdersRouteArgs {
   const OrdersRouteArgs({this.key, required this.type, required this.title});
 
-  final _i34.Key? key;
+  final _i35.Key? key;
 
   final String type;
 
@@ -692,13 +744,13 @@ class OrdersRouteArgs {
 }
 
 /// generated route for
-/// [_i20.OtpScreen]
-class OtpRoute extends _i33.PageRouteInfo<OtpRouteArgs> {
+/// [_i21.OtpScreen]
+class OtpRoute extends _i34.PageRouteInfo<OtpRouteArgs> {
   OtpRoute({
-    _i34.Key? key,
+    _i35.Key? key,
     required String phone,
     required bool isLogin,
-    List<_i33.PageRouteInfo>? children,
+    List<_i34.PageRouteInfo>? children,
   }) : super(
          OtpRoute.name,
          args: OtpRouteArgs(key: key, phone: phone, isLogin: isLogin),
@@ -707,11 +759,11 @@ class OtpRoute extends _i33.PageRouteInfo<OtpRouteArgs> {
 
   static const String name = 'OtpRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<OtpRouteArgs>();
-      return _i20.OtpScreen(
+      return _i21.OtpScreen(
         key: args.key,
         phone: args.phone,
         isLogin: args.isLogin,
@@ -723,7 +775,7 @@ class OtpRoute extends _i33.PageRouteInfo<OtpRouteArgs> {
 class OtpRouteArgs {
   const OtpRouteArgs({this.key, required this.phone, required this.isLogin});
 
-  final _i34.Key? key;
+  final _i35.Key? key;
 
   final String phone;
 
@@ -746,45 +798,45 @@ class OtpRouteArgs {
 }
 
 /// generated route for
-/// [_i21.OurBranchesScreen]
-class OurBranchesRoute extends _i33.PageRouteInfo<void> {
-  const OurBranchesRoute({List<_i33.PageRouteInfo>? children})
+/// [_i22.OurBranchesScreen]
+class OurBranchesRoute extends _i34.PageRouteInfo<void> {
+  const OurBranchesRoute({List<_i34.PageRouteInfo>? children})
     : super(OurBranchesRoute.name, initialChildren: children);
 
   static const String name = 'OurBranchesRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
-      return const _i21.OurBranchesScreen();
+      return const _i22.OurBranchesScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i22.PickLocationScreen]
-class PickLocationRoute extends _i33.PageRouteInfo<void> {
-  const PickLocationRoute({List<_i33.PageRouteInfo>? children})
+/// [_i23.PickLocationScreen]
+class PickLocationRoute extends _i34.PageRouteInfo<void> {
+  const PickLocationRoute({List<_i34.PageRouteInfo>? children})
     : super(PickLocationRoute.name, initialChildren: children);
 
   static const String name = 'PickLocationRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
-      return const _i22.PickLocationScreen();
+      return const _i23.PickLocationScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i23.PrescriptionOrderDetailsPage]
+/// [_i24.PrescriptionOrderDetailsPage]
 class PrescriptionOrderDetailsRoute
-    extends _i33.PageRouteInfo<PrescriptionOrderDetailsRouteArgs> {
+    extends _i34.PageRouteInfo<PrescriptionOrderDetailsRouteArgs> {
   PrescriptionOrderDetailsRoute({
-    _i34.Key? key,
-    required _i41.PrescriptionOrderModel order,
-    List<_i33.PageRouteInfo>? children,
+    _i35.Key? key,
+    required _i43.PrescriptionOrderModel order,
+    List<_i34.PageRouteInfo>? children,
   }) : super(
          PrescriptionOrderDetailsRoute.name,
          args: PrescriptionOrderDetailsRouteArgs(key: key, order: order),
@@ -793,11 +845,11 @@ class PrescriptionOrderDetailsRoute
 
   static const String name = 'PrescriptionOrderDetailsRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<PrescriptionOrderDetailsRouteArgs>();
-      return _i23.PrescriptionOrderDetailsPage(
+      return _i24.PrescriptionOrderDetailsPage(
         key: args.key,
         order: args.order,
       );
@@ -808,9 +860,9 @@ class PrescriptionOrderDetailsRoute
 class PrescriptionOrderDetailsRouteArgs {
   const PrescriptionOrderDetailsRouteArgs({this.key, required this.order});
 
-  final _i34.Key? key;
+  final _i35.Key? key;
 
-  final _i41.PrescriptionOrderModel order;
+  final _i43.PrescriptionOrderModel order;
 
   @override
   String toString() {
@@ -829,12 +881,12 @@ class PrescriptionOrderDetailsRouteArgs {
 }
 
 /// generated route for
-/// [_i24.PrescriptionScreen]
-class PrescriptionRoute extends _i33.PageRouteInfo<PrescriptionRouteArgs> {
+/// [_i25.PrescriptionScreen]
+class PrescriptionRoute extends _i34.PageRouteInfo<PrescriptionRouteArgs> {
   PrescriptionRoute({
-    _i34.Key? key,
+    _i35.Key? key,
     required bool isInsurance,
-    List<_i33.PageRouteInfo>? children,
+    List<_i34.PageRouteInfo>? children,
   }) : super(
          PrescriptionRoute.name,
          args: PrescriptionRouteArgs(key: key, isInsurance: isInsurance),
@@ -843,11 +895,11 @@ class PrescriptionRoute extends _i33.PageRouteInfo<PrescriptionRouteArgs> {
 
   static const String name = 'PrescriptionRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<PrescriptionRouteArgs>();
-      return _i24.PrescriptionScreen(
+      return _i25.PrescriptionScreen(
         key: args.key,
         isInsurance: args.isInsurance,
       );
@@ -858,7 +910,7 @@ class PrescriptionRoute extends _i33.PageRouteInfo<PrescriptionRouteArgs> {
 class PrescriptionRouteArgs {
   const PrescriptionRouteArgs({this.key, required this.isInsurance});
 
-  final _i34.Key? key;
+  final _i35.Key? key;
 
   final bool isInsurance;
 
@@ -879,13 +931,13 @@ class PrescriptionRouteArgs {
 }
 
 /// generated route for
-/// [_i25.PrivacyScreen]
-class PrivacyRoute extends _i33.PageRouteInfo<PrivacyRouteArgs> {
+/// [_i26.PrivacyScreen]
+class PrivacyRoute extends _i34.PageRouteInfo<PrivacyRouteArgs> {
   PrivacyRoute({
-    _i34.Key? key,
+    _i35.Key? key,
     required String title,
     required num id,
-    List<_i33.PageRouteInfo>? children,
+    List<_i34.PageRouteInfo>? children,
   }) : super(
          PrivacyRoute.name,
          args: PrivacyRouteArgs(key: key, title: title, id: id),
@@ -894,11 +946,11 @@ class PrivacyRoute extends _i33.PageRouteInfo<PrivacyRouteArgs> {
 
   static const String name = 'PrivacyRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<PrivacyRouteArgs>();
-      return _i25.PrivacyScreen(key: args.key, title: args.title, id: args.id);
+      return _i26.PrivacyScreen(key: args.key, title: args.title, id: args.id);
     },
   );
 }
@@ -906,7 +958,7 @@ class PrivacyRoute extends _i33.PageRouteInfo<PrivacyRouteArgs> {
 class PrivacyRouteArgs {
   const PrivacyRouteArgs({this.key, required this.title, required this.id});
 
-  final _i34.Key? key;
+  final _i35.Key? key;
 
   final String title;
 
@@ -929,12 +981,12 @@ class PrivacyRouteArgs {
 }
 
 /// generated route for
-/// [_i26.ProductDetailsScreen]
-class ProductDetailsRoute extends _i33.PageRouteInfo<ProductDetailsRouteArgs> {
+/// [_i27.ProductDetailsScreen]
+class ProductDetailsRoute extends _i34.PageRouteInfo<ProductDetailsRouteArgs> {
   ProductDetailsRoute({
-    _i34.Key? key,
-    required _i42.ProductModel product,
-    List<_i33.PageRouteInfo>? children,
+    _i35.Key? key,
+    required _i44.ProductModel product,
+    List<_i34.PageRouteInfo>? children,
   }) : super(
          ProductDetailsRoute.name,
          args: ProductDetailsRouteArgs(key: key, product: product),
@@ -943,11 +995,11 @@ class ProductDetailsRoute extends _i33.PageRouteInfo<ProductDetailsRouteArgs> {
 
   static const String name = 'ProductDetailsRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ProductDetailsRouteArgs>();
-      return _i26.ProductDetailsScreen(key: args.key, product: args.product);
+      return _i27.ProductDetailsScreen(key: args.key, product: args.product);
     },
   );
 }
@@ -955,9 +1007,9 @@ class ProductDetailsRoute extends _i33.PageRouteInfo<ProductDetailsRouteArgs> {
 class ProductDetailsRouteArgs {
   const ProductDetailsRouteArgs({this.key, required this.product});
 
-  final _i34.Key? key;
+  final _i35.Key? key;
 
-  final _i42.ProductModel product;
+  final _i44.ProductModel product;
 
   @override
   String toString() {
@@ -976,28 +1028,28 @@ class ProductDetailsRouteArgs {
 }
 
 /// generated route for
-/// [_i27.RegisterScreen]
-class RegisterRoute extends _i33.PageRouteInfo<void> {
-  const RegisterRoute({List<_i33.PageRouteInfo>? children})
+/// [_i28.RegisterScreen]
+class RegisterRoute extends _i34.PageRouteInfo<void> {
+  const RegisterRoute({List<_i34.PageRouteInfo>? children})
     : super(RegisterRoute.name, initialChildren: children);
 
   static const String name = 'RegisterRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
-      return const _i27.RegisterScreen();
+      return const _i28.RegisterScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i28.ResetPasswordScreen]
-class ResetPasswordRoute extends _i33.PageRouteInfo<ResetPasswordRouteArgs> {
+/// [_i29.ResetPasswordScreen]
+class ResetPasswordRoute extends _i34.PageRouteInfo<ResetPasswordRouteArgs> {
   ResetPasswordRoute({
-    _i34.Key? key,
+    _i35.Key? key,
     required String email,
-    List<_i33.PageRouteInfo>? children,
+    List<_i34.PageRouteInfo>? children,
   }) : super(
          ResetPasswordRoute.name,
          args: ResetPasswordRouteArgs(key: key, email: email),
@@ -1006,11 +1058,11 @@ class ResetPasswordRoute extends _i33.PageRouteInfo<ResetPasswordRouteArgs> {
 
   static const String name = 'ResetPasswordRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ResetPasswordRouteArgs>();
-      return _i28.ResetPasswordScreen(key: args.key, email: args.email);
+      return _i29.ResetPasswordScreen(key: args.key, email: args.email);
     },
   );
 }
@@ -1018,7 +1070,7 @@ class ResetPasswordRoute extends _i33.PageRouteInfo<ResetPasswordRouteArgs> {
 class ResetPasswordRouteArgs {
   const ResetPasswordRouteArgs({this.key, required this.email});
 
-  final _i34.Key? key;
+  final _i35.Key? key;
 
   final String email;
 
@@ -1039,65 +1091,65 @@ class ResetPasswordRouteArgs {
 }
 
 /// generated route for
-/// [_i29.SettingsScreen]
-class SettingsRoute extends _i33.PageRouteInfo<void> {
-  const SettingsRoute({List<_i33.PageRouteInfo>? children})
+/// [_i30.SettingsScreen]
+class SettingsRoute extends _i34.PageRouteInfo<void> {
+  const SettingsRoute({List<_i34.PageRouteInfo>? children})
     : super(SettingsRoute.name, initialChildren: children);
 
   static const String name = 'SettingsRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
-      return const _i29.SettingsScreen();
+      return const _i30.SettingsScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i30.SplashScreen]
-class SplashRoute extends _i33.PageRouteInfo<void> {
-  const SplashRoute({List<_i33.PageRouteInfo>? children})
+/// [_i31.SplashScreen]
+class SplashRoute extends _i34.PageRouteInfo<void> {
+  const SplashRoute({List<_i34.PageRouteInfo>? children})
     : super(SplashRoute.name, initialChildren: children);
 
   static const String name = 'SplashRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
-      return const _i30.SplashScreen();
+      return const _i31.SplashScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i31.SupportChatScreen]
-class SupportChatRoute extends _i33.PageRouteInfo<void> {
-  const SupportChatRoute({List<_i33.PageRouteInfo>? children})
+/// [_i32.SupportChatScreen]
+class SupportChatRoute extends _i34.PageRouteInfo<void> {
+  const SupportChatRoute({List<_i34.PageRouteInfo>? children})
     : super(SupportChatRoute.name, initialChildren: children);
 
   static const String name = 'SupportChatRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
-      return const _i31.SupportChatScreen();
+      return const _i32.SupportChatScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i32.UpdateProfileScreen]
-class UpdateProfileRoute extends _i33.PageRouteInfo<void> {
-  const UpdateProfileRoute({List<_i33.PageRouteInfo>? children})
+/// [_i33.UpdateProfileScreen]
+class UpdateProfileRoute extends _i34.PageRouteInfo<void> {
+  const UpdateProfileRoute({List<_i34.PageRouteInfo>? children})
     : super(UpdateProfileRoute.name, initialChildren: children);
 
   static const String name = 'UpdateProfileRoute';
 
-  static _i33.PageInfo page = _i33.PageInfo(
+  static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
-      return const _i32.UpdateProfileScreen();
+      return const _i33.UpdateProfileScreen();
     },
   );
 }

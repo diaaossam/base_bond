@@ -29,17 +29,13 @@ class MobileNumberField extends StatelessWidget {
       textDirection: TextDirection.ltr,
       child: CustomTextFormField(
         initialValue: data,
-        inputFormatters: [
-          FilteringTextInputFormatter.deny(RegExp(r'^0+')),
-        ],
+        inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r'^0+'))],
         textDirection: TextDirection.ltr,
         validator: isRequired
             ? FormBuilderValidators.compose([
                 FormBuilderValidators.phoneNumber(
                   errorText: context.localizations.validation,
                 ),
-                FormBuilderValidators.max(10),
-                FormBuilderValidators.min(10),
                 FormBuilderValidators.required(
                   errorText: context.localizations.validation,
                 ),
@@ -64,7 +60,7 @@ class MobileNumberField extends StatelessWidget {
             10.horizontalSpace,
           ],
         ),
-        autovalidateMode: AutovalidateMode.always,
+        autovalidateMode: AutovalidateMode.onUserInteraction,
         suffixIcon: AppImage.asset(Assets.icons.phone, size: 20),
       ),
     );

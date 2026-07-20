@@ -57,6 +57,12 @@ class BannersModel {
   String? status;
   List<num>? ids;
 
+  bool get isBanner => type?.trim().toLowerCase() == 'banner';
+
+  bool get isPopup => type?.trim().toLowerCase() == 'popup';
+
+  int get normalizedDisplayOrder => displayOrder?.toInt() ?? 0;
+
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['id'] = id;

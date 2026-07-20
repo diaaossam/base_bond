@@ -44,14 +44,14 @@ class PrescriptionPaginationList extends StatelessWidget {
   Widget _buildFirstPageLoading(BuildContext context) {
     return Padding(
       padding: EdgeInsets.only(top: SizeConfig.bodyHeight * 0.2),
-      child: const LoadingWidget(size: LoadingSize.small),
+      child: const LoadingWidget(),
     );
   }
 
   Widget _buildNewPageLoading(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 20.h),
-      child: const LoadingWidget(size: LoadingSize.small),
+      child: const LoadingWidget(),
     );
   }
 

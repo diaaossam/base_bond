@@ -47,6 +47,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/category.svg
   String get category => 'assets/icons/category.svg';
 
+  /// File path: assets/icons/close.svg
+  String get close => 'assets/icons/close.svg';
+
   /// File path: assets/icons/delete.svg
   String get delete => 'assets/icons/delete.svg';
 
@@ -168,6 +171,7 @@ class $AssetsIconsGen {
     arrowTop,
     camera,
     category,
+    close,
     delete,
     edit2,
     egypt,
@@ -217,6 +221,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/background_splash.png
   AssetGenImage get backgroundSplash =>
       const AssetGenImage('assets/images/background_splash.png');
+
+  /// File path: assets/images/badge_red.png
+  AssetGenImage get badgeRed =>
+      const AssetGenImage('assets/images/badge_red.png');
 
   /// File path: assets/images/chatting-01.png
   AssetGenImage get chatting01 =>
@@ -282,6 +290,7 @@ class $AssetsImagesGen {
   List<AssetGenImage> get values => [
     alertSquare,
     backgroundSplash,
+    badgeRed,
     chatting01,
     coins01,
     insurance,

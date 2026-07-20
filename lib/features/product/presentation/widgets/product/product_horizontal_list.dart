@@ -5,9 +5,8 @@ import 'package:bond/features/settings/presentation/widgets/settings_helper.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../../../data/models/response/product_model.dart';
-import 'product_item_widget.dart';
+import 'product_item_horizontal_widget.dart';
 
 class ProductHorizontalList extends StatefulWidget {
   final List<ProductModel> products;
@@ -82,7 +81,7 @@ class _ProductHorizontalListState extends State<ProductHorizontalList>
     return BlocBuilder<WishlistCubit, BaseState>(
       builder: (context, state) {
         return SizedBox(
-          height:widget.height?? 230.h,
+          height:widget.height?? 280.h,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -96,7 +95,7 @@ class _ProductHorizontalListState extends State<ProductHorizontalList>
                     opacity: _fadeAnimations[index].value,
                     child: Transform.translate(
                       offset: Offset(0, _slideAnimations[index].value),
-                      child: ProductItemWidget(
+                      child: ProductItemHorizontalWidget(
                         key: ValueKey("Product-${item.id}"),
                         isLiked: item.isAddedToFavourite ?? false,
                         onFavTapped: (data) {

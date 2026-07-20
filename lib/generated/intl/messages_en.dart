@@ -336,7 +336,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Easily Track Your Orders",
     ),
     "invoice": MessageLookupByLibrary.simpleMessage("Invoice"),
-    "iqd": MessageLookupByLibrary.simpleMessage("IQD"),
+    "iqd": MessageLookupByLibrary.simpleMessage("EGP"),
     "kg": MessageLookupByLibrary.simpleMessage("kg"),
     "km": MessageLookupByLibrary.simpleMessage("km"),
     "language": MessageLookupByLibrary.simpleMessage("Language"),
@@ -425,6 +425,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "notifyWhenAvailableSuccess": MessageLookupByLibrary.simpleMessage(
       "We will notify you when the product is available",
     ),
+    "optional": MessageLookupByLibrary.simpleMessage("(optional)"),
     "or": MessageLookupByLibrary.simpleMessage("Or"),
     "orderCanceled": MessageLookupByLibrary.simpleMessage(
       "Order has been canceled",
@@ -453,7 +454,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "otherCompany": MessageLookupByLibrary.simpleMessage("Other"),
     "otpBody": MessageLookupByLibrary.simpleMessage(
-      "We’ve sent a 6-digit code to your email address",
+      "We’ve sent a 6-digit code to your phone number",
     ),
     "otpBodyPhone": m0,
     "otpSentTo": m1,

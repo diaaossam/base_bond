@@ -29,7 +29,7 @@ abstract class AuthRemoteDataSource {
 
   Future<UserModel> getUserData();
 
-  Future<Unit> loginUser({required LoginParams loginParams});
+  Future<String> loginUser({required LoginParams loginParams});
 
   Future<bool> socialLogin({required SocialEnum socialEnum});
 
@@ -103,11 +103,11 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   }
 
   @override
-  Future<Unit> loginUser({required LoginParams loginParams}) async {
+  Future<String> loginUser({required LoginParams loginParams}) async {
     final data = await dioConsumer
         .post(EndPoints.login)
         .body(loginParams.toJson())
-        .factory((json) => UserModel.fromJson(json['data']['user']))
+        .factory((json) => json['message'])
         .execute();
 
     return data;

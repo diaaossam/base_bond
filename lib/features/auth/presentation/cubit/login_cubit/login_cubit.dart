@@ -7,7 +7,7 @@ import '../../../data/models/request/login_params.dart';
 import '../../../data/repositories/auth_repo_impl.dart';
 
 @injectable
-class LoginCubit extends Cubit<BaseState<Unit>> with AsyncHandler<Unit> {
+class LoginCubit extends Cubit<BaseState<String>> with AsyncHandler<String> {
   final AuthRepositoryImpl authRepositoryImpl;
 
   LoginCubit(this.authRepositoryImpl) : super(BaseState());
