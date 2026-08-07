@@ -4,7 +4,6 @@ import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/core/utils/app_size.dart';
 import 'package:bond/features/auth/data/models/request/otp_params.dart';
 import 'package:bond/features/auth/presentation/cubit/otp/otp_cubit.dart';
-import 'package:bond/widgets/main_widget/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -31,7 +30,7 @@ class _OtpFormWidgetState extends State<OtpFormWidget> {
   Widget build(BuildContext context) {
     return BlocConsumer<OtpCubit, BaseState<void>>(
       listener: (context, state) {
-        if (state.isSuccess) {
+        if (state.isSuccess && state.identifier == 'verifyOtp') {
           context.router.pushAndPopUntil(
             MainLayoutRoute(),
             predicate: (route) => false,
@@ -97,14 +96,14 @@ class _OtpFormWidgetState extends State<OtpFormWidget> {
                 ),
                 SizedBox(height: SizeConfig.bodyHeight * .04),
                 OtpTimerDesign(
-                  onFinish: () {
-                    context.read<OtpCubit>().resendOtp(
+                  isLoading: state.isLoading && state.identifier == 'resendOtp',
+                  onResend: () {
+                    return context.read<OtpCubit>().resendOtp(
                       phone: widget.phone,
                       isLogin: widget.isLogin,
                     );
                   },
                 ),
-
               ],
             ),
           ),

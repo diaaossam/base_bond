@@ -26,7 +26,8 @@ class CartItemDesign extends StatefulWidget {
   State<CartItemDesign> createState() => _CartItemDesignState();
 }
 
-class _CartItemDesignState extends State<CartItemDesign> with SingleTickerProviderStateMixin {
+class _CartItemDesignState extends State<CartItemDesign>
+    with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<CartCubit, BaseState<CartStateData>>(
@@ -58,10 +59,7 @@ class _CartItemDesignState extends State<CartItemDesign> with SingleTickerProvid
                     child: AppImage.network(
                       height: SizeConfig.bodyHeight * .12,
                       width: SizeConfig.screenWidth * .25,
-                      remoteImage:
-                          widget.cartItem.productModel?.images?.isNotEmpty == true
-                          ? widget.cartItem.productModel!.images![0]
-                          : widget.cartItem.productModel?.featureImage,
+                      remoteImage: widget.cartItem.productModel!.featureImage,
                       fit: BoxFit.cover,
                     ),
                   ),
@@ -98,7 +96,7 @@ class _CartItemDesignState extends State<CartItemDesign> with SingleTickerProvid
                           ),
                           child: AppText(
                             text:
-                            "${widget.cartItem.price?.toStringAsFixed(0)} ${context.localizations.egp}",
+                                "${widget.cartItem.price?.toStringAsFixed(0)} ${context.localizations.egp}",
                             fontWeight: FontWeight.w500,
                             textSize: 11,
                             color: context.colorScheme.tertiary,

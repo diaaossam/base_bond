@@ -113,7 +113,7 @@ class _QuantityDesignState extends State<QuantityDesign> {
         child: Container(
           margin: EdgeInsetsGeometry.only(bottom: 20, top: 5),
           decoration: BoxDecoration(
-            color: context.colorScheme.onTertiaryFixed,
+            color: context.colorScheme.surfaceContainer,
             borderRadius: BorderRadius.circular(20),
           ),
           child: Row(

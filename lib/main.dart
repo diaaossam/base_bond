@@ -5,5 +5,5 @@ import 'initialization.dart';
 
 Future<void> main() async {
   await initializeApp();
-  runApp(MyApp());
+  runApp(const AppRestart());
 }

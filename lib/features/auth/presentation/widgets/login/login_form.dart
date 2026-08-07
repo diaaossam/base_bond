@@ -1,5 +1,7 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:bond/config/router/app_router.gr.dart';
+import 'package:bond/config/theme/theme_helper.dart';
 import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/core/extensions/app_localizations_extension.dart';
 import 'package:bond/core/extensions/color_extensions.dart';
@@ -26,69 +28,130 @@ class LoginForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(top: SizeConfig.bodyHeight * .3),
-      padding: EdgeInsets.symmetric(horizontal: SizeConfig.screenWidth * .04),
-      decoration: BoxDecoration(
-        color: context.colorScheme.surface,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
-      ),
-      height: SizeConfig.bodyHeight,
-      child: FormBuilder(
-        key: _formKey,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-             SizedBox(height: SizeConfig.bodyHeight*.04,),
-              AppText(text: context.localizations.loginTitle,fontWeight: FontWeight.w700,textSize: 20,),
-              SizedBox(height: SizeConfig.bodyHeight*.02,),
-              AppText(text: context.localizations.loginBody,textSize: 12,fontWeight: FontWeight.w500  ,),
-              SizedBox(height: SizeConfig.bodyHeight * .04),
-              MobileNumberField(
-                title: context.localizations.phoneNumber,
+    final scheme = context.colorScheme;
+
+    return Align(
+      child: FadeInUp(
+        duration: const Duration(milliseconds: 550),
+        child: Container(
+          margin: EdgeInsets.only(top: SizeConfig.bodyHeight * 0.28),
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: scheme.surface,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(32.r)),
+            boxShadow: [
+              BoxShadow(
+                color: scheme.shadow.withValues(alpha: 0.12),
+                blurRadius: 32,
+                offset: const Offset(0, -8),
               ),
-              SizedBox(height: SizeConfig.bodyHeight * .04),
-              BlocConsumer<LoginCubit, BaseState>(
-                listener: (context, state) {
-                  if (state.isSuccess) {
-                    AppConstant.showCustomSnakeBar(context, state.data, true);
-                    context.router.push(
-                      OtpRoute(phone: _formKey.fieldValue("phone"),isLogin: true),
-                    );
-                  }
-                },
-                builder: (context, state) {
-                  return CustomButton(
-                    text: context.localizations.login,
-                    isLoading: state.isLoading,
-                    press: () {
-                      if (!_formKey.currentState!.saveAndValidate()) {
-                        return;
-                      }
-                      context.read<LoginCubit>().sendOtp(
-                        loginParams: LoginParams(
-                          phone: _formKey.fieldValue("phone"),
-                        ),
-                      );
-                    },
-                  );
-                },
-              ),
-              SizedBox(height: SizeConfig.bodyHeight * .02),
-              CustomButton.outline(
-                text: context.localizations.loginAsGuest,
-                press: () => context.router.pushAndPopUntil(
-                  MainLayoutRoute(),
-                  predicate: (route) => false,
-                ),
-              ),
-              SizedBox(height: SizeConfig.bodyHeight * .02),
-              DontHaveAccountWidget(),
-              SizedBox(height: SizeConfig.bodyHeight * .04),
-              SocialButtonDesign(),
             ],
+          ),
+          child: FormBuilder(
+            key: _formKey,
+            child: SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(
+                24.w,
+                28.h,
+                24.w,
+                MediaQuery.viewInsetsOf(context).bottom + 28.h,
+              ),
+              keyboardDismissBehavior:
+                  ScrollViewKeyboardDismissBehavior.onDrag,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  FadeIn(
+                    delay: const Duration(milliseconds: 120),
+                    child: Column(
+                      children: [
+                        AppText(
+                          text: context.localizations.loginTitle,
+                          fontWeight: FontWeight.w700,
+                          textSize: 20,
+                          color: scheme.onSurface,
+                        ),
+                        SizedBox(height: 8.h),
+                        AppText(
+                          text: context.localizations.loginBody,
+                          textSize: 12,
+                          fontWeight: FontWeight.w400,
+                          color: scheme.onSurfaceVariant,
+                          align: TextAlign.center,
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 28.h),
+                  FadeInUp(
+                    delay: const Duration(milliseconds: 180),
+                    child: MobileNumberField(
+                      title: context.localizations.phoneNumber,
+                    ),
+                  ),
+                  SizedBox(height: 24.h),
+                  FadeInUp(
+                    delay: const Duration(milliseconds: 240),
+                    child: BlocConsumer<LoginCubit, BaseState>(
+                      listener: (context, state) {
+                        if (state.isSuccess) {
+                          AppConstant.showCustomSnakeBar(
+                            context,
+                            state.data,
+                            true,
+                          );
+                          context.router.push(
+                            OtpRoute(
+                              phone: _formKey.fieldValue("phone"),
+                              isLogin: true,
+                            ),
+                          );
+                        }
+                      },
+                      builder: (context, state) {
+                        return CustomButton(
+                          text: context.localizations.login,
+                          isLoading: state.isLoading,
+                          radius: ThemeHelper.buttonRadius,
+                          press: () {
+                            if (!_formKey.currentState!.saveAndValidate()) {
+                              return;
+                            }
+                            context.read<LoginCubit>().sendOtp(
+                              loginParams: LoginParams(
+                                phone: _formKey.fieldValue("phone"),
+                              ),
+                            );
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                  SizedBox(height: 12.h),
+                  FadeInUp(
+                    delay: const Duration(milliseconds: 280),
+                    child: CustomButton.outline(
+                      text: context.localizations.loginAsGuest,
+                      radius: ThemeHelper.buttonRadius,
+                      press: () => context.router.pushAndPopUntil(
+                        MainLayoutRoute(),
+                        predicate: (route) => false,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 20.h),
+                  FadeIn(
+                    delay: const Duration(milliseconds: 320),
+                    child: const DontHaveAccountWidget(),
+                  ),
+                  SizedBox(height: 24.h),
+                  FadeInUp(
+                    delay: const Duration(milliseconds: 360),
+                    child: const SocialButtonDesign(),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
       ),

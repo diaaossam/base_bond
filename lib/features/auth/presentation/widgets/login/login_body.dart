@@ -1,10 +1,10 @@
-import 'package:bond/core/extensions/app_localizations_extension.dart';
-import 'package:bond/core/extensions/color_extensions.dart';
+import 'package:animate_do/animate_do.dart';
+import 'package:bond/core/utils/app_size.dart';
 import 'package:bond/gen/assets.gen.dart';
+import 'package:bond/widgets/design/auth_hero_background.dart';
 import 'package:bond/widgets/image_picker/app_image.dart';
-import 'package:bond/widgets/main_widget/app_text.dart';
 import 'package:flutter/material.dart';
-import '../../../../../core/utils/app_size.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'login_form.dart';
 
 class LoginBodyWidget extends StatelessWidget {
@@ -14,28 +14,24 @@ class LoginBodyWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        Container(
-          width: double.infinity,
-          color: context.colorScheme.primary,
-          height: SizeConfig.bodyHeight * .5,
-        ),
-        LoginForm(),
+        const AuthHeroBackground(heightFactor: 0.4),
         SafeArea(
-          child: Center(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SizedBox(height: SizeConfig.bodyHeight*.02,),
-                Center(
-                  child: AppImage.asset(
-                    fit: BoxFit.cover,
-                    Assets.images.logoWhite.path,
-                    height: SizeConfig.bodyHeight * .15,
-                  ),
-                ),],
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: FadeInDown(
+              duration: const Duration(milliseconds: 500),
+              child: Padding(
+                padding: EdgeInsets.only(top: 12.h),
+                child: AppImage.asset(
+                  Assets.images.logoWhite.path,
+                  height: SizeConfig.bodyHeight * 0.2,
+                  fit: BoxFit.contain,
+                ),
+              ),
             ),
           ),
         ),
+        LoginForm(),
       ],
     );
   }

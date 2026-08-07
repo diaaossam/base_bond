@@ -27,10 +27,13 @@ class LikeButtonDesign extends StatelessWidget {
       size: size ?? 35,
       onTap: _onTapped,
       isLiked: isLiked,
-      circleColor: const CircleColor(start: Colors.red, end: Colors.red),
-      bubblesColor: const BubblesColor(
-        dotPrimaryColor: Colors.red,
-        dotSecondaryColor: Colors.black,
+      circleColor: CircleColor(
+        start: context.colorScheme.error,
+        end: context.colorScheme.error,
+      ),
+      bubblesColor: BubblesColor(
+        dotPrimaryColor: context.colorScheme.error,
+        dotSecondaryColor: context.colorScheme.onSurface,
       ),
       likeBuilder: (bool isLiked) {
         return Container(
@@ -40,7 +43,7 @@ class LikeButtonDesign extends StatelessWidget {
                 ? Border.all(color: context.colorScheme.outline)
                 : null,
             shape: BoxShape.circle,
-            color: Colors.white,
+            color: context.colorScheme.surfaceContainer,
           ),
           child: AppImage.asset(
             isLiked ? Assets.icons.heart2 : Assets.icons.heart,

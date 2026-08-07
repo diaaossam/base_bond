@@ -11,6 +11,30 @@ import 'core/bloc/global_cubit/global_cubit.dart';
 import 'core/utils/app_strings.dart';
 import 'generated/l10n.dart';
 
+class AppRestart extends StatefulWidget {
+  const AppRestart({super.key});
+
+  static void restart(BuildContext context) {
+    context.findAncestorStateOfType<_AppRestartState>()?.restart();
+  }
+
+  @override
+  State<AppRestart> createState() => _AppRestartState();
+}
+
+class _AppRestartState extends State<AppRestart> {
+  Key _appKey = UniqueKey();
+
+  void restart() {
+    setState(() => _appKey = UniqueKey());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return KeyedSubtree(key: _appKey, child: MyApp());
+  }
+}
+
 class MyApp extends StatelessWidget {
   MyApp({super.key});
 

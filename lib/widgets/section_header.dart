@@ -6,6 +6,7 @@ import 'main_widget/app_text.dart';
 
 class SectionHeader extends StatelessWidget {
   final String title;
+  final String? subtitle;
   final String? actionText;
   final VoidCallback? onActionTap;
   final EdgeInsetsGeometry? padding;
@@ -13,6 +14,7 @@ class SectionHeader extends StatelessWidget {
   const SectionHeader({
     super.key,
     required this.title,
+    this.subtitle,
     this.actionText,
     this.onActionTap,
     this.padding,
@@ -20,51 +22,65 @@ class SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: padding ?? EdgeInsets.symmetric(horizontal: 16.w,vertical: 10.h),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          // Title with animated underline effect
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppText(
-                text: title,
-                textSize: 11,
-                fontWeight: FontWeight.w700,
-              ),
-              SizedBox(height: 4.h),
-              Container(
-                width: 70.w,
-                height: 3.h,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      context.colorScheme.primary,
-                      context.colorScheme.primary.withOpacity(0.3),
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ],
-          ),
+    final scheme = context.colorScheme;
 
+    return Padding(
+      padding: padding ??
+          EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppText(
+                  text: title,
+                  textSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: scheme.onSurface,
+                ),
+                if (subtitle != null) ...[
+                  SizedBox(height: 2.h),
+                  AppText(
+                    text: subtitle!,
+                    textSize: 9,
+                    fontWeight: FontWeight.w400,
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ] else ...[
+                  SizedBox(height: 4.h),
+                  Container(
+                    width: 28.w,
+                    height: 2.5.h,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          scheme.primary,
+                          scheme.primary.withValues(alpha: 0.12),
+                        ],
+                      ),
+                      borderRadius: BorderRadius.circular(2.r),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
           if (actionText != null && onActionTap != null)
             Material(
-              color: Colors.transparent,
+              color: scheme.surface.withValues(alpha: 0),
               child: InkWell(
                 onTap: onActionTap,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(16.r),
                 child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
                   decoration: BoxDecoration(
-                    color: context.colorScheme.primary.withOpacity(0.08),
-                    borderRadius: BorderRadius.circular(20),
+                    color: scheme.primary.withValues(alpha: 0.07),
+                    borderRadius: BorderRadius.circular(16.r),
                     border: Border.all(
-                      color: context.colorScheme.primary.withOpacity(0.2),
-                      width: 1,
+                      color: scheme.primary.withValues(alpha: 0.14),
                     ),
                   ),
                   child: Row(
@@ -72,15 +88,15 @@ class SectionHeader extends StatelessWidget {
                     children: [
                       AppText(
                         text: actionText!,
-                        textSize: 8,
-                        fontWeight: FontWeight.w500,
-                        color: context.colorScheme.primary,
+                        textSize: 9,
+                        fontWeight: FontWeight.w600,
+                        color: scheme.primary,
                       ),
-                      SizedBox(width: 4.w),
+                      SizedBox(width: 3.w),
                       Icon(
                         Icons.arrow_forward_ios_rounded,
-                        size: 12.sp,
-                        color: context.colorScheme.primary,
+                        size: 9.sp,
+                        color: scheme.primary,
                       ),
                     ],
                   ),
@@ -92,10 +108,3 @@ class SectionHeader extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-
-

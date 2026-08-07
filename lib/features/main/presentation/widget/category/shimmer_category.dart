@@ -1,3 +1,4 @@
+import 'package:bond/core/extensions/color_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shimmer/shimmer.dart';
@@ -7,61 +8,75 @@ class CategoryShimmer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    final base = scheme.outline.withValues(alpha: 0.45);
+    final highlight = scheme.surfaceContainerHighest;
+
     return Column(
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
           child: Shimmer.fromColors(
-            baseColor: Colors.grey.shade300,
-            highlightColor: Colors.grey.shade100,
+            baseColor: base,
+            highlightColor: highlight,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Container(
-                  width: 80.w,
-                  height: 20.h,
+                  width: 72.w,
+                  height: 14.h,
                   decoration: BoxDecoration(
-                    color: Colors.grey,
-                    borderRadius: BorderRadius.circular(8),
+                    color: scheme.shadow,
+                    borderRadius: BorderRadius.circular(6.r),
                   ),
                 ),
                 Container(
-                  width: 60.w,
-                  height: 20.h,
+                  width: 52.w,
+                  height: 22.h,
                   decoration: BoxDecoration(
-                    color: Colors.grey,
-                    borderRadius: BorderRadius.circular(20),
+                    color: scheme.shadow,
+                    borderRadius: BorderRadius.circular(14.r),
                   ),
                 ),
               ],
             ),
           ),
         ),
-        // Grid shimmer
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: Shimmer.fromColors(
-            baseColor: Colors.grey.shade300,
-            highlightColor: Colors.grey.shade100,
-            child: GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 3,
-                crossAxisSpacing: 12.w,
-                mainAxisSpacing: 12.h,
-                childAspectRatio: 0.85,
-              ),
-              itemCount: 6,
-              itemBuilder: (context, index) {
-                return Container(
-                  decoration: BoxDecoration(
-                    color: Colors.grey,
-                    borderRadius: BorderRadius.circular(16.r),
-                  ),
-                );
-              },
-            ),
+        SizedBox(
+          height: 110.h,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            itemCount: 5,
+            separatorBuilder: (_, _) => SizedBox(width: 14.w),
+            itemBuilder: (context, index) {
+              return Shimmer.fromColors(
+                baseColor: base,
+                highlightColor: highlight,
+                child: Column(
+                  children: [
+                    Container(
+                      width: 64.w,
+                      height: 64.w,
+                      decoration: BoxDecoration(
+                        color: scheme.shadow,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    SizedBox(height: 8.h),
+                    Container(
+                      width: 48.w,
+                      height: 10.h,
+                      decoration: BoxDecoration(
+                        color: scheme.shadow,
+                        borderRadius: BorderRadius.circular(4.r),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
         ),
       ],

@@ -411,6 +411,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "orderWithYourInsurance": MessageLookupByLibrary.simpleMessage(
       "اطلب بتأمينك",
     ),
+    "orders": MessageLookupByLibrary.simpleMessage("الطلبات"),
     "otherCompany": MessageLookupByLibrary.simpleMessage("أخرى"),
     "otpBody": MessageLookupByLibrary.simpleMessage(
       "لقد أرسلنا رمزاً مكوناً من 6 أرقام إلى بريدك الإلكتروني",

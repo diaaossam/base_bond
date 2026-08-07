@@ -1,10 +1,12 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:bond/core/bloc/helper/base_state.dart';
+import 'package:bond/core/extensions/color_extensions.dart';
 import 'package:bond/features/main/data/models/banners_model.dart';
 import 'package:bond/widgets/image_picker/app_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../../../core/utils/app_size.dart';
 import '../../../../../../config/router/app_router.gr.dart';
 import '../../../../../../core/extensions/app_localizations_extension.dart';
@@ -147,9 +149,18 @@ class _HomeBannersImageState extends State<HomeBannersImage>
               horizontal: 4,
               vertical: isActive ? 0 : 12,
             ),
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(20)),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(22.r),
+              boxShadow: [
+                BoxShadow(
+                  color: context.colorScheme.shadow.withValues(alpha: 0.12),
+                  blurRadius: 18,
+                  offset: const Offset(0, 8),
+                ),
+              ],
+            ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(22.r),
               child: Hero(
                 tag: 'banner_${banner.id}',
                 child: AppImage.network(

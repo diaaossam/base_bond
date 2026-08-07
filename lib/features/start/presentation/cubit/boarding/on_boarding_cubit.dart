@@ -19,12 +19,12 @@ class OnBoardingCubit extends Cubit<BaseState<List<IntroModel>>>
     : super(BaseState.initial());
 
   Future<void> submit() async {
-    sharedPreferences.setBool(AppStrings.onBoarding, true);
+    await sharedPreferences.setBool(AppStrings.onBoarding, true);
     emit(state.success(identifier: "submit"));
   }
 
   Future<void> getIntroData() async {
-    handleAsync(
+    final introData = await handleAsync<List<IntroModel>>(
       identifier: "intro",
       call: () => _initRepo.getIntroImages(),
       onSuccess: (data) {
@@ -55,5 +55,9 @@ class OnBoardingCubit extends Cubit<BaseState<List<IntroModel>>>
         }
       },
     );
+
+    if (introData?.isEmpty == true) {
+      await submit();
+    }
   }
 }

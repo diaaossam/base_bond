@@ -452,6 +452,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "orderWithYourInsurance": MessageLookupByLibrary.simpleMessage(
       "Request with your insurance",
     ),
+    "orders": MessageLookupByLibrary.simpleMessage("Orders"),
     "otherCompany": MessageLookupByLibrary.simpleMessage("Other"),
     "otpBody": MessageLookupByLibrary.simpleMessage(
       "We’ve sent a 6-digit code to your phone number",

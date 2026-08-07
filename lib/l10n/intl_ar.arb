@@ -346,7 +346,8 @@
   "subCategory": "الفئة الفرعية",
   "division": "القسم",
   "pleaseSelectAddress": "من فضلك قم بإختيار عنوان التوصيل اولا",
-  "ourBranches": "فروعنا"
+  "ourBranches": "فروعنا",
+  "orders": "الطلبات"
 
 
 }

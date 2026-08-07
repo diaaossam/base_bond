@@ -1,3 +1,4 @@
+import 'package:bond/app.dart';
 import 'package:bond/core/bloc/global_cubit/global_cubit.dart';
 import 'package:bond/core/enum/language.dart';
 import 'package:bond/core/extensions/app_localizations_extension.dart';
@@ -21,28 +22,24 @@ class LanguageDialog extends StatefulWidget {
         return const LanguageDialog();
       },
       transitionBuilder: (context, animation, secondaryAnimation, child) {
-        final slideAnimation = Tween<Offset>(
-          begin: const Offset(0, 0.3),
-          end: Offset.zero,
-        ).animate(CurvedAnimation(
-          parent: animation,
-          curve: Curves.easeOutCubic,
-        ));
+        final slideAnimation =
+            Tween<Offset>(
+              begin: const Offset(0, 0.3),
+              end: Offset.zero,
+            ).animate(
+              CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+            );
 
-        final fadeAnimation = Tween<double>(
-          begin: 0,
-          end: 1,
-        ).animate(CurvedAnimation(
-          parent: animation,
-          curve: const Interval(0, 0.6, curve: Curves.easeOut),
-        ));
+        final fadeAnimation = Tween<double>(begin: 0, end: 1).animate(
+          CurvedAnimation(
+            parent: animation,
+            curve: const Interval(0, 0.6, curve: Curves.easeOut),
+          ),
+        );
 
         return SlideTransition(
           position: slideAnimation,
-          child: FadeTransition(
-            opacity: fadeAnimation,
-            child: child,
-          ),
+          child: FadeTransition(opacity: fadeAnimation, child: child),
         );
       },
     );
@@ -158,10 +155,7 @@ class _LanguageDialogState extends State<LanguageDialog>
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: color,
-      ),
+      decoration: BoxDecoration(shape: BoxShape.circle, color: color),
     );
   }
 
@@ -181,10 +175,7 @@ class _LanguageDialogState extends State<LanguageDialog>
                   gradient: const LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [
-                      Color(0xFF667eea),
-                      Color(0xFF764ba2),
-                    ],
+                    colors: [Color(0xFF667eea), Color(0xFF764ba2)],
                   ),
                   boxShadow: [
                     BoxShadow(
@@ -229,10 +220,7 @@ class _LanguageDialogState extends State<LanguageDialog>
           textSize: 22,
         ),
         10.verticalSpace,
-        AppText.hint(
-          text: context.localizations.languageHint,
-          textSize: 13,
-        ),
+        AppText.hint(text: context.localizations.languageHint, textSize: 13),
       ],
     );
   }
@@ -245,10 +233,7 @@ class _LanguageDialogState extends State<LanguageDialog>
           title: 'العربية',
           subtitle: 'Arabic',
           flag: '🇪🇬',
-          gradientColors: [
-            const Color(0xFF2ecc71),
-            const Color(0xFF27ae60),
-          ],
+          gradientColors: [const Color(0xFF2ecc71), const Color(0xFF27ae60)],
         ),
         16.verticalSpace,
         _buildLanguageOption(
@@ -256,10 +241,7 @@ class _LanguageDialogState extends State<LanguageDialog>
           title: 'English',
           subtitle: 'الإنجليزية',
           flag: '🇺🇸',
-          gradientColors: [
-            const Color(0xFF3498db),
-            const Color(0xFF2980b9),
-          ],
+          gradientColors: [const Color(0xFF3498db), const Color(0xFF2980b9)],
         ),
       ],
     );
@@ -337,10 +319,7 @@ class _LanguageDialogState extends State<LanguageDialog>
                     : null,
               ),
               child: Center(
-                child: Text(
-                  flag,
-                  style: TextStyle(fontSize: 28.sp),
-                ),
+                child: Text(flag, style: TextStyle(fontSize: 28.sp)),
               ),
             ),
             16.horizontalSpace,
@@ -355,10 +334,7 @@ class _LanguageDialogState extends State<LanguageDialog>
                     color: isSelected ? gradientColors[0] : null,
                   ),
                   4.verticalSpace,
-                  AppText.hint(
-                    text: subtitle,
-                    textSize: 11,
-                  ),
+                  AppText.hint(text: subtitle, textSize: 11),
                 ],
               ),
             ),
@@ -370,9 +346,7 @@ class _LanguageDialogState extends State<LanguageDialog>
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: isSelected
-                    ? LinearGradient(
-                        colors: gradientColors,
-                      )
+                    ? LinearGradient(colors: gradientColors)
                     : null,
                 border: Border.all(
                   color: isSelected
@@ -437,13 +411,23 @@ class _LanguageDialogState extends State<LanguageDialog>
           child: SizedBox(
             height: 50.h,
             child: ElevatedButton(
-              onPressed: () {
-                if (_selectedLanguage != null) {
-                  context
-                      .read<GlobalCubit>()
-                      .changeLanguage(lang: _selectedLanguage!);
-                  Navigator.pop(context);
+              onPressed: () async {
+                final selectedLanguage = _selectedLanguage;
+                if (selectedLanguage == null) {
+                  return;
                 }
+
+                final globalCubit = context.read<GlobalCubit>();
+                if (selectedLanguage == globalCubit.language) {
+                  Navigator.pop(context);
+                  return;
+                }
+
+                await globalCubit.changeLanguage(lang: selectedLanguage);
+                if (!mounted) {
+                  return;
+                }
+                AppRestart.restart(context);
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: context.colorScheme.primary,
@@ -498,7 +482,11 @@ class _GlobeLinesPainter extends CustomPainter {
 
     // Draw vertical arc
     canvas.drawArc(
-      Rect.fromCenter(center: center, width: size.width - 8, height: size.height - 8),
+      Rect.fromCenter(
+        center: center,
+        width: size.width - 8,
+        height: size.height - 8,
+      ),
       0,
       3.14159,
       false,
@@ -509,21 +497,3 @@ class _GlobeLinesPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

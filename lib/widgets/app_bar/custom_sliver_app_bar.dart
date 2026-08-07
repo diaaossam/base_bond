@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:bond/core/extensions/color_extensions.dart';
 import 'package:flutter/material.dart';
 import '../../core/utils/app_size.dart';
@@ -46,8 +45,10 @@ class CustomSliverAppBar extends StatelessWidget {
       backgroundColor: context.colorScheme.surface,
       leadingWidth: leadingWidth ?? SizeConfig.screenWidth * .2,
       centerTitle: isCenterTitle,
-      elevation: 1,
-      forceElevated: true,
+      elevation: 0,
+      scrolledUnderElevation: 0.5,
+      forceElevated: false,
+      surfaceTintColor: context.colorScheme.surface,
       title:
           titleWidget ??
           AppText(

@@ -351,5 +351,6 @@
   "skip": "Skip",
   "next": "Next",
   "deleteAccount": "Delete Account",
-  "deleteBody": "Are you sure you want to Delete ?"
+  "deleteBody": "Are you sure you want to Delete ?",
+  "orders": "Orders"
 }

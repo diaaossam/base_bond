@@ -3,14 +3,12 @@ import 'package:bond/config/router/app_router.gr.dart';
 import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/features/start/data/models/intro_model.dart';
 import 'package:bond/features/start/presentation/cubit/boarding/on_boarding_cubit.dart';
-import 'package:bond/widgets/empty_widget_design.dart';
 import 'package:bond/widgets/loading/loading_widget.dart';
 import 'package:bond/widgets/rotate.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-import '../../../../../config/dependencies/injectable_dependencies.dart';
 import '../../../../../core/extensions/app_localizations_extension.dart';
 import '../../../../../core/extensions/color_extensions.dart';
 import '../../../../../core/extensions/page_controller_extention.dart';
@@ -36,7 +34,7 @@ class _BodyState extends State<Body> {
     return BlocConsumer<OnBoardingCubit, BaseState<List<IntroModel>>>(
       listener: (context, state) {
         if (state.isSuccess && state.identifier == "submit") {
-          context.router.push(LoginRoute());
+          context.router.replaceAll([const LoginRoute()]);
         }
       },
       builder: (context, state) {

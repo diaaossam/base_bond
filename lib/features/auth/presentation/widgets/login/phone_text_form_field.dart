@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 
 import '../../../../../core/extensions/app_localizations_extension.dart';
+import '../../../../../core/extensions/color_extensions.dart';
 
 class MobileNumberField extends StatelessWidget {
   final String? name;
@@ -25,6 +26,8 @@ class MobileNumberField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+
     return Directionality(
       textDirection: TextDirection.ltr,
       child: CustomTextFormField(
@@ -44,24 +47,42 @@ class MobileNumberField extends StatelessWidget {
         name: name ?? 'phone',
         hintText: context.localizations.phoneNumber,
         prefixIconConstraints: BoxConstraints(
-          maxHeight: 40.h,
+          maxHeight: 44.h,
           minHeight: 10.h,
-          minWidth: 40.w,
+          minWidth: 88.w,
         ),
         keyboardType: TextInputType.phone,
         maxLength: 10,
-        prefixIcon: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            20.horizontalSpace,
-            AppImage.asset(Assets.icons.egypt, size: 20.h),
-            10.horizontalSpace,
-            AppText(text: "+20", fontWeight: FontWeight.w500),
-            10.horizontalSpace,
-          ],
+        prefixIcon: Container(
+          margin: EdgeInsetsDirectional.only(start: 8.w, end: 4.w),
+          padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.h),
+          decoration: BoxDecoration(
+            color: scheme.surfaceContainerHighest,
+            borderRadius: BorderRadius.circular(10.r),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AppImage.asset(Assets.icons.egypt, size: 18.h),
+              SizedBox(width: 6.w),
+              AppText(
+                text: "+20",
+                fontWeight: FontWeight.w600,
+                textSize: 13,
+                color: scheme.onSurface,
+              ),
+            ],
+          ),
         ),
         autovalidateMode: AutovalidateMode.onUserInteraction,
-        suffixIcon: AppImage.asset(Assets.icons.phone, size: 20),
+        suffixIcon: Padding(
+          padding: EdgeInsets.all(12.w),
+          child: AppImage.asset(
+            Assets.icons.phone,
+            size: 18.r,
+            color: scheme.onSurfaceVariant,
+          ),
+        ),
       ),
     );
   }

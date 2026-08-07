@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:bond/config/theme/color_scheme.dart';
 import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/core/extensions/app_localizations_extension.dart';
 import 'package:bond/core/utils/api_config.dart';
@@ -8,6 +9,7 @@ import 'package:bond/features/orders/presentation/cubit/cart/cart_cubit.dart';
 import 'package:bond/features/orders/presentation/cubit/cart/cart_state_data.dart';
 import 'package:bond/features/settings/presentation/widgets/settings_helper.dart';
 import 'package:bond/gen/assets.gen.dart';
+import 'package:bond/widgets/design/pressable_scale.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -38,10 +40,12 @@ class ProductItemHorizontalWidget extends StatefulWidget {
   });
 
   @override
-  State<ProductItemHorizontalWidget> createState() => _ProductItemHorizontalWidgetState();
+  State<ProductItemHorizontalWidget> createState() =>
+      _ProductItemHorizontalWidgetState();
 }
 
-class _ProductItemHorizontalWidgetState extends State<ProductItemHorizontalWidget> {
+class _ProductItemHorizontalWidgetState
+    extends State<ProductItemHorizontalWidget> {
   void _onQuickAddToCart(BuildContext context) {
     if (ApiConfig.isGuest == true) {
       SettingsHelper().showGuestDialog(context);
@@ -74,22 +78,25 @@ class _ProductItemHorizontalWidgetState extends State<ProductItemHorizontalWidge
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    final scheme = context.colorScheme;
+
+    return PressableScale(
       onTap: () =>
           context.router.push(ProductDetailsRoute(product: widget.product)),
       child: Container(
-        width: widget.width ?? 170.w,
-        margin: widget.margin ?? EdgeInsets.only(right: 12.w),
+        width: widget.width ?? 148.w,
+        margin: widget.margin ?? EdgeInsets.only(right: 10.w),
         decoration: BoxDecoration(
-          border: Border.all(width: 2, color: context.colorScheme.outline),
-          color: context.colorScheme.surface,
+          color: scheme.surfaceContainer,
           borderRadius: BorderRadius.circular(16.r),
+          border: Border.all(
+            color: scheme.outline.withValues(alpha: 0.55),
+          ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.08),
-              blurRadius: 12,
-              spreadRadius: 0,
-              offset: Offset(0, 4),
+              color: scheme.shadow.withValues(alpha: 0.06),
+              blurRadius: 14,
+              offset: const Offset(0, 6),
             ),
           ],
         ),
@@ -98,214 +105,203 @@ class _ProductItemHorizontalWidgetState extends State<ProductItemHorizontalWidge
           children: [
             Expanded(
               flex: 5,
-              child: SizedBox(
-                width: double.infinity,
-                child: Stack(
-                  children: [
-                    ClipRRect(
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: ClipRRect(
                       borderRadius: BorderRadius.vertical(
                         top: Radius.circular(16.r),
                       ),
-                      child:
-                          widget.product.featureImage == null ||
-                              widget.product.featureImage!.isEmpty
-                          ? AppImage.asset(
-                              Assets.images.logo.path,
-                              fit: BoxFit.cover,
-                              width: double.infinity,
-                              height: double.infinity,
-                            )
-                          : AppImage.network(
-                              remoteImage: widget.product.featureImage ?? '',
-                              fit: BoxFit.cover,
-                              width: double.infinity,
-                              height: double.infinity,
-                            ),
+                      child: ColoredBox(
+                        color: scheme.surfaceContainerHighest,
+                        child: widget.product.featureImage == null ||
+                                widget.product.featureImage!.isEmpty
+                            ? AppImage.asset(
+                                Assets.images.logo.path,
+                                fit: BoxFit.contain,
+                                width: double.infinity,
+                                height: double.infinity,
+                              )
+                            : AppImage.network(
+                                remoteImage:
+                                    widget.product.featureImage ?? '',
+                                fit: BoxFit.cover,
+                                width: double.infinity,
+                                height: double.infinity,
+                              ),
+                      ),
                     ),
-                    if (widget.product.discountPercentage != null &&
-                        widget.product.discountPercentage != 0)
-                      Stack(
+                  ),
+                  PositionedDirectional(
+                    top: 6.h,
+                    end: 6.w,
+                    child: LikeButtonDesign(
+                      onTapped: widget.onFavTapped,
+                      isLiked: widget.isLiked,
+                      size: 28,
+                      padding: 5,
+                      showBorder: true,
+                    ),
+                  ),
+                  if (widget.product.discountPercentage != null &&
+                      widget.product.discountPercentage != 0)
+                    PositionedDirectional(
+                      top: 6.h,
+                      start: 6.w,
+                      child: Stack(
                         alignment: Alignment.center,
                         children: [
-                          AppImage.asset(Assets.images.badgeRed.path, size: 40),
+                          AppImage.asset(
+                            Assets.images.badgeRed.path,
+                            size: 32.r,
+                          ),
                           AppText(
-                            text: "- ${widget.product.discountPercentage.toString()} %",
-                            textSize: 8,
+                            text:
+                                "- ${widget.product.discountPercentage.toString()} %",
+                            textSize: 7,
                             align: TextAlign.center,
-                            color: Colors.white,
-                            fontWeight: FontWeight.w600,
+                            color: AppColorScheme.light.onPrimary,
+                            fontWeight: FontWeight.w700,
                           ),
                         ],
                       ),
-                  ],
-                ),
+                    ),
+                ],
               ),
             ),
             Expanded(
-              flex: 3,
+              flex: 4,
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10.w),
+                padding: EdgeInsets.fromLTRB(8.w, 6.h, 8.w, 8.h),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    5.verticalSpace,
                     AppText(
                       text: widget.product.title ?? '',
-                      textSize: 12,
+                      textSize: 10,
                       maxLines: 2,
                       fontWeight: FontWeight.w600,
+                      color: scheme.onSurface,
                     ),
-                    5.verticalSpace,
+                    SizedBox(height: 4.h),
                     Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        Row(
-                          children: [
-                            AppText(
-                              text:
-                                  widget.product.salePrice?.toStringAsFixed(
-                                    1,
-                                  ) ??
-                                  '0',
-                              textSize: 12,
-                              fontWeight: FontWeight.w700,
-                              color: context.colorScheme.error,
-                            ),
-                            SizedBox(width: 4.w),
-                            AppText(
-                              text: context.localizations.egp,
-                              textSize: 11,
-                              fontWeight: FontWeight.w600,
-                              color: context.colorScheme.error,
-                            ),
-                          ],
+                        Flexible(
+                          child: AppText(
+                            text:
+                                '${widget.product.salePrice?.toStringAsFixed(1) ?? '0'} ${context.localizations.egp}',
+                            textSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: scheme.primary,
+                            maxLines: 1,
+                          ),
                         ),
                         if (widget.product.oldPrice != null &&
                             widget.product.oldPrice != 0) ...[
-                          10.horizontalSpace,
-                          Row(
-                            children: [
-                              AppText(
-                                text:
-                                    widget.product.oldPrice?.toStringAsFixed(
-                                      0,
-                                    ) ??
-                                    '0',
-                                textSize: 10,
-                                fontWeight: FontWeight.w700,
-                                color: context.colorScheme.shadow,
-                                textDecoration: TextDecoration.lineThrough,
-                              ),
-                              SizedBox(width: 2.w),
-                              AppText(
-                                text: context.localizations.egp,
-                                textSize: 10,
-                                fontWeight: FontWeight.w500,
-                                color: context.colorScheme.shadow,
-                                textDecoration: TextDecoration.lineThrough,
-                              ),
-                            ],
+                          SizedBox(width: 4.w),
+                          Flexible(
+                            child: AppText(
+                              text:
+                                  '${widget.product.oldPrice?.toStringAsFixed(0) ?? '0'} ${context.localizations.egp}',
+                              textSize: 8,
+                              fontWeight: FontWeight.w500,
+                              color: scheme.onSurfaceVariant,
+                              textDecoration: TextDecoration.lineThrough,
+                              maxLines: 1,
+                            ),
                           ),
                         ],
                       ],
                     ),
-                    5.verticalSpace,
-                    Spacer(),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        BlocBuilder<CartCubit, BaseState<CartStateData>>(
-                          builder: (context, cartState) {
-                            final cartList = cartState.data?.cartList ?? [];
-                            final matches = cartList.where(
-                              (item) =>
-                                  item.productId.toString() ==
-                                  widget.product.id.toString(),
-                            );
-                            final cartItem = matches.isEmpty
-                                ? null
-                                : matches.first;
-                            final isInCart = cartItem != null;
+                    const Spacer(),
+                    BlocBuilder<CartCubit, BaseState<CartStateData>>(
+                      builder: (context, cartState) {
+                        final cartList = cartState.data?.cartList ?? [];
+                        final matches = cartList.where(
+                          (item) =>
+                              item.productId.toString() ==
+                              widget.product.id.toString(),
+                        );
+                        final cartItem =
+                            matches.isEmpty ? null : matches.first;
+                        final isInCart = cartItem != null;
 
-                            return Expanded(
-                              child: AnimatedSwitcher(
-                                duration: const Duration(milliseconds: 300),
-                                switchInCurve: Curves.easeOutCubic,
-                                switchOutCurve: Curves.easeInCubic,
-                                transitionBuilder: (child, animation) =>
-                                    FadeTransition(
-                                      opacity: animation,
-                                      child: child,
-                                    ),
-                                child: isInCart
-                                    ? QuantityDesign(
-                                        key: ValueKey(
-                                          'qty_${widget.product.id}',
-                                        ),
-                                        isCart: true,
-                                        isActive: (cartItem.qty ?? 0) > 0,
-                                        count: cartItem.qty?.toInt() ?? 1,
-                                        stock: cartItem.stock,
-                                        callback: (info) {
-                                          if (info['isIncrease'] == false &&
-                                              info['count'] == 0) {
-                                            context
-                                                .read<CartCubit>()
-                                                .deleteItemFromCart(
-                                                  id: widget.product.id
-                                                      .toString(),
-                                                );
-                                            return;
-                                          }
-                                          context.read<CartCubit>().setQuantity(
-                                            productId: widget.product.id
+                        return AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 250),
+                          switchInCurve: Curves.easeOutCubic,
+                          switchOutCurve: Curves.easeInCubic,
+                          transitionBuilder: (child, animation) =>
+                              FadeTransition(
+                            opacity: animation,
+                            child: ScaleTransition(
+                              scale: animation,
+                              child: child,
+                            ),
+                          ),
+                          child: isInCart
+                              ? QuantityDesign(
+                                  key: ValueKey(
+                                    'qty_${widget.product.id}',
+                                  ),
+                                  isCart: true,
+                                  isActive: (cartItem.qty ?? 0) > 0,
+                                  count: cartItem.qty?.toInt() ?? 1,
+                                  stock: cartItem.stock,
+                                  callback: (info) {
+                                    if (info['isIncrease'] == false &&
+                                        info['count'] == 0) {
+                                      context
+                                          .read<CartCubit>()
+                                          .deleteItemFromCart(
+                                            id: widget.product.id
                                                 .toString(),
-                                            isIncrease:
-                                                info['isIncrease'] as bool,
                                           );
-                                        },
-                                      )
-                                    : GestureDetector(
-                                        key: const ValueKey('add_to_cart'),
-                                        onTap: () => _onQuickAddToCart(context),
-                                        behavior: HitTestBehavior.opaque,
-                                        child: Container(
-                                          padding: EdgeInsets.symmetric(
-                                            vertical: 5.h,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: context.colorScheme.primary,
-                                            borderRadius: BorderRadius.circular(
-                                              8,
-                                            ),
-                                          ),
-                                          child: Center(
-                                            child: AppText(
-                                              text: context
-                                                  .localizations
-                                                  .addToCart,
-                                              color: Colors.white,
-                                              textSize: 9,
-                                            ),
-                                          ),
+                                      return;
+                                    }
+                                    context.read<CartCubit>().setQuantity(
+                                          productId:
+                                              widget.product.id.toString(),
+                                          isIncrease:
+                                              info['isIncrease'] as bool,
+                                        );
+                                  },
+                                )
+                              : GestureDetector(
+                                  key: const ValueKey('add_to_cart'),
+                                  onTap: () => _onQuickAddToCart(context),
+                                  behavior: HitTestBehavior.opaque,
+                                  child: Container(
+                                    width: double.infinity,
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 6.h,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: scheme.primary,
+                                      borderRadius:
+                                          BorderRadius.circular(10.r),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: scheme.primary
+                                              .withValues(alpha: 0.22),
+                                          blurRadius: 8,
+                                          offset: const Offset(0, 3),
                                         ),
+                                      ],
+                                    ),
+                                    child: Center(
+                                      child: AppText(
+                                        text: context
+                                            .localizations.addToCart,
+                                        color: scheme.onPrimary,
+                                        textSize: 9,
+                                        fontWeight: FontWeight.w700,
                                       ),
-                              ),
-                            );
-                          },
-                        ),
-                        SizedBox(width: 6.w),
-                        LikeButtonDesign(
-                          onTapped: widget.onFavTapped,
-                          isLiked: widget.isLiked,
-                          size: 28,
-                          padding: 4,
-                        ),
-                      ],
+                                    ),
+                                  ),
+                                ),
+                        );
+                      },
                     ),
-                    10.verticalSpace,
                   ],
                 ),
               ),

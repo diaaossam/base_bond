@@ -11,7 +11,7 @@ enum UserNavItem {
   String get title => switch (this) {
     UserNavItem.home => S.current.home,
     UserNavItem.favourite => S.current.favorites,
-    UserNavItem.orders => S.current.myOrders,
+    UserNavItem.orders => S.current.orders,
     UserNavItem.cart => S.current.cart,
     UserNavItem.settings => S.current.settings,
   };

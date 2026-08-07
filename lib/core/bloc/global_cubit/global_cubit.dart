@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'dart:ui';
 
 import 'package:bond/core/bloc/helper/base_state.dart';
@@ -8,6 +7,7 @@ import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../enum/language.dart';
+import '../../utils/api_config.dart';
 import '../../utils/app_strings.dart';
 
 @Injectable()
@@ -19,10 +19,7 @@ class GlobalCubit extends Cubit<BaseState<void>> {
   Future<void> getAppSettings() async {
     try {
       emit(
-        state.copyWith(
-          identifier: "AppSettings",
-          status: BaseStatus.loading,
-        ),
+        state.copyWith(identifier: "AppSettings", status: BaseStatus.loading),
       );
 
       final cachedLangCode = sharedPreferences.getString(AppStrings.locale);
@@ -38,8 +35,8 @@ class GlobalCubit extends Cubit<BaseState<void>> {
 
       themeMode = cachedTheme != null
           ? cachedTheme == "light"
-          ? ThemeMode.light
-          : ThemeMode.dark
+                ? ThemeMode.light
+                : ThemeMode.dark
           : ThemeMode.light;
 
       emit(state.copyWith(status: BaseStatus.success));
@@ -59,6 +56,7 @@ class GlobalCubit extends Cubit<BaseState<void>> {
     await sharedPreferences.setString(AppStrings.locale, lang.name);
     locale = Locale(lang.name);
     language = lang;
+    await ApiConfig().init();
     emit(state.success());
   }
 

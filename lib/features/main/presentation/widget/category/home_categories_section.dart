@@ -37,7 +37,7 @@ class HomeCategoriesSection extends StatelessWidget {
                   actionText: context.localizations.seeAll,
                   onActionTap: () => context.router.push(CategoriesRoute()),
                 ),
-                CategoriesGrid(categories: displayCategories, shrinkWrap: true),
+                HomeCategoriesRow(categories: displayCategories),
               ],
             ),
           );

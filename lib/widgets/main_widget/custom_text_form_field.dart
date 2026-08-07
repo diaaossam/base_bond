@@ -214,19 +214,24 @@ class CustomTextFormField extends StatelessWidget {
                   isDense: true,
                   counter: const SizedBox.shrink(),
                   counterStyle: const TextStyle(height: 0),
-                  label: label != null ? AppText(text: label!) : null,
+                  labelText: label ?? hintText,
+                  floatingLabelBehavior: FloatingLabelBehavior.auto,
+                  floatingLabelStyle:
+                      ThemeHelper().labelTFFTextStyle(context, focused: true),
+                  labelStyle: ThemeHelper().labelTFFTextStyle(context),
                   hintText: hintText,
-                  hintStyle: ThemeHelper().hintTFFTextStyle(),
+                  hintStyle: ThemeHelper().hintTFFTextStyle(context: context),
                   floatingLabelAlignment: FloatingLabelAlignment.start,
                   hintMaxLines: hintMaxLines,
                   hintTextDirection: hintTextDirection,
                   contentPadding: REdgeInsetsDirectional.only(
                     start: 16,
-                    top: 16,
-                    bottom: 10,
+                    top: 18,
+                    bottom: 14,
                   ),
-                  fillColor: fillColor ?? context.colorScheme.surface,
-                  focusColor: context.colorScheme.inversePrimary,
+                  fillColor:
+                      fillColor ?? context.colorScheme.surfaceContainer,
+                  focusColor: context.colorScheme.primaryContainer,
                   alignLabelWithHint: alignLabelWithHint,
                   suffixIcon: suffixIcon,
                   suffixIconConstraints: BoxConstraints(
@@ -234,7 +239,7 @@ class CustomTextFormField extends StatelessWidget {
                     minHeight: 10.h,
                     minWidth: 40.w,
                   ),
-                  constraints: constraints ?? BoxConstraints(minHeight: 48.h),
+                  constraints: constraints ?? BoxConstraints(minHeight: 52.h),
                   prefixIconConstraints:
                       prefixIconConstraints ??
                       BoxConstraints(
@@ -248,13 +253,16 @@ class CustomTextFormField extends StatelessWidget {
                   disabledBorder: ThemeHelper().buildMainTffBorder(
                     context: context,
                   ),
-                  errorBorder: ThemeHelper().buildErrorBorder(),
+                  errorBorder:
+                      ThemeHelper().buildErrorBorder(context: context),
+                  focusedErrorBorder:
+                      ThemeHelper().buildErrorBorder(context: context),
                   enabledBorder:
                       enabledBorder ??
                       ThemeHelper().buildMainTffBorder(context: context),
                   focusedBorder:
                       focusedBorder ??
-                      ThemeHelper().buildMainTffBorder(context: context),
+                      ThemeHelper().buildFocusedTffBorder(context: context),
                 ),
             keyboardType: keyboardType,
             textCapitalization: textCapitalization ?? TextCapitalization.none,

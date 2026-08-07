@@ -6,116 +6,284 @@ import '../../core/utils/app_strings.dart';
 import 'color_scheme.dart';
 
 class ThemeManger {
-  static ThemeData appTheme({required Language language}) => ThemeData(
-    useMaterial3: true,
-    scaffoldBackgroundColor: AppColorScheme.light.surface,
-    textTheme: TextTheme(
-      bodyMedium: TextStyle(color: AppColorScheme.light.onSurface),
-      headlineMedium: TextStyle(color: AppColorScheme.light.shadow),
-    ),
-    appBarTheme: AppBarTheme(
-      backgroundColor: AppColorScheme.light.surface,
-      centerTitle: true,
-      iconTheme: IconThemeData(color: AppColorScheme.light.shadow),
-      actionsIconTheme: IconThemeData(color: AppColorScheme.light.shadow),
-      systemOverlayStyle: const SystemUiOverlayStyle(
-        statusBarBrightness: Brightness.dark,
-        statusBarIconBrightness: Brightness.dark,
-        systemNavigationBarIconBrightness: Brightness.dark,
-        statusBarColor: Colors.white,
+  static ThemeData appTheme({required Language language}) {
+    final scheme = AppColorScheme.light;
+    return ThemeData(
+      useMaterial3: true,
+      scaffoldBackgroundColor: scheme.surface,
+      textTheme: TextTheme(
+        bodyMedium: TextStyle(color: scheme.onSurface),
+        headlineMedium: TextStyle(color: scheme.shadow),
+        titleLarge: TextStyle(
+          color: scheme.onSurface,
+          fontWeight: FontWeight.w700,
+          fontSize: 22,
+          letterSpacing: -0.3,
+        ),
+        titleMedium: TextStyle(
+          color: scheme.onSurface,
+          fontWeight: FontWeight.w600,
+          fontSize: 16,
+        ),
+        bodySmall: TextStyle(
+          color: scheme.onSurfaceVariant,
+          fontWeight: FontWeight.w400,
+          fontSize: 13,
+        ),
       ),
-    ),
-    fontFamily: language == Language.english
-        ? AppStrings.englishFont
-        : AppStrings.arabicFont,
-    inputDecorationTheme: InputDecorationTheme(
-      border: ThemeHelper().buildBorder(),
-      enabledBorder: ThemeHelper().buildBorder(),
-      disabledBorder: ThemeHelper().buildBorder(),
-      focusedBorder: ThemeHelper().buildBorder(),
-      errorBorder: ThemeHelper().buildBorder(),
-    ),
-    bottomNavigationBarTheme: BottomNavigationBarThemeData(
-      type: BottomNavigationBarType.fixed,
-      showSelectedLabels: true,
-      backgroundColor: Colors.white,
-      showUnselectedLabels: true,
-      selectedLabelStyle: TextStyle(
-        fontWeight: FontWeight.w500,
-        color: AppColorScheme.light.primary,
-        fontSize: 12,
+      cardTheme: CardThemeData(
+        color: scheme.surfaceContainer,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(ThemeHelper.cardRadius),
+        ),
+        shadowColor: scheme.shadow.withValues(alpha: 0.08),
       ),
-      unselectedLabelStyle: TextStyle(
-        fontWeight: FontWeight.w500,
-        color: AppColorScheme.light.shadow,
-        fontSize: 12,
+      appBarTheme: AppBarTheme(
+        backgroundColor: scheme.surface,
+        centerTitle: true,
+        elevation: 0,
+        scrolledUnderElevation: 0.5,
+        iconTheme: IconThemeData(color: scheme.shadow),
+        actionsIconTheme: IconThemeData(color: scheme.shadow),
+        systemOverlayStyle: const SystemUiOverlayStyle(
+          statusBarBrightness: Brightness.light,
+          statusBarIconBrightness: Brightness.dark,
+          systemNavigationBarIconBrightness: Brightness.dark,
+          statusBarColor: Colors.transparent,
+        ),
       ),
-      selectedItemColor: AppColorScheme.light.primary,
-      unselectedItemColor: AppColorScheme.light.surface,
-    ),
-    checkboxTheme: CheckboxThemeData(
-      fillColor: WidgetStateColor.resolveWith((states) {
-        if (states.contains(WidgetState.selected)) {
-          return AppColorScheme
-              .light
-              .primary; // the color when checkbox is selected;
-        }
-        return Colors.transparent;
-      }),
-    ),
-    primaryColor: AppColorScheme.light.primary,
-    colorScheme: AppColorScheme.light,
-  );
+      fontFamily: language == Language.english
+          ? AppStrings.englishFont
+          : AppStrings.arabicFont,
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: scheme.surfaceContainer,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 16,
+        ),
+        border: ThemeHelper().buildBorder(),
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: scheme.outline),
+          borderRadius: BorderRadius.circular(ThemeHelper.inputRadius),
+        ),
+        disabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: scheme.outline),
+          borderRadius: BorderRadius.circular(ThemeHelper.inputRadius),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: scheme.primary, width: 1.5),
+          borderRadius: BorderRadius.circular(ThemeHelper.inputRadius),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: scheme.error, width: 1.5),
+          borderRadius: BorderRadius.circular(ThemeHelper.inputRadius),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: scheme.error, width: 1.5),
+          borderRadius: BorderRadius.circular(ThemeHelper.inputRadius),
+        ),
+        floatingLabelBehavior: FloatingLabelBehavior.auto,
+        hintStyle: TextStyle(
+          color: scheme.onSurfaceVariant,
+          fontWeight: FontWeight.w400,
+        ),
+        labelStyle: TextStyle(
+          color: scheme.onSurfaceVariant,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: scheme.primary,
+          foregroundColor: scheme.onPrimary,
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(ThemeHelper.buttonRadius),
+          ),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: scheme.primary,
+          side: BorderSide(color: scheme.primary, width: 1.5),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(ThemeHelper.buttonRadius),
+          ),
+        ),
+      ),
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+        type: BottomNavigationBarType.fixed,
+        showSelectedLabels: true,
+        backgroundColor: scheme.surfaceContainer,
+        showUnselectedLabels: true,
+        elevation: 0,
+        selectedLabelStyle: TextStyle(
+          fontWeight: FontWeight.w600,
+          color: scheme.primary,
+          fontSize: 11,
+        ),
+        unselectedLabelStyle: TextStyle(
+          fontWeight: FontWeight.w500,
+          color: scheme.shadow,
+          fontSize: 11,
+        ),
+        selectedItemColor: scheme.primary,
+        unselectedItemColor: scheme.shadow,
+      ),
+      checkboxTheme: CheckboxThemeData(
+        fillColor: WidgetStateColor.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return scheme.primary;
+          }
+          return Colors.transparent;
+        }),
+      ),
+      primaryColor: scheme.primary,
+      colorScheme: scheme,
+    );
+  }
 
-  static ThemeData blackTheme({required Language language}) => ThemeData(
-    useMaterial3: true,
-    scaffoldBackgroundColor: AppColorScheme.dark.surface,
-    textTheme: TextTheme(
-      bodyMedium: TextStyle(color: AppColorScheme.dark.onSurface),
-      headlineMedium: TextStyle(color: AppColorScheme.dark.shadow),
-    ),
-    appBarTheme: AppBarTheme(
-      elevation: 0,
-      backgroundColor: AppColorScheme.dark.surface,
-      centerTitle: true,
-      iconTheme: IconThemeData(color: AppColorScheme.dark.shadow),
-      actionsIconTheme: IconThemeData(color: AppColorScheme.dark.shadow),
-      systemOverlayStyle: SystemUiOverlayStyle(
-        statusBarBrightness: Brightness.dark,
-        statusBarIconBrightness: Brightness.light,
-        statusBarColor: AppColorScheme.dark.surface,
+  static ThemeData blackTheme({required Language language}) {
+    final scheme = AppColorScheme.dark;
+    return ThemeData(
+      useMaterial3: true,
+      scaffoldBackgroundColor: scheme.surface,
+      textTheme: TextTheme(
+        bodyMedium: TextStyle(color: scheme.onSurface),
+        headlineMedium: TextStyle(color: scheme.shadow),
+        titleLarge: TextStyle(
+          color: scheme.onSurface,
+          fontWeight: FontWeight.w700,
+          fontSize: 22,
+          letterSpacing: -0.3,
+        ),
+        titleMedium: TextStyle(
+          color: scheme.onSurface,
+          fontWeight: FontWeight.w600,
+          fontSize: 16,
+        ),
+        bodySmall: TextStyle(
+          color: scheme.onSurfaceVariant,
+          fontWeight: FontWeight.w400,
+          fontSize: 13,
+        ),
       ),
-    ),
-    fontFamily: language == Language.english
-        ? AppStrings.englishFont
-        : AppStrings.arabicFont,
-    inputDecorationTheme: InputDecorationTheme(
-      border: ThemeHelper().buildBorder(),
-      enabledBorder: ThemeHelper().buildBorder(),
-      disabledBorder: ThemeHelper().buildBorder(),
-      focusedBorder: ThemeHelper().buildBorder(),
-      errorBorder: ThemeHelper().buildBorder(),
-    ),
-    primaryColor: AppColorScheme.dark.primary,
-    bottomNavigationBarTheme: BottomNavigationBarThemeData(
-      elevation: 5.0,
-      backgroundColor: AppColorScheme.dark.surface,
-      type: BottomNavigationBarType.fixed,
-      showSelectedLabels: true,
-      showUnselectedLabels: true,
-      selectedItemColor: AppColorScheme.dark.primary,
-      unselectedItemColor: AppColorScheme.dark.surface,
-    ),
-    colorScheme: AppColorScheme.dark,
-    checkboxTheme: CheckboxThemeData(
-      fillColor: WidgetStateColor.resolveWith((states) {
-        if (states.contains(WidgetState.selected)) {
-          return AppColorScheme
-              .dark
-              .primary; // the color when checkbox is selected;
-        }
-        return Colors.transparent;
-      }),
-    ),
-  );
+      cardTheme: CardThemeData(
+        color: scheme.surfaceContainer,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(ThemeHelper.cardRadius),
+        ),
+        shadowColor: Colors.black.withValues(alpha: 0.35),
+      ),
+      appBarTheme: AppBarTheme(
+        elevation: 0,
+        scrolledUnderElevation: 0.5,
+        backgroundColor: scheme.surface,
+        centerTitle: true,
+        iconTheme: IconThemeData(color: scheme.shadow),
+        actionsIconTheme: IconThemeData(color: scheme.shadow),
+        systemOverlayStyle: SystemUiOverlayStyle(
+          statusBarBrightness: Brightness.dark,
+          statusBarIconBrightness: Brightness.light,
+          statusBarColor: Colors.transparent,
+        ),
+      ),
+      fontFamily: language == Language.english
+          ? AppStrings.englishFont
+          : AppStrings.arabicFont,
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: scheme.surfaceContainerHighest,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 16,
+        ),
+        border: ThemeHelper().buildBorder(),
+        enabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: scheme.outline),
+          borderRadius: BorderRadius.circular(ThemeHelper.inputRadius),
+        ),
+        disabledBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: scheme.outline),
+          borderRadius: BorderRadius.circular(ThemeHelper.inputRadius),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: scheme.primary, width: 1.5),
+          borderRadius: BorderRadius.circular(ThemeHelper.inputRadius),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: scheme.error, width: 1.5),
+          borderRadius: BorderRadius.circular(ThemeHelper.inputRadius),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderSide: BorderSide(color: scheme.error, width: 1.5),
+          borderRadius: BorderRadius.circular(ThemeHelper.inputRadius),
+        ),
+        floatingLabelBehavior: FloatingLabelBehavior.auto,
+        hintStyle: TextStyle(
+          color: scheme.onSurfaceVariant,
+          fontWeight: FontWeight.w400,
+        ),
+        labelStyle: TextStyle(
+          color: scheme.onSurfaceVariant,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: scheme.primary,
+          foregroundColor: scheme.onPrimary,
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(ThemeHelper.buttonRadius),
+          ),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: scheme.primary,
+          side: BorderSide(color: scheme.primary, width: 1.5),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(ThemeHelper.buttonRadius),
+          ),
+        ),
+      ),
+      primaryColor: scheme.primary,
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+        elevation: 0,
+        backgroundColor: scheme.surfaceContainer,
+        type: BottomNavigationBarType.fixed,
+        showSelectedLabels: true,
+        showUnselectedLabels: true,
+        selectedItemColor: scheme.primary,
+        unselectedItemColor: scheme.shadow,
+        selectedLabelStyle: TextStyle(
+          fontWeight: FontWeight.w600,
+          color: scheme.primary,
+          fontSize: 11,
+        ),
+        unselectedLabelStyle: TextStyle(
+          fontWeight: FontWeight.w500,
+          color: scheme.shadow,
+          fontSize: 11,
+        ),
+      ),
+      colorScheme: scheme,
+      checkboxTheme: CheckboxThemeData(
+        fillColor: WidgetStateColor.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return scheme.primary;
+          }
+          return Colors.transparent;
+        }),
+      ),
+    );
+  }
 }

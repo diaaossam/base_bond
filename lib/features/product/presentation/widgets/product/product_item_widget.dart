@@ -108,8 +108,7 @@ class _ProductItemWidgetState extends State<ProductItemWidget> {
                       top: Radius.circular(16.r),
                     ),
                     child:
-                        widget.product.featureImage == null ||
-                            widget.product.featureImage!.isEmpty
+                        widget.product.featureImage == null || widget.product.featureImage!.isEmpty
                         ? AppImage.asset(
                             Assets.images.logo.path,
                             fit: BoxFit.cover,
