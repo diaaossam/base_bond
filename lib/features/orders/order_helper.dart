@@ -14,8 +14,13 @@ class OrderHelper {
   Future<void> showSuccessOrderDialog({
     required BuildContext context,
     required Orders order,
+    bool paymentSuccessful = false,
   }) async {
-    await OrderSuccessDialog.show(context: context, order: order);
+    await OrderSuccessDialog.show(
+      context: context,
+      order: order,
+      paymentSuccessful: paymentSuccessful,
+    );
   }
 
   String formatDateTime(DateTime dateTime) {
@@ -121,8 +126,6 @@ class OrderHelper {
   }) async {
     await PrescriptionSuccessDialog.show(context: context);
   }
-
-
 
   Future<void> openLocationInMaps({
     required double lat,

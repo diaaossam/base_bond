@@ -11,12 +11,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class OrderSuccessDialog extends StatefulWidget {
   final Orders order;
+  final bool paymentSuccessful;
 
-  const OrderSuccessDialog({super.key, required this.order});
+  const OrderSuccessDialog({
+    super.key,
+    required this.order,
+    this.paymentSuccessful = false,
+  });
 
   static Future<void> show({
     required BuildContext context,
     required Orders order,
+    bool paymentSuccessful = false,
   }) {
     return showGeneralDialog(
       context: context,
@@ -24,18 +30,15 @@ class OrderSuccessDialog extends StatefulWidget {
       barrierColor: Colors.black.withOpacity(0.7),
       transitionDuration: const Duration(milliseconds: 500),
       pageBuilder: (context, animation, secondaryAnimation) {
-        return OrderSuccessDialog(order: order);
+        return OrderSuccessDialog(
+          order: order,
+          paymentSuccessful: paymentSuccessful,
+        );
       },
       transitionBuilder: (context, animation, secondaryAnimation, child) {
         return ScaleTransition(
-          scale: CurvedAnimation(
-            parent: animation,
-            curve: Curves.easeOutBack,
-          ),
-          child: FadeTransition(
-            opacity: animation,
-            child: child,
-          ),
+          scale: CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
+          child: FadeTransition(opacity: animation, child: child),
         );
       },
     );
@@ -74,14 +77,13 @@ class _OrderSuccessDialogState extends State<OrderSuccessDialog>
       vsync: this,
     );
 
-    _checkScale = TweenSequence<double>([
-      TweenSequenceItem(tween: Tween(begin: 0.0, end: 1.3), weight: 40),
-      TweenSequenceItem(tween: Tween(begin: 1.3, end: 0.9), weight: 20),
-      TweenSequenceItem(tween: Tween(begin: 0.9, end: 1.0), weight: 40),
-    ]).animate(CurvedAnimation(
-      parent: _checkController,
-      curve: Curves.easeOut,
-    ));
+    _checkScale = TweenSequence<double>(
+      [
+        TweenSequenceItem(tween: Tween(begin: 0.0, end: 1.3), weight: 40),
+        TweenSequenceItem(tween: Tween(begin: 1.3, end: 0.9), weight: 20),
+        TweenSequenceItem(tween: Tween(begin: 0.9, end: 1.0), weight: 40),
+      ],
+    ).animate(CurvedAnimation(parent: _checkController, curve: Curves.easeOut));
 
     _checkRotation = Tween<double>(begin: -0.2, end: 0.0).animate(
       CurvedAnimation(
@@ -110,40 +112,36 @@ class _OrderSuccessDialogState extends State<OrderSuccessDialog>
     );
 
     _contentSlide = Tween<double>(begin: 50, end: 0).animate(
-      CurvedAnimation(
-        parent: _contentController,
-        curve: Curves.easeOutCubic,
-      ),
+      CurvedAnimation(parent: _contentController, curve: Curves.easeOutCubic),
     );
 
     _contentFade = Tween<double>(begin: 0, end: 1).animate(
-      CurvedAnimation(
-        parent: _contentController,
-        curve: Curves.easeOut,
-      ),
+      CurvedAnimation(parent: _contentController, curve: Curves.easeOut),
     );
   }
 
   void _generateConfetti() {
     for (int i = 0; i < 50; i++) {
-      _particles.add(ConfettiParticle(
-        x: _random.nextDouble(),
-        y: -0.1 - _random.nextDouble() * 0.3,
-        size: 8 + _random.nextDouble() * 8,
-        color: [
-          const Color(0xFF7b4ce0),
-          const Color(0xFFFF6B6B),
-          const Color(0xFF4ECDC4),
-          const Color(0xFFFFE66D),
-          const Color(0xFF95E1D3),
-          const Color(0xFFF38181),
-        ][_random.nextInt(6)],
-        speed: 0.3 + _random.nextDouble() * 0.4,
-        rotation: _random.nextDouble() * 2 * pi,
-        rotationSpeed: (_random.nextDouble() - 0.5) * 0.3,
-        swayAmplitude: 0.02 + _random.nextDouble() * 0.03,
-        swaySpeed: 2 + _random.nextDouble() * 3,
-      ));
+      _particles.add(
+        ConfettiParticle(
+          x: _random.nextDouble(),
+          y: -0.1 - _random.nextDouble() * 0.3,
+          size: 8 + _random.nextDouble() * 8,
+          color: [
+            const Color(0xFF7b4ce0),
+            const Color(0xFFFF6B6B),
+            const Color(0xFF4ECDC4),
+            const Color(0xFFFFE66D),
+            const Color(0xFF95E1D3),
+            const Color(0xFFF38181),
+          ][_random.nextInt(6)],
+          speed: 0.3 + _random.nextDouble() * 0.4,
+          rotation: _random.nextDouble() * 2 * pi,
+          rotationSpeed: (_random.nextDouble() - 0.5) * 0.3,
+          swayAmplitude: 0.02 + _random.nextDouble() * 0.03,
+          swaySpeed: 2 + _random.nextDouble() * 3,
+        ),
+      );
     }
   }
 
@@ -311,10 +309,7 @@ class _OrderSuccessDialogState extends State<OrderSuccessDialog>
       final opacity = sin(_checkController.value * pi).clamp(0.0, 1.0);
 
       return Transform.translate(
-        offset: Offset(
-          cos(angle) * distance,
-          sin(angle) * distance,
-        ),
+        offset: Offset(cos(angle) * distance, sin(angle) * distance),
         child: Opacity(
           opacity: opacity,
           child: Container(
@@ -351,7 +346,9 @@ class _OrderSuccessDialogState extends State<OrderSuccessDialog>
                 children: [
                   // Title
                   AppText.title(
-                    text: context.localizations.orderPlacedSuccess,
+                    text: widget.paymentSuccessful
+                        ? context.localizations.paymentSuccess
+                        : context.localizations.orderPlacedSuccess,
                     textSize: 14,
                     fontWeight: FontWeight.w700,
                     align: TextAlign.center,
@@ -359,7 +356,9 @@ class _OrderSuccessDialogState extends State<OrderSuccessDialog>
                   12.verticalSpace,
                   // Subtitle
                   AppText.body(
-                    text: context.localizations.orderPlacedSuccess2,
+                    text: widget.paymentSuccessful
+                        ? context.localizations.paymentSuccessMessage
+                        : context.localizations.orderPlacedSuccess2,
                     align: TextAlign.center,
                     color: context.colorScheme.shadow,
                     textSize: 10,
@@ -385,9 +384,7 @@ class _OrderSuccessDialogState extends State<OrderSuccessDialog>
       decoration: BoxDecoration(
         color: context.colorScheme.primary.withOpacity(0.05),
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: context.colorScheme.primary.withOpacity(0.1),
-        ),
+        border: Border.all(color: context.colorScheme.primary.withOpacity(0.1)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -507,10 +504,7 @@ class ConfettiPainter extends CustomPainter {
   final List<ConfettiParticle> particles;
   final double progress;
 
-  ConfettiPainter({
-    required this.particles,
-    required this.progress,
-  });
+  ConfettiPainter({required this.particles, required this.progress});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -519,9 +513,11 @@ class ConfettiPainter extends CustomPainter {
       final currentY = particle.y + progress * particle.speed * 2;
       if (currentY > 1.2) continue;
 
-      final sway = sin(progress * particle.swaySpeed * 2 * pi) * particle.swayAmplitude;
+      final sway =
+          sin(progress * particle.swaySpeed * 2 * pi) * particle.swayAmplitude;
       final currentX = particle.x + sway;
-      final currentRotation = particle.rotation + progress * particle.rotationSpeed * 4 * pi;
+      final currentRotation =
+          particle.rotation + progress * particle.rotationSpeed * 4 * pi;
 
       // Draw particle
       final paint = Paint()
@@ -550,19 +546,3 @@ class ConfettiPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant ConfettiPainter oldDelegate) => true;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -482,6 +482,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "passwordValidation": MessageLookupByLibrary.simpleMessage(
       "Password and confirmation do not match",
     ),
+    "paymentSuccess": MessageLookupByLibrary.simpleMessage(
+      "Payment Successful",
+    ),
+    "paymentSuccessMessage": MessageLookupByLibrary.simpleMessage(
+      "Your payment was completed successfully and your order has been placed.",
+    ),
     "paymentType": MessageLookupByLibrary.simpleMessage("Payment Method"),
     "paymentValidation": MessageLookupByLibrary.simpleMessage(
       "Please select a payment method",
@@ -665,7 +671,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "viewConversation": MessageLookupByLibrary.simpleMessage(
       "View Conversation",
     ),
-    "visa": MessageLookupByLibrary.simpleMessage("Card"),
+    "visa": MessageLookupByLibrary.simpleMessage("Debit / Credit Card"),
     "weight": MessageLookupByLibrary.simpleMessage("Weight"),
     "welcome": MessageLookupByLibrary.simpleMessage("Welcome"),
     "youHave": MessageLookupByLibrary.simpleMessage("You have"),

@@ -86,7 +86,7 @@ class SplashBody extends StatelessWidget {
   }) async {
     Future.delayed(
       const Duration(milliseconds: 2000),
-      () => context.router.pushAndPopUntil(route, predicate: (route) => false),
+      ()  => context.router.pushAndPopUntil(route, predicate: (route) => false),
     );
   }
 }

@@ -14,7 +14,7 @@ import 'package:bond/features/auth/presentation/pages/forgot_password_screen.dar
     as _i10;
 import 'package:bond/features/auth/presentation/pages/login_screen.dart'
     as _i15;
-import 'package:bond/features/auth/presentation/pages/otp_screen.dart' as _i21;
+import 'package:bond/features/auth/presentation/pages/otp_screen.dart' as _i20;
 import 'package:bond/features/auth/presentation/pages/register_screen.dart'
     as _i28;
 import 'package:bond/features/auth/presentation/pages/reset_password_screen.dart'
@@ -49,7 +49,7 @@ import 'package:bond/features/main/presentation/pages/categories_screen.dart'
 import 'package:bond/features/main/presentation/pages/home_screen.dart' as _i11;
 import 'package:bond/features/main/presentation/pages/main_layout.dart' as _i16;
 import 'package:bond/features/main/presentation/pages/our_branches.dart'
-    as _i22;
+    as _i21;
 import 'package:bond/features/notifications/presentation/pages/notifications_screen.dart'
     as _i17;
 import 'package:bond/features/orders/data/models/response/orders.dart' as _i42;
@@ -58,9 +58,11 @@ import 'package:bond/features/orders/data/models/response/prescription_order_mod
 import 'package:bond/features/orders/presentation/pages/cart_screen.dart'
     as _i4;
 import 'package:bond/features/orders/presentation/pages/order_details_page.dart'
-    as _i19;
+    as _i18;
 import 'package:bond/features/orders/presentation/pages/orders_screen.dart'
-    as _i20;
+    as _i19;
+import 'package:bond/features/orders/presentation/pages/payment_screen.dart'
+    as _i22;
 import 'package:bond/features/orders/presentation/pages/prescription.dart'
     as _i25;
 import 'package:bond/features/orders/presentation/pages/prescription_order_details_page.dart'
@@ -83,8 +85,6 @@ import 'package:bond/features/settings/presentation/pages/privacy_screen.dart'
     as _i26;
 import 'package:bond/features/settings/presentation/pages/settings_screen.dart'
     as _i30;
-import 'package:bond/features/start/presentation/pages/on_boarding_screen.dart'
-    as _i18;
 import 'package:bond/features/start/presentation/pages/splash_screen.dart'
     as _i31;
 import 'package:collection/collection.dart' as _i41;
@@ -627,23 +627,7 @@ class NotificationsRoute extends _i34.PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [_i18.OnBoardingScreen]
-class OnBoardingRoute extends _i34.PageRouteInfo<void> {
-  const OnBoardingRoute({List<_i34.PageRouteInfo>? children})
-    : super(OnBoardingRoute.name, initialChildren: children);
-
-  static const String name = 'OnBoardingRoute';
-
-  static _i34.PageInfo page = _i34.PageInfo(
-    name,
-    builder: (data) {
-      return const _i18.OnBoardingScreen();
-    },
-  );
-}
-
-/// generated route for
-/// [_i19.OrderDetailsPage]
+/// [_i18.OrderDetailsPage]
 class OrderDetailsRoute extends _i34.PageRouteInfo<OrderDetailsRouteArgs> {
   OrderDetailsRoute({
     _i35.Key? key,
@@ -661,7 +645,7 @@ class OrderDetailsRoute extends _i34.PageRouteInfo<OrderDetailsRouteArgs> {
     name,
     builder: (data) {
       final args = data.argsAs<OrderDetailsRouteArgs>();
-      return _i19.OrderDetailsPage(key: args.key, order: args.order);
+      return _i18.OrderDetailsPage(key: args.key, order: args.order);
     },
   );
 }
@@ -690,7 +674,7 @@ class OrderDetailsRouteArgs {
 }
 
 /// generated route for
-/// [_i20.OrdersScreen]
+/// [_i19.OrdersScreen]
 class OrdersRoute extends _i34.PageRouteInfo<OrdersRouteArgs> {
   OrdersRoute({
     _i35.Key? key,
@@ -709,7 +693,7 @@ class OrdersRoute extends _i34.PageRouteInfo<OrdersRouteArgs> {
     name,
     builder: (data) {
       final args = data.argsAs<OrdersRouteArgs>();
-      return _i20.OrdersScreen(
+      return _i19.OrdersScreen(
         key: args.key,
         type: args.type,
         title: args.title,
@@ -744,7 +728,7 @@ class OrdersRouteArgs {
 }
 
 /// generated route for
-/// [_i21.OtpScreen]
+/// [_i20.OtpScreen]
 class OtpRoute extends _i34.PageRouteInfo<OtpRouteArgs> {
   OtpRoute({
     _i35.Key? key,
@@ -763,7 +747,7 @@ class OtpRoute extends _i34.PageRouteInfo<OtpRouteArgs> {
     name,
     builder: (data) {
       final args = data.argsAs<OtpRouteArgs>();
-      return _i21.OtpScreen(
+      return _i20.OtpScreen(
         key: args.key,
         phone: args.phone,
         isLogin: args.isLogin,
@@ -798,7 +782,7 @@ class OtpRouteArgs {
 }
 
 /// generated route for
-/// [_i22.OurBranchesScreen]
+/// [_i21.OurBranchesScreen]
 class OurBranchesRoute extends _i34.PageRouteInfo<void> {
   const OurBranchesRoute({List<_i34.PageRouteInfo>? children})
     : super(OurBranchesRoute.name, initialChildren: children);
@@ -808,9 +792,56 @@ class OurBranchesRoute extends _i34.PageRouteInfo<void> {
   static _i34.PageInfo page = _i34.PageInfo(
     name,
     builder: (data) {
-      return const _i22.OurBranchesScreen();
+      return const _i21.OurBranchesScreen();
     },
   );
+}
+
+/// generated route for
+/// [_i22.PaymentScreen]
+class PaymentRoute extends _i34.PageRouteInfo<PaymentRouteArgs> {
+  PaymentRoute({
+    _i35.Key? key,
+    required String checkoutUrl,
+    List<_i34.PageRouteInfo>? children,
+  }) : super(
+         PaymentRoute.name,
+         args: PaymentRouteArgs(key: key, checkoutUrl: checkoutUrl),
+         initialChildren: children,
+       );
+
+  static const String name = 'PaymentRoute';
+
+  static _i34.PageInfo page = _i34.PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<PaymentRouteArgs>();
+      return _i22.PaymentScreen(key: args.key, checkoutUrl: args.checkoutUrl);
+    },
+  );
+}
+
+class PaymentRouteArgs {
+  const PaymentRouteArgs({this.key, required this.checkoutUrl});
+
+  final _i35.Key? key;
+
+  final String checkoutUrl;
+
+  @override
+  String toString() {
+    return 'PaymentRouteArgs{key: $key, checkoutUrl: $checkoutUrl}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! PaymentRouteArgs) return false;
+    return key == other.key && checkoutUrl == other.checkoutUrl;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ checkoutUrl.hashCode;
 }
 
 /// generated route for

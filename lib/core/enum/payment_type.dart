@@ -2,7 +2,7 @@ import '../../generated/l10n.dart';
 
 enum PaymentType {
   cash('cash'),
-  visa('online');
+  visa('card');
 
   final String name;
 
@@ -14,4 +14,12 @@ String handlePaymentTypeToString({required PaymentType payment}) {
     return S.current.cash;
   }
   return S.current.visa;
+}
+
+PaymentType handleToPaymentEnum({required String json}){
+  if(json == "card"){
+    return PaymentType.visa;
+  }else{
+    return PaymentType.cash;
+  }
 }

@@ -111,13 +111,13 @@ class _ProductItemWidgetState extends State<ProductItemWidget> {
                         widget.product.featureImage == null || widget.product.featureImage!.isEmpty
                         ? AppImage.asset(
                             Assets.images.logo.path,
-                            fit: BoxFit.cover,
+                            fit: BoxFit.contain,
                             width: double.infinity,
                             height: double.infinity,
                           )
                         : AppImage.network(
                             remoteImage: widget.product.featureImage ?? '',
-                            fit: BoxFit.cover,
+                            fit: BoxFit.contain,
                             width: double.infinity,
                             height: double.infinity,
                           ),
@@ -153,7 +153,7 @@ class _ProductItemWidgetState extends State<ProductItemWidget> {
                       text: widget.product.title ?? '',
                       textSize: 12,
                       maxLines: 2,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w500,
                     ),
                     5.verticalSpace,
                     Row(

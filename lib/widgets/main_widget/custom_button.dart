@@ -155,7 +155,7 @@ class _CustomButtonState extends State<CustomButton> {
                             text: widget.text!,
                             color: _getTextColor(context),
                             fontWeight: FontWeight.w700,
-                            textSize: widget.textSize ?? 14,
+                            textSize: widget.textSize ?? 12,
                           ),
                         ],
                       ),

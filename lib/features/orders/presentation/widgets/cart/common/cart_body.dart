@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/core/enum/deleivery_method.dart';
 import 'package:bond/core/extensions/app_localizations_extension.dart';
@@ -13,6 +14,7 @@ import 'package:bond/widgets/main_widget/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:bond/config/router/app_router.gr.dart';
 import '../../../../../../core/enum/payment_type.dart';
 import '../../../../../../core/utils/api_config.dart';
 import '../../../../../location/data/models/response/my_address.dart';
@@ -62,11 +64,7 @@ class _CartBodyState extends State<CartBody> with TickerProviderStateMixin {
             false,
           );
         } else if (state.isSuccess && state.identifier == "placeOrder") {
-          context.read<CartCubit>().clearCartOptimistically();
-          OrderHelper().showSuccessOrderDialog(
-            context: context,
-            order: state.data?.orders ?? Orders(),
-          );
+          _handlePlacedOrder(state.data?.orders ?? Orders());
         }
       },
       builder: (context, state) {
@@ -100,7 +98,10 @@ class _CartBodyState extends State<CartBody> with TickerProviderStateMixin {
                   ),
                 ),
                 SliverToBoxAdapter(child: SizedBox(height: 12.h)),
-                PriceCartDesign(myAddress: defaultAddress,deliveryMethod: deliveryMethod,),
+                PriceCartDesign(
+                  myAddress: defaultAddress,
+                  deliveryMethod: deliveryMethod,
+                ),
                 const DiscountDesign(),
                 CartNoteDesign(note: note),
                 CartLocationDesign(
@@ -164,5 +165,46 @@ class _CartBodyState extends State<CartBody> with TickerProviderStateMixin {
         );
       },
     );
+  }
+
+  Future<void> _handlePlacedOrder(Orders order) async {
+    if (!mounted) return;
+
+    if (paymentType == PaymentType.visa) {
+      final checkoutUrl = order.checkoutUrl?.trim();
+      final checkoutUri = checkoutUrl == null
+          ? null
+          : Uri.tryParse(checkoutUrl);
+      if (checkoutUrl == null ||
+          checkoutUrl.isEmpty ||
+          checkoutUri == null ||
+          !checkoutUri.hasScheme ||
+          !{'http', 'https'}.contains(checkoutUri.scheme.toLowerCase())) {
+        AppConstant.showCustomSnakeBar(
+          context,
+          context.localizations.somethingWentWrong,
+          false,
+        );
+        return;
+      }
+
+      final paymentSuccessful = await context.router.push<bool>(
+        PaymentRoute(checkoutUrl: checkoutUrl),
+      );
+      if (!mounted || paymentSuccessful != true) return;
+
+      await context.read<CartCubit>().clearCartOptimistically();
+      if (!mounted) return;
+      await OrderHelper().showSuccessOrderDialog(
+        context: context,
+        order: order,
+        paymentSuccessful: true,
+      );
+      return;
+    }
+
+    await context.read<CartCubit>().clearCartOptimistically();
+    if (!mounted) return;
+    await OrderHelper().showSuccessOrderDialog(context: context, order: order);
   }
 }

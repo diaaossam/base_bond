@@ -11,7 +11,6 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: OtpRoute.page),
     AutoRoute(page: ForgotPasswordRoute.page),
     AutoRoute(page: ResetPasswordRoute.page),
-    AutoRoute(page: OnBoardingRoute.page),
     AutoRoute(
       page: MainLayoutRoute.page,
       children: [
@@ -43,5 +42,6 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: PrescriptionOrderDetailsRoute.page),
     AutoRoute(page: OurBranchesRoute.page),
     AutoRoute(page: ImagePreviewRoute.page),
+    AutoRoute(page: PaymentRoute.page),
   ];
 }

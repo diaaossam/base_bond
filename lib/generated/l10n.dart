@@ -1084,9 +1084,34 @@ class S {
     return Intl.message('Cash', name: 'cash', desc: '', args: []);
   }
 
-  /// `Card`
+  /// `Debit / Credit Card`
   String get visa {
-    return Intl.message('Card', name: 'visa', desc: '', args: []);
+    return Intl.message(
+      'Debit / Credit Card',
+      name: 'visa',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Payment Successful`
+  String get paymentSuccess {
+    return Intl.message(
+      'Payment Successful',
+      name: 'paymentSuccess',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your payment was completed successfully and your order has been placed.`
+  String get paymentSuccessMessage {
+    return Intl.message(
+      'Your payment was completed successfully and your order has been placed.',
+      name: 'paymentSuccessMessage',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Order Placed Successfully`

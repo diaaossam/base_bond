@@ -30,20 +30,14 @@ class RegisterRemoteDataSourceImpl implements InitRemoteDataSource {
 
   @override
   Future<PageRouteInfo> initUser() async {
-    final bool onBoarding =
-        sharedPreferences.getBool(AppStrings.onBoarding) ?? false;
     final userToken = sharedPreferences.getString(AppStrings.userToken);
-    if (!onBoarding) {
-      return OnBoardingRoute();
+    if (userToken == null) {
+      return LoginRoute();
     } else {
-      if (userToken == null) {
-        return LoginRoute();
-      } else {
-        final response = await remoteDataSource.getUserData();
-        UserDataService().setUserData(response);
-        CommonCaching.address = response.address;
-        return MainLayoutRoute();
-      }
+      final response = await remoteDataSource.getUserData();
+      UserDataService().setUserData(response);
+      CommonCaching.address = response.address;
+      return MainLayoutRoute();
     }
   }
 

@@ -32,10 +32,7 @@ class ThemeHelper {
 
   OutlineInputBorder buildFocusedTffBorder({required BuildContext context}) {
     return OutlineInputBorder(
-      borderSide: BorderSide(
-        color: context.colorScheme.primary,
-        width: 1.5,
-      ),
+      borderSide: BorderSide(color: context.colorScheme.primary, width: 1.5),
       borderRadius: BorderRadius.all(Radius.circular(inputRadius.r)),
     );
   }
@@ -51,31 +48,31 @@ class ThemeHelper {
   TextStyle customCategoryTextStyle({
     required BuildContext context,
     double? size,
-  }) =>
-      TextStyle(
-        fontSize: size ?? 8.sp,
-        fontWeight: FontWeight.w600,
-        color: context.colorScheme.tertiary,
-      );
+  }) => TextStyle(
+    fontSize: size ?? 8.sp,
+    fontWeight: FontWeight.w600,
+    color: context.colorScheme.tertiary,
+  );
 
   TextStyle mainTFFTextStyle(
     BuildContext context, {
     Color? color,
     bool isEnabled = true,
-  }) =>
-      Theme.of(context).textTheme.bodyMedium!.copyWith(
-        fontFamily: AppStrings.arabicFont,
-        overflow: TextOverflow.ellipsis,
-        fontWeight: FontWeight.w500,
-        color: color ?? context.colorScheme.onSurface,
-        fontSize: 14.sp,
-      );
+  }) => Theme.of(context).textTheme.bodyMedium!.copyWith(
+    fontFamily: AppStrings.arabicFont,
+    overflow: TextOverflow.ellipsis,
+    fontWeight: FontWeight.w500,
+    color: color ?? context.colorScheme.onSurface,
+    fontSize: 12.sp,
+  );
 
-  TextStyle hintTFFTextStyle({BuildContext? context, Color? color}) => TextStyle(
-        color: color ??
+  TextStyle hintTFFTextStyle({BuildContext? context, Color? color}) =>
+      TextStyle(
+        color:
+            color ??
             context?.colorScheme.onSurfaceVariant ??
             const Color(0xFF6B7280),
-        fontSize: 13.sp,
+        fontSize: 12.sp,
         fontWeight: FontWeight.w400,
       );
 
@@ -84,7 +81,7 @@ class ThemeHelper {
         color: focused
             ? context.colorScheme.primary
             : context.colorScheme.onSurfaceVariant,
-        fontSize: focused ? 12.sp : 13.sp,
+        fontSize: focused ? 11.sp : 11.sp,
         fontWeight: FontWeight.w500,
       );
 

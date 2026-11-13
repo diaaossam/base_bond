@@ -1,3 +1,4 @@
+import 'package:bond/core/enum/payment_type.dart';
 import 'package:bond/features/orders/data/models/response/orders.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -49,7 +50,9 @@ class OrderDetailsInfo extends StatelessWidget {
           InfoRowDesign(
             icon: Icons.payment_outlined,
             title: context.localizations.paymentType,
-            value: context.localizations.cash,
+            value: orders.paymentType != null
+                ? handlePaymentTypeToString(payment: orders.paymentType!)
+                : context.localizations.cash,
           ),
           Divider(color: context.colorScheme.outline.withValues(alpha: 0.3)),
           InfoRowDesign(

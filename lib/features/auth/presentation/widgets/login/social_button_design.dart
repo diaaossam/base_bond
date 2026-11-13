@@ -101,7 +101,7 @@ class SocialButtonDesign extends StatelessWidget {
               text: socialEnum == SocialEnum.google
                   ? context.localizations.loginViaGoogle
                   : context.localizations.loginViaApple,
-              textSize: 14,
+              textSize: 12,
               fontWeight: FontWeight.w600,
               color: scheme.onSurface,
             ),

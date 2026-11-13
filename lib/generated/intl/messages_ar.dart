@@ -439,6 +439,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "passwordValidation": MessageLookupByLibrary.simpleMessage(
       "كلمة المرور والتأكيد غير متطابقين",
     ),
+    "paymentSuccess": MessageLookupByLibrary.simpleMessage("تم الدفع بنجاح"),
+    "paymentSuccessMessage": MessageLookupByLibrary.simpleMessage(
+      "تم إتمام عملية الدفع بنجاح وتم تقديم طلبك.",
+    ),
     "paymentType": MessageLookupByLibrary.simpleMessage("طريقة الدفع"),
     "paymentValidation": MessageLookupByLibrary.simpleMessage(
       "يرجى اختيار طريقة الدفع",
@@ -603,7 +607,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "validation": MessageLookupByLibrary.simpleMessage("هذا الحقل مطلوب"),
     "viewConversation": MessageLookupByLibrary.simpleMessage("عرض المحادثة"),
-    "visa": MessageLookupByLibrary.simpleMessage("بطاقة"),
+    "visa": MessageLookupByLibrary.simpleMessage("بطاقة دفع بنكية"),
     "weight": MessageLookupByLibrary.simpleMessage("الوزن"),
     "welcome": MessageLookupByLibrary.simpleMessage("مرحباً"),
     "youHave": MessageLookupByLibrary.simpleMessage("لديك"),

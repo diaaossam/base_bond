@@ -1,4 +1,5 @@
 import 'package:bond/core/enum/order_type.dart';
+import 'package:bond/core/enum/payment_type.dart';
 import 'package:bond/features/location/data/models/response/my_address.dart';
 import 'package:bond/features/product/data/models/response/product_model.dart';
 
@@ -17,7 +18,9 @@ class Orders {
     this.items,
     this.createdAt,
     this.updatedAt,
-    this.shippingPrice
+    this.shippingPrice,
+    this.checkoutUrl,
+    this.paymentType,
   });
 
   Orders.fromJson(dynamic json) {
@@ -42,6 +45,10 @@ class Orders {
     }
     createdAt = DateTime.parse(json['created_at']);
     updatedAt = DateTime.parse(json['updated_at']);
+    checkoutUrl = json['checkout_url'];
+    paymentType = json['payment_method'] != null
+        ? handleToPaymentEnum(json: json['payment_method'])
+        : null;
   }
 
   num? id;
@@ -50,6 +57,7 @@ class Orders {
   String? address;
   MyAddress? addressData;
   String? couponCode;
+  String? checkoutUrl;
   num? subtotal;
   num? discountAmount;
   num? shippingPrice;
@@ -58,6 +66,7 @@ class Orders {
   List<Items>? items;
   DateTime? createdAt;
   DateTime? updatedAt;
+  PaymentType? paymentType;
 
   static List<Orders> fromJsonList(Map<String, dynamic> response) {
     final List<dynamic> dataList = response['data'] as List<dynamic>;
