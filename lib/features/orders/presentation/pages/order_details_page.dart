@@ -1,3 +1,4 @@
+import 'package:bond/core/utils/price_formatter.dart';
 import 'package:animate_do/animate_do.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:bond/core/bloc/helper/base_state.dart';
@@ -188,7 +189,9 @@ class _OrderDetailsPageState extends State<OrderDetailsPage>
                             press: () => ConfirmCancelOrderDialog.show(
                               context,
                               onConfirm: () {
-                                context.read<OrderDetailsCubit>().cancelOrder(id: widget.order.id??0);
+                                context.read<OrderDetailsCubit>().cancelOrder(
+                                  id: widget.order.id ?? 0,
+                                );
                               },
                             ),
                           ),
@@ -258,7 +261,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage>
               context,
               title: context.localizations.total,
               value:
-                  '${widget.order.subtotal?.toStringAsFixed(0) ?? '0'} ${context.localizations.egp}',
+                  '${formatPrice(widget.order.subtotal)} ${context.localizations.egp}',
             ),
             12.verticalSpace,
             if ((widget.order.discountAmount ?? 0) > 0) ...[
@@ -266,7 +269,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage>
                 context,
                 title: context.localizations.discount,
                 value:
-                    '-${widget.order.discountAmount?.toStringAsFixed(0) ?? '0'} ${context.localizations.egp}',
+                    '-${formatPrice(widget.order.discountAmount)} ${context.localizations.egp}',
                 valueColor: context.colorScheme.tertiary,
               ),
               12.verticalSpace,
@@ -274,8 +277,10 @@ class _OrderDetailsPageState extends State<OrderDetailsPage>
             _buildSummaryRow(
               context,
               title: context.localizations.shippingCost,
-              value: widget.order.shippingPrice != null && widget.order.shippingPrice != 0?
-                  '${widget.order.shippingPrice?.toStringAsFixed(0) ?? '0'} ${context.localizations.egp}'
+              value:
+                  widget.order.shippingPrice != null &&
+                      widget.order.shippingPrice != 0
+                  ? '${formatPrice(widget.order.shippingPrice)} ${context.localizations.egp}'
                   : context.localizations.freeDeleivery,
               valueColor: context.colorScheme.tertiary,
             ),
@@ -306,7 +311,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage>
                 Row(
                   children: [
                     AppText(
-                      text: widget.order.total?.toStringAsFixed(0) ?? '0',
+                      text: formatPrice(widget.order.total),
                       textSize: 16,
                       fontWeight: FontWeight.w800,
                       color: context.colorScheme.primary,

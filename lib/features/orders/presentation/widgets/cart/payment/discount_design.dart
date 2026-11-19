@@ -1,3 +1,4 @@
+import '../quote/quote_coupon_design.dart';
 import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/core/extensions/app_localizations_extension.dart';
 import 'package:bond/core/extensions/color_extensions.dart';
@@ -18,7 +19,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:logger/logger.dart';
 
 class DiscountDesign extends StatefulWidget {
-  const DiscountDesign({super.key});
+  final bool quotePreviewEnabled;
+  const DiscountDesign({super.key, this.quotePreviewEnabled = false});
 
   @override
   State<DiscountDesign> createState() => _DiscountDesignState();
@@ -49,6 +51,7 @@ class _DiscountDesignState extends State<DiscountDesign>
 
   @override
   Widget build(BuildContext context) {
+    if (widget.quotePreviewEnabled) return const QuoteCouponDesign();
     final colorScheme = context.colorScheme;
     return SliverToBoxAdapter(
       child: Container(
@@ -243,7 +246,7 @@ class _DiscountDesignState extends State<DiscountDesign>
       isLoading: state.isLoading && state.identifier == 'coupon',
       press: () {
         if (ApiConfig.isGuest == true) {
-          SettingsHelper().showGuestDialog(context,);
+          SettingsHelper().showGuestDialog(context);
           return;
         }
         if (bloc.discount.text.isNotEmpty) {

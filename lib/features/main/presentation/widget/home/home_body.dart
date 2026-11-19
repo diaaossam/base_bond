@@ -1,3 +1,4 @@
+import '../../../../promotions/presentation/widgets/home_offers_entries.dart';
 import 'package:animate_do/animate_do.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:bond/config/router/app_router.gr.dart';
@@ -38,10 +39,7 @@ class _HomeBodyState extends State<HomeBody> {
     });
   }
 
-  Widget _headerAction({
-    required String icon,
-    required VoidCallback onTap,
-  }) {
+  Widget _headerAction({required String icon, required VoidCallback onTap}) {
     final scheme = context.colorScheme;
     return PressableScale(
       onTap: onTap,
@@ -52,9 +50,7 @@ class _HomeBodyState extends State<HomeBody> {
         decoration: BoxDecoration(
           color: scheme.surfaceContainer,
           shape: BoxShape.circle,
-          border: Border.all(
-            color: scheme.outline.withValues(alpha: 0.65),
-          ),
+          border: Border.all(color: scheme.outline.withValues(alpha: 0.65)),
           boxShadow: [
             BoxShadow(
               color: scheme.shadow.withValues(alpha: 0.05),
@@ -64,11 +60,7 @@ class _HomeBodyState extends State<HomeBody> {
           ],
         ),
         alignment: Alignment.center,
-        child: AppImage.asset(
-          icon,
-          size: 16.r,
-          color: scheme.onSurfaceVariant,
-        ),
+        child: AppImage.asset(icon, size: 16.r, color: scheme.onSurfaceVariant),
       ),
     );
   }
@@ -134,6 +126,7 @@ class _HomeBodyState extends State<HomeBody> {
         slivers: [
           const HomeBannersImage(),
           const OurServicesDesign(),
+          const SliverToBoxAdapter(child: HomeOffersEntries()),
           const HomeCategoriesSection(),
           SliverToBoxAdapter(child: SizedBox(height: 4.h)),
           ProductSection(

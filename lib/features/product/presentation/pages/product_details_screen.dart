@@ -39,6 +39,9 @@ class ProductDetailsScreen extends StatelessWidget {
           actions: [
             BlocBuilder<CartCubit, BaseState<CartStateData>>(
               builder: (context, state) {
+                final cartCount =
+                    (state.data?.cartList.length ?? 0) +
+                    (state.data?.bundleQuantityCount ?? 0);
                 return InkWell(
                   onTap: () => context.router.pushAndPopUntil(
                     MainLayoutRoute(
@@ -56,10 +59,9 @@ class ProductDetailsScreen extends StatelessWidget {
                       ),
                       child: Badge(
                         backgroundColor: Colors.red,
-                        isLabelVisible:
-                            state.data!.cartList.length.toString() != "0",
+                        isLabelVisible: cartCount > 0,
                         label: AppText(
-                          text: state.data!.cartList.length.toString(),
+                          text: cartCount.toString(),
                           color: Colors.white,
                         ),
                         child: AppImage.asset(

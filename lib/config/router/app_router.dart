@@ -1,3 +1,4 @@
+import '../../features/promotions/presentation/promotion_navigation.dart';
 import 'package:auto_route/auto_route.dart';
 import 'app_router.gr.dart';
 
@@ -20,6 +21,16 @@ class AppRouter extends RootStackRouter {
         AutoRoute(page: CartRoute.page, maintainState: false),
         AutoRoute(page: SettingsRoute.page),
       ],
+    ),
+    AutoRoute(page: AllOffersRoute.page, guards: [PromotionsPreviewGuard()]),
+    AutoRoute(
+      page: PromotionDetailsRoute.page,
+      guards: [PromotionsPreviewGuard()],
+    ),
+    AutoRoute(page: AllBundlesRoute.page, guards: [PromotionsPreviewGuard()]),
+    AutoRoute(
+      page: BundleDetailsRoute.page,
+      guards: [PromotionsPreviewGuard()],
     ),
     AutoRoute(page: AllProductsRoute.page),
     AutoRoute(page: AllActiveSubstancesRoute.page),

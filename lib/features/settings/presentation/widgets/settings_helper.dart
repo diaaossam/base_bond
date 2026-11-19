@@ -12,7 +12,7 @@ import '../../../auth/presentation/pages/login_screen.dart';
 
 class SettingsHelper {
   Future<void> showGuestDialog(BuildContext context) async {
-    showDialog(
+    await showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
         content: SizedBox(

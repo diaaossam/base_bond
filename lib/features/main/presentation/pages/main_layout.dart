@@ -76,7 +76,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
           },
           cartBadgeBuilder: (icon) {
             return BlocSelector<CartCubit, BaseState<CartStateData>, int>(
-              selector: (state) => (state.data?.totalCount ?? 0).toInt(),
+              selector: (state) => (state.data?.badgeCount ?? 0).toInt(),
               builder: (context, cartCount) {
                 return Badge(
                   alignment: AlignmentDirectional.topEnd,

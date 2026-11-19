@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class Environment {
+  // Internal opt-in only. Never enable the incomplete checkout flow in release.
+  static const bool quotePreviewEnabled =true;
   static String get fileName => ".env.production";
 
   static String get apiUrl => dotenv.env['API_BASE_URL'] ?? 'MY_FALLBACK';

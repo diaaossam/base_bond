@@ -1,3 +1,4 @@
+import '../common/product_catalog_price.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:bond/config/theme/color_scheme.dart';
 import 'package:bond/core/bloc/helper/base_state.dart';
@@ -89,9 +90,7 @@ class _ProductItemHorizontalWidgetState
         decoration: BoxDecoration(
           color: scheme.surfaceContainer,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(
-            color: scheme.outline.withValues(alpha: 0.55),
-          ),
+          border: Border.all(color: scheme.outline.withValues(alpha: 0.55)),
           boxShadow: [
             BoxShadow(
               color: scheme.shadow.withValues(alpha: 0.06),
@@ -114,7 +113,8 @@ class _ProductItemHorizontalWidgetState
                       ),
                       child: ColoredBox(
                         color: scheme.surfaceContainerHighest,
-                        child: widget.product.featureImage == null ||
+                        child:
+                            widget.product.featureImage == null ||
                                 widget.product.featureImage!.isEmpty
                             ? AppImage.asset(
                                 Assets.images.logo.path,
@@ -123,13 +123,21 @@ class _ProductItemHorizontalWidgetState
                                 height: double.infinity,
                               )
                             : AppImage.network(
-                                remoteImage:
-                                    widget.product.featureImage ?? '',
+                                remoteImage: widget.product.featureImage ?? '',
                                 fit: BoxFit.cover,
                                 width: double.infinity,
                                 height: double.infinity,
                               ),
                       ),
+                    ),
+                  ),
+                  PositionedDirectional(
+                    start: 4.w,
+                    end: 4.w,
+                    bottom: 4.h,
+                    child: ProductPromotionLabels(
+                      product: widget.product,
+                      compact: true,
                     ),
                   ),
                   PositionedDirectional(
@@ -143,7 +151,8 @@ class _ProductItemHorizontalWidgetState
                       showBorder: true,
                     ),
                   ),
-                  if (widget.product.discountPercentage != null &&
+                  if (widget.product.promoPrice == null &&
+                      widget.product.discountPercentage != null &&
                       widget.product.discountPercentage != 0)
                     PositionedDirectional(
                       top: 6.h,
@@ -184,34 +193,10 @@ class _ProductItemHorizontalWidgetState
                       color: scheme.onSurface,
                     ),
                     SizedBox(height: 4.h),
-                    Row(
-                      children: [
-                        Flexible(
-                          child: AppText(
-                            text:
-                                '${widget.product.salePrice?.toStringAsFixed(1) ?? '0'} ${context.localizations.egp}',
-                            textSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: scheme.primary,
-                            maxLines: 1,
-                          ),
-                        ),
-                        if (widget.product.oldPrice != null &&
-                            widget.product.oldPrice != 0) ...[
-                          SizedBox(width: 4.w),
-                          Flexible(
-                            child: AppText(
-                              text:
-                                  '${widget.product.oldPrice?.toStringAsFixed(0) ?? '0'} ${context.localizations.egp}',
-                              textSize: 8,
-                              fontWeight: FontWeight.w500,
-                              color: scheme.onSurfaceVariant,
-                              textDecoration: TextDecoration.lineThrough,
-                              maxLines: 1,
-                            ),
-                          ),
-                        ],
-                      ],
+                    ProductCatalogPrice(
+                      product: widget.product,
+                      textSize: 11,
+                      referenceTextSize: 8,
                     ),
                     const Spacer(),
                     BlocBuilder<CartCubit, BaseState<CartStateData>>(
@@ -222,8 +207,7 @@ class _ProductItemHorizontalWidgetState
                               item.productId.toString() ==
                               widget.product.id.toString(),
                         );
-                        final cartItem =
-                            matches.isEmpty ? null : matches.first;
+                        final cartItem = matches.isEmpty ? null : matches.first;
                         final isInCart = cartItem != null;
 
                         return AnimatedSwitcher(
@@ -232,17 +216,15 @@ class _ProductItemHorizontalWidgetState
                           switchOutCurve: Curves.easeInCubic,
                           transitionBuilder: (child, animation) =>
                               FadeTransition(
-                            opacity: animation,
-                            child: ScaleTransition(
-                              scale: animation,
-                              child: child,
-                            ),
-                          ),
+                                opacity: animation,
+                                child: ScaleTransition(
+                                  scale: animation,
+                                  child: child,
+                                ),
+                              ),
                           child: isInCart
                               ? QuantityDesign(
-                                  key: ValueKey(
-                                    'qty_${widget.product.id}',
-                                  ),
+                                  key: ValueKey('qty_${widget.product.id}'),
                                   isCart: true,
                                   isActive: (cartItem.qty ?? 0) > 0,
                                   count: cartItem.qty?.toInt() ?? 1,
@@ -253,17 +235,14 @@ class _ProductItemHorizontalWidgetState
                                       context
                                           .read<CartCubit>()
                                           .deleteItemFromCart(
-                                            id: widget.product.id
-                                                .toString(),
+                                            id: widget.product.id.toString(),
                                           );
                                       return;
                                     }
                                     context.read<CartCubit>().setQuantity(
-                                          productId:
-                                              widget.product.id.toString(),
-                                          isIncrease:
-                                              info['isIncrease'] as bool,
-                                        );
+                                      productId: widget.product.id.toString(),
+                                      isIncrease: info['isIncrease'] as bool,
+                                    );
                                   },
                                 )
                               : GestureDetector(
@@ -277,12 +256,12 @@ class _ProductItemHorizontalWidgetState
                                     ),
                                     decoration: BoxDecoration(
                                       color: scheme.primary,
-                                      borderRadius:
-                                          BorderRadius.circular(10.r),
+                                      borderRadius: BorderRadius.circular(10.r),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: scheme.primary
-                                              .withValues(alpha: 0.22),
+                                          color: scheme.primary.withValues(
+                                            alpha: 0.22,
+                                          ),
                                           blurRadius: 8,
                                           offset: const Offset(0, 3),
                                         ),
@@ -290,8 +269,7 @@ class _ProductItemHorizontalWidgetState
                                     ),
                                     child: Center(
                                       child: AppText(
-                                        text: context
-                                            .localizations.addToCart,
+                                        text: context.localizations.addToCart,
                                         color: scheme.onPrimary,
                                         textSize: 9,
                                         fontWeight: FontWeight.w700,

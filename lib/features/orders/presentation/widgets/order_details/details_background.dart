@@ -15,9 +15,12 @@ class OrderDetailsBackground extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            context.colorScheme.primary,
-            context.colorScheme.primary.withOpacity(0.8),
-            context.colorScheme.secondary,
+            Color.lerp(
+              context.colorScheme.primary,
+              const Color(0xFF170A32),
+              .3,
+            )!,
+            const Color(0xFF170A32),
           ],
         ),
       ),

@@ -54,6 +54,13 @@ class EndPoints {
   static String ticketMessages(int ticketId) => "tickets/$ticketId/messages";
   static String ticketDetails(int ticketId) => "tickets/$ticketId";
 
+  static const String promotions = "promotions";
+  static String promotionDetails(num id) => "$promotions/$id";
+  static String promotionProducts(num id) => "$promotions/$id/products";
+  static const String bundles = "bundles";
+  static String bundleDetails(num id) => "$bundles/$id";
+  static const String orderQuote = "orders/quote";
+
   static const String products = "products";
   static const String validateCoupon = "coupons/validate";
   static const String orders = "orders";

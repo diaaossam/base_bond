@@ -1,3 +1,4 @@
+import 'package:bond/core/enum/deleivery_method.dart';
 import 'package:animate_do/animate_do.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:bond/core/bloc/helper/base_state.dart';
@@ -65,9 +66,8 @@ class _PrescriptionBodyState extends State<PrescriptionBody>
               ? context.localizations.prescriptionRequired
               : state.error.toString();
           AppConstant.showCustomSnakeBar(context, error, false);
-        }
-        else if (state.isSuccess && state.identifier == 'submit') {
-         OrderHelper().showSuccessPrescriptionOrderDialog(context: context);
+        } else if (state.isSuccess && state.identifier == 'submit') {
+          OrderHelper().showSuccessPrescriptionOrderDialog(context: context);
         }
       },
       builder: (context, state) {
@@ -166,6 +166,8 @@ class _PrescriptionBodyState extends State<PrescriptionBody>
             SliverPadding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               sliver: CartLocationDesign(
+                deliveryMethod:
+                    data.deliveryMethod ?? DeliveryMethod.home_delivery,
                 defaultAddress: defaultAddress,
                 onAddressChanged: (address) {
                   setState(() => defaultAddress = address);
@@ -281,10 +283,11 @@ class _PrescriptionBodyState extends State<PrescriptionBody>
                     delay: const Duration(milliseconds: 1200),
                     child: CustomButton(
                       text: context.localizations.submitPrescription,
-                      isLoading: state.isLoading && state.identifier == 'submit',
+                      isLoading:
+                          state.isLoading && state.identifier == 'submit',
                       press: () {
                         if (ApiConfig.isGuest == true) {
-                          SettingsHelper().showGuestDialog(context,);
+                          SettingsHelper().showGuestDialog(context);
                           return;
                         }
                         if (data.prescriptionImage == null) {

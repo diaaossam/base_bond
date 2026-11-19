@@ -15,6 +15,7 @@ class CartLocationDesign extends StatefulWidget {
   final Function(MyAddress)? onAddressChanged;
   final Function(DeliveryMethod)? onDeleiveryMethod;
   final BranchesModel? selectedBranch;
+  final DeliveryMethod deliveryMethod;
   final Function(BranchesModel) onBranchChanged;
 
   const CartLocationDesign({
@@ -22,6 +23,7 @@ class CartLocationDesign extends StatefulWidget {
     this.defaultAddress,
     this.onAddressChanged,
     this.selectedBranch,
+    required this.deliveryMethod,
     required this.onBranchChanged,
     this.onDeleiveryMethod,
   });
@@ -31,7 +33,7 @@ class CartLocationDesign extends StatefulWidget {
 }
 
 class _CartLocationDesignState extends State<CartLocationDesign> {
-  DeliveryMethod _selectedMethod = DeliveryMethod.home_delivery;
+  DeliveryMethod get _selectedMethod => widget.deliveryMethod;
 
   @override
   Widget build(BuildContext context) {
@@ -140,9 +142,6 @@ class _CartLocationDesignState extends State<CartLocationDesign> {
                     widget.onDeleiveryMethod?.call(
                       DeliveryMethod.home_delivery,
                     );
-                    setState(
-                      () => _selectedMethod = DeliveryMethod.home_delivery,
-                    );
                   },
                 ),
               ),
@@ -155,9 +154,6 @@ class _CartLocationDesignState extends State<CartLocationDesign> {
                   onTap: () {
                     widget.onDeleiveryMethod?.call(
                       DeliveryMethod.pharmacy_pickup,
-                    );
-                    setState(
-                      () => _selectedMethod = DeliveryMethod.pharmacy_pickup,
                     );
                   },
                 ),

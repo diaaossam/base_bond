@@ -1,3 +1,6 @@
+import 'quote_promotion_model.dart';
+import 'package:bond/core/enum/deleivery_method.dart';
+import 'package:bond/features/app/data/models/branches_model.dart';
 import 'package:bond/core/enum/order_type.dart';
 import 'package:bond/core/enum/payment_type.dart';
 import 'package:bond/features/location/data/models/response/my_address.dart';
@@ -10,6 +13,9 @@ class Orders {
     this.status,
     this.address,
     this.addressData,
+    this.deliveryWay,
+    this.pharmacyBranch,
+    this.pharmacyBranchId,
     this.couponCode,
     this.subtotal,
     this.discountAmount,
@@ -21,15 +27,29 @@ class Orders {
     this.shippingPrice,
     this.checkoutUrl,
     this.paymentType,
+    this.paymentMethod,
+    this.paymentStatus,
+    this.paidAt,
+    this.currency,
+    this.couponDiscountAmount,
+    this.promotionDiscountAmount,
+    this.promotions = const [],
   });
 
   Orders.fromJson(dynamic json) {
     id = json['id'];
     orderNumber = json['order_number'];
-    status = handleStringToOrderType(code: json['status']);
+    status = json['status'] == null
+        ? null
+        : handleStringToOrderType(code: json['status']);
     address = json['address'];
     addressData = json['address_data'] != null
         ? MyAddress.fromJson(json['address_data'])
+        : null;
+    deliveryWay = json['delivery_way'];
+    pharmacyBranchId = json['pharmacy_branch_id'];
+    pharmacyBranch = json['pharmacy_branch'] != null
+        ? BranchesModel.fromJson(json['pharmacy_branch'])
         : null;
     couponCode = json['coupon_code'];
     subtotal = json['subtotal'];
@@ -43,19 +63,63 @@ class Orders {
         items?.add(Items.fromJson(v));
       });
     }
-    createdAt = DateTime.parse(json['created_at']);
-    updatedAt = DateTime.parse(json['updated_at']);
+    createdAt = DateTime.tryParse(json['created_at']?.toString() ?? '');
+    updatedAt = DateTime.tryParse(json['updated_at']?.toString() ?? '');
     checkoutUrl = json['checkout_url'];
+    paymentMethod = json['payment_method'];
+    paymentStatus = json['payment_status'];
+    paidAt = DateTime.tryParse(json['paid_at']?.toString() ?? '');
+    currency = json['currency'];
+    couponDiscountAmount = json['coupon_discount_amount'];
+    promotionDiscountAmount = json['promotion_discount_amount'];
+    promotions = (json['promotions'] as List? ?? [])
+        .map(
+          (value) =>
+              QuotePromotionModel.fromJson(value as Map<String, dynamic>),
+        )
+        .toList();
     paymentType = json['payment_method'] != null
         ? handleToPaymentEnum(json: json['payment_method'])
         : null;
   }
 
+  String? paymentMethod;
+  String? paymentStatus;
+  DateTime? paidAt;
+  String? currency;
+  num? couponDiscountAmount;
+  num? promotionDiscountAmount;
+  List<QuotePromotionModel> promotions = const [];
   num? id;
   String? orderNumber;
   OrderType? status;
   String? address;
   MyAddress? addressData;
+  String? deliveryWay;
+  BranchesModel? pharmacyBranch;
+  num? pharmacyBranchId;
+
+  DeliveryMethod? get deliveryMethod {
+    for (final method in DeliveryMethod.values) {
+      if (method.name == deliveryWay) return method;
+    }
+    // Older responses may omit delivery_way. Prefer branch identity over an
+    // unrelated saved address, and leave missing delivery data unknown.
+    if (pharmacyBranch != null || pharmacyBranchId != null) {
+      return DeliveryMethod.pharmacy_pickup;
+    }
+    if (addressData != null || address?.trim().isNotEmpty == true) {
+      return DeliveryMethod.home_delivery;
+    }
+    return null;
+  }
+
+  String? get deliveryAddress =>
+      deliveryMethod == DeliveryMethod.pharmacy_pickup
+      ? pharmacyBranch?.address
+      : address?.trim().isNotEmpty == true
+      ? address
+      : addressData?.address ?? addressData?.streetAddress;
   String? couponCode;
   String? checkoutUrl;
   num? subtotal;
@@ -83,6 +147,8 @@ class Items {
     this.quantity,
     this.unitPrice,
     this.totalPrice,
+    this.discountAmount,
+    this.bundle,
   });
 
   Items.fromJson(dynamic json) {
@@ -93,6 +159,10 @@ class Items {
     quantity = json['quantity'];
     unitPrice = json['unit_price'];
     totalPrice = json['total_price'];
+    discountAmount = json['discount_amount'];
+    bundle = json['bundle'] == null
+        ? null
+        : OrderBundleModel.fromJson(json['bundle']);
   }
 
   num? id;
@@ -100,4 +170,15 @@ class Items {
   num? quantity;
   num? unitPrice;
   num? totalPrice;
+  num? discountAmount;
+  OrderBundleModel? bundle;
+}
+
+/// Order responses expose only identity/title, not a complete catalog bundle.
+class OrderBundleModel {
+  final num? id;
+  final String? title;
+  const OrderBundleModel({this.id, this.title});
+  factory OrderBundleModel.fromJson(Map<String, dynamic> json) =>
+      OrderBundleModel(id: json['id'] as num?, title: json['title'] as String?);
 }

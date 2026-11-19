@@ -1,3 +1,4 @@
+import '../models/request/promotion_order_params.dart';
 import 'package:bond/core/enum/order_type.dart';
 import 'package:bond/core/services/api/dio_consumer.dart';
 import 'package:bond/core/services/api/end_points.dart';
@@ -6,6 +7,9 @@ import 'package:bond/features/orders/data/models/request/cart_params.dart';
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 
+import '../../../../core/services/api/api_language_headers.dart';
+import '../models/request/order_quote_params.dart';
+import '../models/response/order_quote_model.dart';
 import '../models/request/prescription_params.dart';
 import '../models/response/coupon_model.dart';
 import '../models/response/orders.dart';
@@ -13,6 +17,10 @@ import '../models/response/points_model.dart';
 import '../models/response/prescription_order_model.dart';
 
 abstract class OrderRemoteDataSource {
+  Future<Orders> placePromotionOrder({required PromotionOrderParams params});
+
+  Future<OrderQuoteModel> getOrderQuote({required OrderQuoteParams params});
+
   Future<Orders> placeOrder({required CartParams placeOrderModel});
 
   Future<CouponModel> applyPromoCode({
@@ -52,6 +60,33 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
   final DioConsumer dioConsumer;
 
   OrderRemoteDataSourceImpl({required this.dioConsumer});
+
+  @override
+  Future<Orders> placePromotionOrder({
+    required PromotionOrderParams params,
+  }) async {
+    return await dioConsumer
+        .post<Orders>(EndPoints.orders)
+        .body(params.toJson())
+        .headers(ApiLanguageHeaders.arabicOrEnglish())
+        .factory((json) => Orders.fromJson(json['data']))
+        .execute();
+  }
+
+  @override
+  Future<OrderQuoteModel> getOrderQuote({
+    required OrderQuoteParams params,
+  }) async {
+    return await dioConsumer
+        .post<OrderQuoteModel>(EndPoints.orderQuote)
+        .body(params.toJson())
+        .headers(ApiLanguageHeaders.arabicOrEnglish())
+        .factory(
+          (json) =>
+              OrderQuoteModel.fromJson(json['data'] as Map<String, dynamic>),
+        )
+        .execute();
+  }
 
   @override
   Future<CouponModel> applyPromoCode({

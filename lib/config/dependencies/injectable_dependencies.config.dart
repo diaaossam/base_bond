@@ -108,6 +108,8 @@ import '../../features/orders/presentation/cubit/prescription/prescription_cubit
     as _i729;
 import '../../features/orders/presentation/cubit/prescrirption_cubit.dart'
     as _i172;
+import '../../features/orders/presentation/cubit/quote/quote_cubit.dart'
+    as _i170;
 import '../../features/product/data/datasources/product_remote_data_source.dart'
     as _i1;
 import '../../features/product/data/repositories/product_repository_impl.dart'
@@ -123,6 +125,14 @@ import '../../features/product/presentation/cubit/details/product_details_cubit.
 import '../../features/product/presentation/cubit/product_cubit.dart' as _i388;
 import '../../features/product/presentation/cubit/wishlist/wishlist_cubit.dart'
     as _i915;
+import '../../features/promotions/data/datasources/promotions_remote_data_source.dart'
+    as _i568;
+import '../../features/promotions/data/repositories/promotions_repository_impl.dart'
+    as _i1023;
+import '../../features/promotions/presentation/cubit/discovery_details_cubit.dart'
+    as _i952;
+import '../../features/promotions/presentation/cubit/discovery_list_cubit.dart'
+    as _i91;
 import '../../features/settings/data/datasources/settings_remote_data_source.dart'
     as _i188;
 import '../../features/settings/data/repositories/settings_repo_impl.dart'
@@ -184,6 +194,11 @@ extension GetItInjectableX on _i174.GetIt {
         secureStorage: gh<_i460.SharedPreferences>(),
       ),
     );
+    gh.factory<_i96.OrderLocaleDataSource>(
+      () => _i96.OrderLocaleDataSourceImpl(
+        sharedPreferences: gh<_i460.SharedPreferences>(),
+      ),
+    );
     gh.factory<_i50.AppInterceptors>(
       () => _i50.AppInterceptors(gh<_i734.TokenRepository>()),
     );
@@ -192,11 +207,6 @@ extension GetItInjectableX on _i174.GetIt {
         client: gh<_i361.Dio>(),
         apiErrorHandler: gh<_i665.ApiErrorHandler>(),
         appInterceptors: gh<_i50.AppInterceptors>(),
-      ),
-    );
-    gh.factory<_i96.OrderLocaleDataSource>(
-      () => _i96.OrderLocaleDataSourceImpl(
-        sharedPreferences: gh<_i460.SharedPreferences>(),
       ),
     );
     gh.lazySingleton<_i384.DioConsumer>(
@@ -240,6 +250,31 @@ extension GetItInjectableX on _i174.GetIt {
         deviceHelper: gh<_i620.DeviceHelper>(),
         appleAccountLoginService: gh<_i946.AppleAccountLoginService>(),
       ),
+    );
+    gh.factory<_i568.PromotionsRemoteDataSource>(
+      () => _i568.PromotionsRemoteDataSourceImpl(
+        dioConsumer: gh<_i384.DioConsumer>(),
+      ),
+    );
+    gh.lazySingleton<_i1023.PromotionsRepositoryImpl>(
+      () => _i1023.PromotionsRepositoryImpl(
+        promotionsRemoteDataSource: gh<_i568.PromotionsRemoteDataSource>(),
+      ),
+    );
+    gh.factory<_i952.PromotionDetailsCubit>(
+      () => _i952.PromotionDetailsCubit(gh<_i1023.PromotionsRepositoryImpl>()),
+    );
+    gh.factory<_i952.BundleDetailsCubit>(
+      () => _i952.BundleDetailsCubit(gh<_i1023.PromotionsRepositoryImpl>()),
+    );
+    gh.factory<_i91.OffersCubit>(
+      () => _i91.OffersCubit(gh<_i1023.PromotionsRepositoryImpl>()),
+    );
+    gh.factory<_i91.BundlesCubit>(
+      () => _i91.BundlesCubit(gh<_i1023.PromotionsRepositoryImpl>()),
+    );
+    gh.factory<_i91.PromotionProductsCubit>(
+      () => _i91.PromotionProductsCubit(gh<_i1023.PromotionsRepositoryImpl>()),
     );
     gh.lazySingleton<_i1040.ProductRepositoryImpl>(
       () => _i1040.ProductRepositoryImpl(
@@ -341,6 +376,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i704.UpdateProfileCubit>(
       () => _i704.UpdateProfileCubit(gh<_i662.AuthRepositoryImpl>()),
+    );
+    gh.factory<_i170.QuoteCubit>(
+      () => _i170.QuoteCubit(gh<_i376.OrderRepositoryImpl>()),
     );
     gh.factory<_i862.ActiveSubstancesCubit>(
       () => _i862.ActiveSubstancesCubit(gh<_i1040.ProductRepositoryImpl>()),

@@ -20,10 +20,47 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static String m0(phone) =>
+  static String m0(count) =>
+      "${Intl.plural(count, one: '1 item', other: '${count} items')}";
+
+  static String m1(count) =>
+      "${Intl.plural(count, one: '1 bundle', other: '${count} bundles')}";
+
+  static String m2(percent) => "Save ${percent}";
+
+  static String m3(count) =>
+      "${Intl.plural(count, one: '1 active offer', other: '${count} active offers')}";
+
+  static String m4(buy, get) => "Buy ${buy}, get ${get} free";
+
+  static String m5(buy, get) => "${buy}+${get} free";
+
+  static String m6(buy, percent) =>
+      "Buy ${buy}, get ${percent} off a reward item";
+
+  static String m7(percent) => "${percent} off";
+
+  static String m8(days) =>
+      "${Intl.plural(days, one: 'Ends in 1 day', other: 'Ends in ${days} days')}";
+
+  static String m9(type) => "No ${type} offers";
+
+  static String m10(amount) => "Min. spend ${amount}";
+
+  static String m11(amount) => "${amount} off";
+
+  static String m12(value) => "Save ${value}";
+
+  static String m13(amount) => "Spend ${amount}";
+
+  static String m14(date) => "Starts ${date}";
+
+  static String m15(date) => "Until ${date}";
+
+  static String m16(phone) =>
       "Code sent to ${phone}. Edit below to resend to a new number.";
 
-  static String m1(target) => "We\'ve sent a 6-digit code to ${target}";
+  static String m17(target) => "We\'ve sent a 6-digit code to ${target}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -92,6 +129,66 @@ class MessageLookup extends MessageLookupByLibrary {
       "Secure Payment & Fast Delivery",
     ),
     "brand": MessageLookupByLibrary.simpleMessage("Brand"),
+    "bundle": MessageLookupByLibrary.simpleMessage("Bundle"),
+    "bundleAddToCart": MessageLookupByLibrary.simpleMessage(
+      "Add bundle to cart",
+    ),
+    "bundleAvailability": MessageLookupByLibrary.simpleMessage(
+      "Reported availability",
+    ),
+    "bundleAvailabilityUnknown": MessageLookupByLibrary.simpleMessage(
+      "Availability is confirmed when pricing your cart",
+    ),
+    "bundleAvailableUnits": MessageLookupByLibrary.simpleMessage(
+      "Available units",
+    ),
+    "bundleCheckoutPending": MessageLookupByLibrary.simpleMessage(
+      "Bundle checkout is not available yet. Your selections are saved.",
+    ),
+    "bundleComponentQuantity": MessageLookupByLibrary.simpleMessage("Quantity"),
+    "bundleComponents": MessageLookupByLibrary.simpleMessage(
+      "Included in this bundle",
+    ),
+    "bundleDecrease": MessageLookupByLibrary.simpleMessage("Remove one bundle"),
+    "bundleDetailsTitle": MessageLookupByLibrary.simpleMessage(
+      "Bundle details",
+    ),
+    "bundleInCart": MessageLookupByLibrary.simpleMessage("In cart"),
+    "bundleIncrease": MessageLookupByLibrary.simpleMessage("Add one bundle"),
+    "bundleItemCount": m0,
+    "bundleListFailure": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t load bundles. Check your connection and try again.",
+    ),
+    "bundleNoneBody": MessageLookupByLibrary.simpleMessage(
+      "Bundle deals will show up here when they\'re available.",
+    ),
+    "bundleNoneTitle": MessageLookupByLibrary.simpleMessage("No bundles yet"),
+    "bundleQuantity": MessageLookupByLibrary.simpleMessage("Bundle quantity"),
+    "bundleReferencePrice": MessageLookupByLibrary.simpleMessage(
+      "Reference price (not final)",
+    ),
+    "bundleResultCount": m1,
+    "bundleSavePercent": m2,
+    "bundleSavings": MessageLookupByLibrary.simpleMessage("Savings"),
+    "bundleSelectionFailed": MessageLookupByLibrary.simpleMessage(
+      "Could not update this bundle. Check availability or try again.",
+    ),
+    "bundleSelectionUpdated": MessageLookupByLibrary.simpleMessage(
+      "Bundle selection updated",
+    ),
+    "bundleSnapshotNotice": MessageLookupByLibrary.simpleMessage(
+      "Bundle details may have changed. Price and availability require confirmation.",
+    ),
+    "bundleSortLabel": MessageLookupByLibrary.simpleMessage("Sort bundles"),
+    "bundleSortNewest": MessageLookupByLibrary.simpleMessage("Newest"),
+    "bundleSortPrice": MessageLookupByLibrary.simpleMessage("Lowest price"),
+    "bundleSortSavings": MessageLookupByLibrary.simpleMessage(
+      "Biggest savings",
+    ),
+    "bundleUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Currently unavailable",
+    ),
+    "bundlesTitle": MessageLookupByLibrary.simpleMessage("Bundles"),
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
     "cancelOrder": MessageLookupByLibrary.simpleMessage("Cancel Order"),
     "cancelOrderConfirm": MessageLookupByLibrary.simpleMessage(
@@ -107,6 +204,36 @@ class MessageLookup extends MessageLookupByLibrary {
     "category": MessageLookupByLibrary.simpleMessage("Category"),
     "changeProfilePicture": MessageLookupByLibrary.simpleMessage(
       "Change Profile Picture",
+    ),
+    "checkoutCardBlocked": MessageLookupByLibrary.simpleMessage(
+      "Card checkout is blocked in this preview until trusted payment verification is available. Cash checkout remains available.",
+    ),
+    "checkoutCartRetained": MessageLookupByLibrary.simpleMessage(
+      "Your cart was retained because its selections changed or cleanup could not be confirmed. Check the created order before ordering these items again.",
+    ),
+    "checkoutConfirmPrices": MessageLookupByLibrary.simpleMessage(
+      "I have reviewed the updated prices",
+    ),
+    "checkoutInternalPreview": MessageLookupByLibrary.simpleMessage(
+      "Internal checkout preview — not available in release builds",
+    ),
+    "checkoutPaymentRecovery": MessageLookupByLibrary.simpleMessage(
+      "Order created; payment is not confirmed. Payment verification is unavailable in this preview. Keep this order number and contact support; do not create another order.",
+    ),
+    "checkoutPaymentUrlMissing": MessageLookupByLibrary.simpleMessage(
+      "Order created, but its payment link is missing or invalid. Payment is not confirmed. Keep the order number and contact support; do not submit again.",
+    ),
+    "checkoutReviewPrices": MessageLookupByLibrary.simpleMessage(
+      "Prices or offers changed. Review the updated totals and confirm before placing your order again.",
+    ),
+    "checkoutStorageFailure": MessageLookupByLibrary.simpleMessage(
+      "Could not save the checkout recovery marker. No order was submitted.",
+    ),
+    "checkoutSubmitting": MessageLookupByLibrary.simpleMessage(
+      "Creating your order. Please wait; do not submit again.",
+    ),
+    "checkoutUncertain": MessageLookupByLibrary.simpleMessage(
+      "The order result could not be confirmed. Do not submit again. Check your orders or contact support to reconcile this attempt.",
     ),
     "chooseAnotherBranch": MessageLookupByLibrary.simpleMessage(
       "Choose Another Branch",
@@ -178,6 +305,32 @@ class MessageLookup extends MessageLookupByLibrary {
     "discountApplied": MessageLookupByLibrary.simpleMessage(
       "Discount applied successfully",
     ),
+    "discoveryAll": MessageLookupByLibrary.simpleMessage("All offers"),
+    "discoveryBrowse": MessageLookupByLibrary.simpleMessage("Browse products"),
+    "discoveryDetails": MessageLookupByLibrary.simpleMessage("View details"),
+    "discoveryEmpty": MessageLookupByLibrary.simpleMessage(
+      "Nothing to show here yet. Check back soon.",
+    ),
+    "discoveryLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "Could not load this page. Please try again.",
+    ),
+    "discoveryMore": MessageLookupByLibrary.simpleMessage("Load more"),
+    "discoveryNo": MessageLookupByLibrary.simpleMessage("No"),
+    "discoveryPaginationPending": MessageLookupByLibrary.simpleMessage(
+      "Additional results are not available in this preview yet.",
+    ),
+    "discoveryPreviewOnly": MessageLookupByLibrary.simpleMessage(
+      "Offers and bundles are available in the internal preview only.",
+    ),
+    "discoveryQuoteNotice": MessageLookupByLibrary.simpleMessage(
+      "Final prices and availability are confirmed by the server when your cart is quoted.",
+    ),
+    "discoveryRefresh": MessageLookupByLibrary.simpleMessage("Refresh"),
+    "discoveryTryAgain": MessageLookupByLibrary.simpleMessage("Try again"),
+    "discoveryUnavailable": MessageLookupByLibrary.simpleMessage(
+      "This offer is unavailable. It may have ended or been removed.",
+    ),
+    "discoveryYes": MessageLookupByLibrary.simpleMessage("Yes"),
     "division": MessageLookupByLibrary.simpleMessage("Division"),
     "doYouHaveDiscount": MessageLookupByLibrary.simpleMessage(
       "Do you have a discount code?",
@@ -425,10 +578,94 @@ class MessageLookup extends MessageLookupByLibrary {
     "notifyWhenAvailableSuccess": MessageLookupByLibrary.simpleMessage(
       "We will notify you when the product is available",
     ),
+    "offerActiveCount": m3,
+    "offerAllProducts": MessageLookupByLibrary.simpleMessage(
+      "Applies to all products",
+    ),
+    "offerBuyDiscount": MessageLookupByLibrary.simpleMessage("Rewards"),
+    "offerBuyFreeTitle": m4,
+    "offerBuyFreeValue": m5,
+    "offerBuyGet": MessageLookupByLibrary.simpleMessage("Buy & get"),
+    "offerBuyProducts": MessageLookupByLibrary.simpleMessage("Buy products"),
+    "offerBuyQuantity": MessageLookupByLibrary.simpleMessage("Buy quantity"),
+    "offerBuyRewardTitle": m6,
+    "offerClearFilter": MessageLookupByLibrary.simpleMessage("Clear filter"),
+    "offerConditions": MessageLookupByLibrary.simpleMessage("Offer conditions"),
+    "offerCoupons": MessageLookupByLibrary.simpleMessage(
+      "Combinable with coupons",
+    ),
+    "offerCustomerLimit": MessageLookupByLibrary.simpleMessage(
+      "Per customer limit",
+    ),
+    "offerDirectDiscount": MessageLookupByLibrary.simpleMessage(
+      "Direct discount",
+    ),
+    "offerDiscountAmount": MessageLookupByLibrary.simpleMessage(
+      "Discount amount",
+    ),
+    "offerDiscountPercentage": MessageLookupByLibrary.simpleMessage(
+      "Discount percentage",
+    ),
+    "offerDiscountProducts": MessageLookupByLibrary.simpleMessage(
+      "Discounted products",
+    ),
+    "offerDiscountValue": m7,
+    "offerEligibleProducts": MessageLookupByLibrary.simpleMessage(
+      "Offer products",
+    ),
+    "offerEnds": MessageLookupByLibrary.simpleMessage("Ends"),
+    "offerEndsSoon": m8,
+    "offerExclusive": MessageLookupByLibrary.simpleMessage("Exclusive offer"),
+    "offerExpired": MessageLookupByLibrary.simpleMessage("Expired"),
+    "offerFilteredBody": MessageLookupByLibrary.simpleMessage(
+      "Try another type or see all offers.",
+    ),
+    "offerFilteredTitle": m9,
+    "offerGetQuantity": MessageLookupByLibrary.simpleMessage("Reward quantity"),
+    "offerIncludedProducts": MessageLookupByLibrary.simpleMessage(
+      "Included products",
+    ),
+    "offerListFailure": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t load offers. Check your connection and try again.",
+    ),
+    "offerMinimum": m10,
+    "offerMoneyOff": m11,
+    "offerNoneBody": MessageLookupByLibrary.simpleMessage(
+      "New deals are added regularly. Check back soon.",
+    ),
+    "offerNoneTitle": MessageLookupByLibrary.simpleMessage(
+      "No offers right now",
+    ),
+    "offerOrderLimit": MessageLookupByLibrary.simpleMessage(
+      "Maximum applications per order",
+    ),
+    "offerRewardDiscount": MessageLookupByLibrary.simpleMessage(
+      "Reward discount",
+    ),
+    "offerRewardProducts": MessageLookupByLibrary.simpleMessage(
+      "Reward products",
+    ),
+    "offerSameProducts": MessageLookupByLibrary.simpleMessage(
+      "Reward uses the same products",
+    ),
+    "offerSaveValue": m12,
+    "offerShopNow": MessageLookupByLibrary.simpleMessage("Shop now"),
+    "offerSpendReward": MessageLookupByLibrary.simpleMessage("Spend & get"),
+    "offerSpendThreshold": MessageLookupByLibrary.simpleMessage(
+      "Spend threshold",
+    ),
+    "offerSpendTitle": m13,
+    "offerStarts": MessageLookupByLibrary.simpleMessage("Starts"),
+    "offerStartsDate": m14,
+    "offerUntilDate": m15,
+    "offersTitle": MessageLookupByLibrary.simpleMessage("Offers"),
     "optional": MessageLookupByLibrary.simpleMessage("(optional)"),
     "or": MessageLookupByLibrary.simpleMessage("Or"),
     "orderCanceled": MessageLookupByLibrary.simpleMessage(
       "Order has been canceled",
+    ),
+    "orderCheckoutTitle": MessageLookupByLibrary.simpleMessage(
+      "Review & place order",
     ),
     "orderConfirmed": MessageLookupByLibrary.simpleMessage(
       "Your order is confirmed and being prepared",
@@ -436,9 +673,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "orderDelivered": MessageLookupByLibrary.simpleMessage(
       "Your order has been delivered",
     ),
+    "orderDeliveryDetails": MessageLookupByLibrary.simpleMessage(
+      "Delivery & payment",
+    ),
     "orderDetails": MessageLookupByLibrary.simpleMessage("Order Details"),
     "orderOnTheWay": MessageLookupByLibrary.simpleMessage(
       "Your order is on the way",
+    ),
+    "orderPaymentStatus": MessageLookupByLibrary.simpleMessage(
+      "Payment status",
     ),
     "orderPlacedSuccess": MessageLookupByLibrary.simpleMessage(
       "Order Placed Successfully",
@@ -446,9 +689,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "orderPlacedSuccess2": MessageLookupByLibrary.simpleMessage(
       "Thank you! Your order has been received and will be processed soon",
     ),
+    "orderReceiptTitle": MessageLookupByLibrary.simpleMessage("ORDER RECEIPT"),
     "orderReturned": MessageLookupByLibrary.simpleMessage(
       "Order has been returned",
     ),
+    "orderThanks": MessageLookupByLibrary.simpleMessage("THANK YOU"),
     "orderWithYourInsurance": MessageLookupByLibrary.simpleMessage(
       "Request with your insurance",
     ),
@@ -457,8 +702,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "otpBody": MessageLookupByLibrary.simpleMessage(
       "We’ve sent a 6-digit code to your phone number",
     ),
-    "otpBodyPhone": m0,
-    "otpSentTo": m1,
+    "otpBodyPhone": m16,
+    "otpSentTo": m17,
     "otpTitle": MessageLookupByLibrary.simpleMessage(
       "Enter Verification Code (OTP)",
     ),
@@ -552,6 +797,51 @@ class MessageLookup extends MessageLookupByLibrary {
     "profileUpdated": MessageLookupByLibrary.simpleMessage(
       "Profile updated successfully",
     ),
+    "promotionDetailsTitle": MessageLookupByLibrary.simpleMessage(
+      "Offer details",
+    ),
+    "quoteAddressNeeded": MessageLookupByLibrary.simpleMessage(
+      "Select a delivery address to confirm shipping.",
+    ),
+    "quoteCouponDiscount": MessageLookupByLibrary.simpleMessage(
+      "Coupon discount",
+    ),
+    "quoteFailure": MessageLookupByLibrary.simpleMessage(
+      "Prices could not be updated. Please try again.",
+    ),
+    "quoteGuest": MessageLookupByLibrary.simpleMessage(
+      "Sign in to calculate current offer prices.",
+    ),
+    "quoteHintBuy": MessageLookupByLibrary.simpleMessage(
+      "Add more qualifying items to unlock the offer",
+    ),
+    "quoteHintLimit": MessageLookupByLibrary.simpleMessage(
+      "You have reached the limit for this offer.",
+    ),
+    "quoteHintReward": MessageLookupByLibrary.simpleMessage(
+      "Add your reward items",
+    ),
+    "quoteHintSpend": MessageLookupByLibrary.simpleMessage(
+      "Spend more to unlock the offer",
+    ),
+    "quotePickupUnsupported": MessageLookupByLibrary.simpleMessage(
+      "Pickup pricing is not supported by the current Quote API contract.",
+    ),
+    "quotePreviewCheckoutBlocked": MessageLookupByLibrary.simpleMessage(
+      "Pricing preview only. Checkout is unavailable until the new order flow is integrated.",
+    ),
+    "quotePromotionDiscount": MessageLookupByLibrary.simpleMessage(
+      "Promotion discounts",
+    ),
+    "quoteRateLimited": MessageLookupByLibrary.simpleMessage(
+      "Pricing requests are temporarily limited. Please wait before retrying.",
+    ),
+    "quoteRetry": MessageLookupByLibrary.simpleMessage("Retry pricing"),
+    "quoteStale": MessageLookupByLibrary.simpleMessage(
+      "These prices are out of date and are not confirmed.",
+    ),
+    "quoteSubtotal": MessageLookupByLibrary.simpleMessage("Subtotal"),
+    "quoteUpdating": MessageLookupByLibrary.simpleMessage("Updating prices…"),
     "rateProduct": MessageLookupByLibrary.simpleMessage("Rate Product"),
     "rated": MessageLookupByLibrary.simpleMessage("Rated"),
     "ratingError": MessageLookupByLibrary.simpleMessage(

@@ -35,8 +35,14 @@ class DioLogInterceptor extends Interceptor {
       }
 
       // Decode JSON data
-      var decodedData =
-          response.data is String ? jsonDecode(response.data) : response.data;
+      dynamic decodedData = response.data;
+      if (decodedData is String) {
+        try {
+          decodedData = jsonDecode(decodedData);
+        } on FormatException {
+          // Log non-JSON responses without interrupting error handling.
+        }
+      }
 
       logger.f(
         "***|| INFO Response Request ${response.requestOptions.uri.path} ${statusType == _StatusType.succeed ? '✊' : ''} ||***"

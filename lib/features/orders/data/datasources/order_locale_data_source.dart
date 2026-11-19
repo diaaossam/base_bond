@@ -4,8 +4,14 @@ import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/request/cart_params.dart';
+import '../models/request/bundle_cart_item.dart';
+import '../../../../core/utils/app_strings.dart';
 
 abstract class OrderLocaleDataSource {
+  Future<List<BundleCartItem>> getBundleCartList();
+  Future<bool> saveBundleCartList({required List<BundleCartItem> bundles});
+  Future<bool> clearBundleCart();
+
   Future<bool> addProductToCart({required List<CartItem> cartProductList});
 
   Future<bool> deleteProductToCart({
@@ -28,11 +34,78 @@ abstract class OrderLocaleDataSource {
 class OrderLocaleDataSourceImpl implements OrderLocaleDataSource {
   final SharedPreferences sharedPreferences;
   final String _cart = "cartList";
+  static const String bundleCartKey = "bundleCartList";
+  Future<void> _bundleWrites = Future.value();
 
   OrderLocaleDataSourceImpl({required this.sharedPreferences});
 
+  Future<bool> _queueBundleWrite(Future<bool> Function() write) {
+    final session = (
+      sharedPreferences.getString(AppStrings.userToken),
+      sharedPreferences.getBool(AppStrings.isGuest),
+    );
+    final operation = _bundleWrites.then((_) {
+      final currentSession = (
+        sharedPreferences.getString(AppStrings.userToken),
+        sharedPreferences.getBool(AppStrings.isGuest),
+      );
+      // Logout clears preferences. Never replay a queued selection into a new session.
+      return session == currentSession ? write() : Future.value(true);
+    });
+    _bundleWrites = operation.then<void>(
+      (_) {},
+      onError: (Object error, StackTrace stack) {},
+    );
+    return operation;
+  }
+
+  @override
+  Future<bool> saveBundleCartList({required List<BundleCartItem> bundles}) {
+    final encoded = bundles.map((item) => jsonEncode(item.toJson())).toList();
+    return _queueBundleWrite(() async {
+      final saved = await sharedPreferences.setStringList(
+        bundleCartKey,
+        encoded,
+      );
+      if (!saved) throw StateError('Could not save bundle selections');
+      return saved;
+    });
+  }
+
+  @override
+  Future<bool> clearBundleCart() => _queueBundleWrite(() async {
+    final cleared = await sharedPreferences.remove(bundleCartKey);
+    if (!cleared) throw StateError('Could not clear bundle selections');
+    return cleared;
+  });
+
+  @override
+  Future<List<BundleCartItem>> getBundleCartList() async {
+    await _bundleWrites;
+    final cached = sharedPreferences.get(bundleCartKey);
+    if (cached is! List) return [];
+    final selections = <int, BundleCartItem>{};
+    for (final entry in cached) {
+      if (entry is! String) continue;
+      try {
+        final item = BundleCartItem.fromJson(
+          jsonDecode(entry) as Map<String, dynamic>,
+        );
+        selections[item.promotionId] = item;
+      } on FormatException {
+        continue;
+      } on TypeError {
+        continue;
+      } on ArgumentError {
+        continue;
+      }
+    }
+    return selections.values.toList();
+  }
+
   @override
   Future<Unit> clearCartUseCase() async {
+    await clearBundleCart();
     if (sharedPreferences.containsKey(_cart)) {
       await sharedPreferences.remove(_cart);
     }
@@ -48,7 +121,7 @@ class OrderLocaleDataSourceImpl implements OrderLocaleDataSource {
       final json = jsonEncode(cartModel.toJson());
       carts.add(json);
     }
-    sharedPreferences.setStringList(_cart, carts);
+    await sharedPreferences.setStringList(_cart, carts);
     return true;
   }
 
@@ -80,7 +153,7 @@ class OrderLocaleDataSourceImpl implements OrderLocaleDataSource {
     for (var cartModel in cartProductList) {
       carts.add(jsonEncode(cartModel));
     }
-    sharedPreferences.setStringList(_cart, carts);
+    await sharedPreferences.setStringList(_cart, carts);
     return true;
   }
 

@@ -2,6 +2,7 @@ import 'package:bond/features/product/data/models/request/product_params.dart';
 import 'package:bond/features/product/data/models/response/product_model.dart';
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
+import '../../../../core/services/api/api_language_headers.dart';
 import '../../../../core/global_models/generic_model.dart';
 import '../../../../core/services/api/dio_consumer.dart';
 import '../../../../core/services/api/end_points.dart';
@@ -42,6 +43,7 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
   Future<List<ProductModel>> getProducts(ProductParams params) async {
     final data = await dioConsumer
         .get<List<ProductModel>>(EndPoints.products)
+        .headers(ApiLanguageHeaders.arabicOrEnglish())
         .params(params.toJson())
         .factory(ProductModel.fromJsonList)
         .execute();
@@ -68,7 +70,15 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
   Future<ProductModel> getProductDetails(num id) async {
     return await dioConsumer
         .get("${EndPoints.products}/$id")
-        .factory((json) => ProductModel.fromJson(json: json, isRemote: true))
+        .headers(ApiLanguageHeaders.arabicOrEnglish())
+        .factory(
+          (json) => ProductModel.fromJson(
+            json: json['data'] is Map<String, dynamic>
+                ? json['data'] as Map<String, dynamic>
+                : json,
+            isRemote: true,
+          ),
+        )
         .execute();
   }
 
@@ -84,6 +94,7 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
   Future<List<ProductModel>> getWishList() async {
     final data = await dioConsumer
         .get<List<ProductModel>>(EndPoints.favourites)
+        .headers(ApiLanguageHeaders.arabicOrEnglish())
         .factory(ProductModel.fromJsonList)
         .execute();
 

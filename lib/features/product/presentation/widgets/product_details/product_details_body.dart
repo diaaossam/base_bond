@@ -1,3 +1,9 @@
+import 'package:bond/core/bloc/helper/base_state.dart';
+import 'package:bond/core/extensions/app_localizations_extension.dart';
+import 'package:bond/features/orders/data/models/request/cart_params.dart';
+import 'package:bond/features/product/presentation/cubit/details/product_details_cubit.dart';
+import 'package:bond/widgets/main_widget/app_text.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:bond/features/product/data/models/response/product_model.dart';
 import 'package:bond/features/product/presentation/widgets/product_details/product_header_section.dart';
 import 'package:bond/features/product/presentation/widgets/product_details/product_image_gallery.dart';
@@ -15,35 +21,76 @@ class ProductDetailsBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: CustomScrollView(
-        physics: const BouncingScrollPhysics(),
-        slivers: [
-          SliverToBoxAdapter(
-            child: ProductImageGallery(
-              images: [
-                if (productModel.featureImage != null) productModel.featureImage!,
-                ...?productModel.images,
-              ],
-            ),
+    return BlocBuilder<ProductDetailsCubit, BaseState<CartItem>>(
+      builder: (context, state) {
+        final cubit = context.read<ProductDetailsCubit>();
+        final product = cubit.catalogProduct ?? productModel;
+        return Scaffold(
+          body: Column(
+            children: [
+              if (state.identifier == 'product_details' && state.isLoading)
+                const LinearProgressIndicator(minHeight: 2),
+              if (state.identifier == 'product_details' && state.isFailure)
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: AppText(
+                          text:
+                              state.error?.toString() ??
+                              context.localizations.somethingWentWrong,
+                          maxLines: 3,
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: MaterialLocalizations.of(
+                          context,
+                        ).refreshIndicatorSemanticLabel,
+                        onPressed: () => cubit.getProductDetails(
+                          id: productModel.id ?? 0,
+                          forceRefresh: true,
+                        ),
+                        icon: const Icon(Icons.refresh),
+                      ),
+                    ],
+                  ),
+                ),
+              Expanded(
+                child: CustomScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  slivers: [
+                    SliverToBoxAdapter(
+                      child: ProductImageGallery(
+                        images: [
+                          if (product.featureImage != null)
+                            product.featureImage!,
+                          ...?product.images,
+                        ],
+                      ),
+                    ),
+                    SliverPadding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      sliver: SliverList(
+                        delegate: SliverChildListDelegate([
+                          SizedBox(height: 16.h),
+                          ProductHeaderSection(product: product),
+                          SizedBox(height: 20.h),
+                          ProductPriceSection(product: product),
+                          SizedBox(height: 24.h),
+                          ProductInfoSection(product: product),
+                          SizedBox(height: 40.h), // Space// r bottom buttons
+                        ]),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-          SliverPadding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            sliver: SliverList(
-              delegate: SliverChildListDelegate([
-                SizedBox(height: 16.h),
-                ProductHeaderSection(product: productModel),
-                SizedBox(height: 20.h),
-                ProductPriceSection(product: productModel),
-                SizedBox(height: 24.h),
-                ProductInfoSection(product: productModel),
-                SizedBox(height: 40.h), // Space// r bottom buttons
-              ]),
-            ),
-          ),
-        ],
-      ),
-      bottomNavigationBar:  CartButtonDesign(productModel: productModel,),
+          bottomNavigationBar: CartButtonDesign(productModel: product),
+        );
+      },
     );
   }
 }

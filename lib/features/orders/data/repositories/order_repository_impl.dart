@@ -1,3 +1,4 @@
+import '../models/request/promotion_order_params.dart';
 import 'package:bond/core/enum/order_type.dart';
 import 'package:bond/core/services/api/api_handler_mixin.dart';
 import 'package:bond/core/services/network/error/failures.dart';
@@ -11,6 +12,9 @@ import 'package:bond/features/orders/data/models/response/prescription_order_mod
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 
+import '../models/request/order_quote_params.dart';
+import '../models/request/bundle_cart_item.dart';
+import '../models/response/order_quote_model.dart';
 import '../models/request/prescription_params.dart';
 
 @LazySingleton()
@@ -22,6 +26,28 @@ class OrderRepositoryImpl with ApiHandlerMixin {
     required this.orderRemoteDataSource,
     required this.orderLocaleDataSource,
   });
+
+  Future<Either<Failure, Orders>> placePromotionOrder({
+    required PromotionOrderParams params,
+  }) => handleApi(
+    () => orderRemoteDataSource.placePromotionOrder(params: params),
+  );
+
+  Future<Either<Failure, OrderQuoteModel>> getOrderQuote({
+    required OrderQuoteParams params,
+  }) => handleApi(() => orderRemoteDataSource.getOrderQuote(params: params));
+
+  Future<Either<Failure, List<BundleCartItem>>> getBundleCartList() =>
+      handleApi(() => orderLocaleDataSource.getBundleCartList());
+
+  Future<Either<Failure, bool>> saveBundleCartList({
+    required List<BundleCartItem> bundles,
+  }) => handleApi(
+    () => orderLocaleDataSource.saveBundleCartList(bundles: bundles),
+  );
+
+  Future<Either<Failure, bool>> clearBundleCart() =>
+      handleApi(() => orderLocaleDataSource.clearBundleCart());
 
   Future<Either<Failure, List<CartItem>>> getCartList() async {
     final response = await handleApi(() => orderLocaleDataSource.getCartList());

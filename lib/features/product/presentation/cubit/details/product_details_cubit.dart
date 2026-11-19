@@ -2,7 +2,6 @@ import 'package:bloc/bloc.dart';
 import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/features/product/data/repositories/product_repository_impl.dart';
 import 'package:injectable/injectable.dart';
-import 'package:logger/logger.dart';
 
 import '../../../../../core/bloc/helper/either_extensions.dart';
 import '../../../../orders/data/models/request/cart_params.dart';
@@ -15,21 +14,65 @@ class ProductDetailsCubit extends Cubit<BaseState<CartItem>>
 
   ProductDetailsCubit(this.productRepositoryImpl) : super(BaseState());
 
+  ProductModel? _catalogProduct;
+  ProductModel? get catalogProduct => _catalogProduct;
+  Future<void>? _pendingDetails;
+  num? _requestedId;
+  num? _loadedId;
+  int _detailsGeneration = 0;
+
   Future<void> getProductDetails({
     required num id,
     ProductModel? productModel,
-  }) async {
-    if (productModel != null) {
-      initCartData(productModel: productModel);
-    } else {
-      await handleAsync(
-        identifier: 'product_details',
-        call: () => productRepositoryImpl.getProductDetails(id),
-        onSuccess: (data) {
-          initCartData(productModel: data);
-          return state.data ?? CartItem();
+    bool forceRefresh = false,
+  }) {
+    if (_requestedId == id && _pendingDetails != null) return _pendingDetails!;
+    if (!forceRefresh &&
+        _loadedId == id &&
+        _requestedId == id &&
+        _catalogProduct?.id == id) {
+      return Future.value();
+    }
+    if (_catalogProduct?.id != id) {
+      _catalogProduct = null;
+      emit(BaseState.initial());
+      if (productModel != null) initCartData(productModel: productModel);
+    }
+    _requestedId = id;
+    final generation = ++_detailsGeneration;
+    emit(BaseState.loading(data: state.data, identifier: 'product_details'));
+    return _pendingDetails = _refreshDetails(id, generation);
+  }
+
+  Future<void> _refreshDetails(num id, int generation) async {
+    try {
+      final result = await productRepositoryImpl.getProductDetails(id);
+      if (isClosed || generation != _detailsGeneration) return;
+      result.fold(
+        (failure) => emit(
+          BaseState.failure(
+            data: state.data,
+            error: failure.message,
+            identifier: 'product_details',
+          ),
+        ),
+        (product) {
+          _catalogProduct = product;
+          _loadedId = id;
+          if (state.data == null) {
+            initCartData(productModel: product);
+          }
+          // Refresh only the display snapshot; retain the draft's purchasing fields.
+          emit(
+            BaseState.success(
+              data: state.data!.copyWith(productModel: product),
+              identifier: 'product_details',
+            ),
+          );
         },
       );
+    } finally {
+      if (generation == _detailsGeneration) _pendingDetails = null;
     }
   }
 
@@ -43,6 +86,7 @@ class ProductDetailsCubit extends Cubit<BaseState<CartItem>>
   }
 
   void initCartData({required ProductModel productModel}) {
+    _catalogProduct ??= productModel;
     final stock = productModel.currentStock != null
         ? (num.tryParse(productModel.currentStock!) ?? 0)
         : null;

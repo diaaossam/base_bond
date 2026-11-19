@@ -1,5 +1,5 @@
+import '../common/product_catalog_price.dart';
 import 'package:auto_route/auto_route.dart';
-import 'package:bond/core/extensions/app_localizations_extension.dart';
 import 'package:bond/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -103,7 +103,8 @@ class _ProductListItemWidgetState extends State<ProductListItemWidget>
                           borderRadius: BorderRadius.horizontal(
                             left: Radius.circular(16.r),
                           ),
-                          child: widget.product.featureImage == null ||
+                          child:
+                              widget.product.featureImage == null ||
                                   widget.product.featureImage!.isEmpty
                               ? AppImage.asset(
                                   Assets.images.logo.path,
@@ -112,13 +113,24 @@ class _ProductListItemWidgetState extends State<ProductListItemWidget>
                                   height: double.infinity,
                                 )
                               : AppImage.network(
-                                  remoteImage: widget.product.featureImage ?? '',
+                                  remoteImage:
+                                      widget.product.featureImage ?? '',
                                   fit: BoxFit.cover,
                                   width: double.infinity,
                                   height: double.infinity,
                                 ),
                         ),
-                        if (widget.product.discountPercentage != null &&
+                        PositionedDirectional(
+                          start: 4.w,
+                          end: 4.w,
+                          bottom: 4.h,
+                          child: ProductPromotionLabels(
+                            product: widget.product,
+                            compact: true,
+                          ),
+                        ),
+                        if (widget.product.promoPrice == null &&
+                            widget.product.discountPercentage != null &&
                             widget.product.discountPercentage != 0)
                           Positioned.directional(
                             textDirection: TextDirection.rtl,
@@ -131,9 +143,10 @@ class _ProductListItemWidgetState extends State<ProductListItemWidget>
                               ),
                               decoration: BoxDecoration(
                                 color: context.colorScheme.error,
-                                borderRadius: BorderRadiusDirectional.horizontal(
-                                  start: Radius.circular(20),
-                                ),
+                                borderRadius:
+                                    BorderRadiusDirectional.horizontal(
+                                      start: Radius.circular(20),
+                                    ),
                               ),
                               child: Center(
                                 child: Text(
@@ -175,7 +188,9 @@ class _ProductListItemWidgetState extends State<ProductListItemWidget>
                               if (widget.product.discountPercentage != null &&
                                   widget.product.discountPercentage != 0)
                                 Padding(
-                                  padding: EdgeInsetsDirectional.only(start: 8.w),
+                                  padding: EdgeInsetsDirectional.only(
+                                    start: 8.w,
+                                  ),
                                   child: LikeButtonDesign(
                                     onTapped: widget.onFavTapped,
                                     isLiked: widget.isLiked,
@@ -215,55 +230,11 @@ class _ProductListItemWidgetState extends State<ProductListItemWidget>
                               ),
                             ),
 
-                          // Prices Row
-                          Row(
-                            children: [
-                              // Sale Price
-                              Row(
-                                children: [
-                                  AppText(
-                                    text: widget.product.salePrice
-                                            ?.toStringAsFixed(0) ??
-                                        '0',
-                                    textSize: 14,
-                                    fontWeight: FontWeight.w700,
-                                    color: context.colorScheme.primary,
-                                  ),
-                                  SizedBox(width: 4.w),
-                                  AppText(
-                                    text: context.localizations.egp,
-                                    textSize: 11,
-                                    fontWeight: FontWeight.w500,
-                                    color: context.colorScheme.shadow,
-                                  ),
-                                ],
-                              ),
-                              12.horizontalSpace,
-                              // Old Price
-                              if (widget.product.oldPrice != null &&
-                                  widget.product.oldPrice != 0)
-                                Row(
-                                  children: [
-                                    AppText(
-                                      text: widget.product.oldPrice
-                                              ?.toStringAsFixed(0) ??
-                                          '0',
-                                      textSize: 11,
-                                      fontWeight: FontWeight.w600,
-                                      color: context.colorScheme.shadow,
-                                      textDecoration: TextDecoration.lineThrough,
-                                    ),
-                                    SizedBox(width: 2.w),
-                                    AppText(
-                                      text: context.localizations.egp,
-                                      textSize: 10,
-                                      fontWeight: FontWeight.w500,
-                                      color: context.colorScheme.shadow,
-                                      textDecoration: TextDecoration.lineThrough,
-                                    ),
-                                  ],
-                                ),
-                            ],
+                          ProductCatalogPrice(
+                            product: widget.product,
+                            textSize: 14,
+                            referenceTextSize: 11,
+                            decimalPlaces: 0,
                           ),
                         ],
                       ),

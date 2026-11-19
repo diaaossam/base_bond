@@ -1,14 +1,12 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:bond/config/router/app_router.gr.dart';
 import 'package:bond/core/extensions/app_localizations_extension.dart';
-import 'package:bond/core/extensions/color_extensions.dart';
 import 'package:bond/features/main/data/models/banners_model.dart';
 import 'package:bond/features/product/data/models/request/product_params.dart';
-import 'package:bond/widgets/image_picker/app_image.dart';
-import 'package:bond/widgets/main_widget/app_text.dart';
-import 'package:bond/widgets/main_widget/custom_button.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import 'popup_campaign_artwork.dart';
+import 'popup_campaign_content.dart';
 
 class HomeBannerPopupDialog extends StatelessWidget {
   const HomeBannerPopupDialog({
@@ -24,38 +22,31 @@ class HomeBannerPopupDialog extends StatelessWidget {
     required BuildContext context,
     required BannersModel banner,
   }) {
-    final parentContext = context;
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
     return showGeneralDialog<bool>(
       context: context,
       barrierDismissible: true,
-      barrierLabel: 'Home banner popup',
-      barrierColor: Colors.black.withValues(alpha: 0.62),
-      transitionDuration: const Duration(milliseconds: 380),
-      pageBuilder: (context, animation, secondaryAnimation) {
-        return HomeBannerPopupDialog(
-          banner: banner,
-          parentContext: parentContext,
-        );
-      },
+      barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
+      barrierColor: Colors.black.withValues(alpha: 0.68),
+      transitionDuration: Duration(milliseconds: reduceMotion ? 0 : 360),
+      pageBuilder: (_, animation, secondaryAnimation) =>
+          HomeBannerPopupDialog(banner: banner, parentContext: context),
       transitionBuilder: (context, animation, secondaryAnimation, child) {
-        final fadeAnimation = CurvedAnimation(
-          parent: animation,
-          curve: Curves.easeOutCubic,
-          reverseCurve: Curves.easeInCubic,
+        if (MediaQuery.disableAnimationsOf(context)) return child;
+        final progress = animation.drive(
+          CurveTween(curve: Curves.easeOutCubic),
         );
-        final scaleAnimation = Tween<double>(begin: 0.94, end: 1).animate(
-          CurvedAnimation(parent: animation, curve: Curves.easeOutBack),
-        );
-        final slideAnimation = Tween<Offset>(
-          begin: const Offset(0, 0.04),
-          end: Offset.zero,
-        ).animate(fadeAnimation);
-
         return FadeTransition(
-          opacity: fadeAnimation,
-          child: SlideTransition(
-            position: slideAnimation,
-            child: ScaleTransition(scale: scaleAnimation, child: child),
+          opacity: progress,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.95, end: 1).animate(progress),
+            child: SlideTransition(
+              position: Tween<Offset>(
+                begin: const Offset(0, 0.035),
+                end: Offset.zero,
+              ).animate(progress),
+              child: child,
+            ),
           ),
         );
       },
@@ -64,94 +55,149 @@ class HomeBannerPopupDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final heroColor = scheme.brightness == Brightness.dark
+        ? Color.lerp(scheme.primary, Colors.black, 0.62)!
+        : scheme.primary;
     final hasAction = banner.ids != null && banner.ids!.isNotEmpty;
-    final image = _imageUrl;
+    final image = banner.imageUrl?.trim().isNotEmpty == true
+        ? banner.imageUrl!.trim()
+        : banner.image?.trim() ?? '';
 
-    return Center(
-      child: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: 430.w),
-            child: Material(
-              color: Colors.transparent,
-              child: Container(
+    return SafeArea(
+      minimum: const EdgeInsets.all(16),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
+          child: LayoutBuilder(
+            builder: (context, constraints) => Material(
+              color: heroColor,
+              elevation: 24,
+              shadowColor: Colors.black.withValues(alpha: 0.4),
+              borderRadius: BorderRadius.circular(32),
+              clipBehavior: Clip.antiAlias,
+              child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: context.colorScheme.surfaceContainer,
-                  borderRadius: BorderRadius.circular(24.r),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.18),
-                      blurRadius: 34,
-                      offset: const Offset(0, 18),
-                    ),
-                  ],
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      heroColor,
+                      Color.lerp(heroColor, Colors.black, 0.42)!,
+                    ],
+                  ),
                 ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(24.r),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Stack(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                        24,
+                        10,
+                        10,
+                        4,
+                      ),
+                      child: Row(
                         children: [
-                          if (image.isNotEmpty)
-                            AspectRatio(
-                              aspectRatio: 1.45,
-                              child: AppImage.network(
-                                remoteImage: image,
-                                fit: BoxFit.cover,
-                                width: double.infinity,
-                              ),
-                            )
-                          else
-                            SizedBox(width: double.infinity, height: 52.h),
-                          PositionedDirectional(
-                            top: 12.h,
-                            end: 12.w,
-                            child: _CloseButton(
-                              onTap: () => Navigator.of(
-                                context,
-                                rootNavigator: true,
-                              ).pop(false),
+                          ExcludeSemantics(
+                            child: Image.asset(
+                              'assets/images/logo_white.png',
+                              width: 76,
+                              height: 34,
+                              fit: BoxFit.contain,
                             ),
+                          ),
+                          const Spacer(),
+                          IconButton(
+                            tooltip: MaterialLocalizations.of(
+                              context,
+                            ).closeButtonTooltip,
+                            onPressed: () => Navigator.of(
+                              context,
+                              rootNavigator: true,
+                            ).pop(false),
+                            style: IconButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              backgroundColor: Colors.white.withValues(
+                                alpha: 0.12,
+                              ),
+                              minimumSize: const Size(48, 48),
+                            ),
+                            icon: const Icon(Icons.close_rounded, size: 22),
                           ),
                         ],
                       ),
-                      Padding(
-                        padding: EdgeInsets.fromLTRB(20.w, 18.h, 20.w, 20.h),
+                    ),
+                    Flexible(
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            if (_hasText(banner.title)) ...[
-                              AppText.title(
-                                text: banner.title!,
-                                align: TextAlign.center,
-                                textSize: 15,
-                                maxLines: 2,
-                                fontWeight: FontWeight.w700,
+                            PopupCampaignEntrance(
+                              start: 0.05,
+                              child: PopupCampaignArtwork(
+                                image: image,
+                                height: (constraints.maxHeight * 0.30).clamp(
+                                  100.0,
+                                  240.0,
+                                ),
                               ),
-                              10.verticalSpace,
+                            ),
+                            if (banner.title?.trim().isNotEmpty == true) ...[
+                              const SizedBox(height: 22),
+                              PopupCampaignEntrance(
+                                start: 0.12,
+                                child: Semantics(
+                                  header: true,
+                                  child: Text(
+                                    banner.title!.trim(),
+                                    textAlign: TextAlign.start,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 30,
+                                      height: 1.15,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ],
-                            if (_hasText(banner.description)) ...[
-                              AppText.body(
-                                text: banner.description!,
-                                align: TextAlign.center,
-                                textSize: 11,
-                                maxLines: 4,
-                                color: context.colorScheme.shadow,
+                            if (banner.description?.trim().isNotEmpty ==
+                                true) ...[
+                              const SizedBox(height: 18),
+                              PopupCampaignEntrance(
+                                start: 0.2,
+                                child: PopupCampaignOffer(
+                                  description: banner.description!.trim(),
+                                ),
                               ),
-                              20.verticalSpace,
                             ],
-                            if (hasAction)
-                              CustomButton(
-                                text: context.localizations.products,
-                                press: () => _openProducts(context),
-                              ),
                           ],
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                    if (hasAction)
+                      PopupCampaignEntrance(
+                        start: 0.28,
+                        child: Container(
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            color: scheme.surfaceContainer,
+                            border: Border(
+                              top: BorderSide(
+                                color: scheme.outline.withValues(alpha: 0.2),
+                              ),
+                            ),
+                          ),
+                          child: PopupCampaignAction(
+                            label: context.localizations.products,
+                            onPressed: () => _openProducts(context),
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ),
@@ -161,53 +207,14 @@ class HomeBannerPopupDialog extends StatelessWidget {
     );
   }
 
-  String get _imageUrl {
-    if (_hasText(banner.imageUrl)) {
-      return banner.imageUrl!;
-    }
-    return banner.image ?? '';
-  }
-
-  bool _hasText(String? value) => value?.trim().isNotEmpty ?? false;
-
   void _openProducts(BuildContext context) {
     Navigator.of(context, rootNavigator: true).pop(true);
-    if (!parentContext.mounted) {
-      return;
-    }
-
+    if (!parentContext.mounted) return;
     parentContext.router.push(
       AllProductsRoute(
         title: parentContext.localizations.products,
         initialParams: ProductParams(page: 1, ids: banner.ids),
         fromHome: true,
-      ),
-    );
-  }
-}
-
-class _CloseButton extends StatelessWidget {
-  const _CloseButton({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(18.r),
-      child: Container(
-        width: 36.w,
-        height: 36.w,
-        decoration: BoxDecoration(
-          color: context.colorScheme.surfaceContainer.withValues(alpha: 0.88),
-          shape: BoxShape.circle,
-        ),
-        child: Icon(
-          Icons.close_rounded,
-          color: context.colorScheme.onSurface,
-          size: 20.sp,
-        ),
       ),
     );
   }

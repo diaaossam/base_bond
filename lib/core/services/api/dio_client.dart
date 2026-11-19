@@ -8,6 +8,8 @@ import 'package:injectable/injectable.dart';
 import 'app_interceptors.dart';
 import 'dio_logger.dart';
 import '../network/error/api_error_handler.dart';
+import '../network/error/exceptions.dart';
+import '../../../generated/l10n.dart';
 import 'package:bond/config/environment/environment_helper.dart' as env;
 
 @LazySingleton()
@@ -28,7 +30,6 @@ class DioClient {
       return client;
     };
 
-
     client.options
       ..baseUrl = env.Environment.apiUrl
       ..responseType = ResponseType.plain
@@ -38,7 +39,7 @@ class DioClient {
       ..receiveDataWhenStatusError = true
       ..followRedirects = false
       ..validateStatus = (status) {
-        return status! < StatusCode.internalServerError;
+        return status != null && status < StatusCode.internalServerError;
       };
 
     client.interceptors.add(appInterceptors);
@@ -60,14 +61,7 @@ class DioClient {
         data: data,
         options: Options(headers: headers),
       );
-      if (response.statusCode == StatusCode.ok) {
-        return json.decode(response.data);
-      } else {
-        return apiErrorHandler.handleDioErrorByStatusCode(
-          response.statusCode ?? 500,
-          jsonDecode(response.data.toString())['message'],
-        );
-      }
+      return _handleResponse(response);
     } on DioException catch (error) {
       return apiErrorHandler.handleDioError(error);
     } catch (error) {
@@ -89,14 +83,7 @@ class DioClient {
         data: data,
         options: Options(headers: headers),
       );
-      if (response.statusCode == StatusCode.ok) {
-        return json.decode(response.data);
-      } else {
-        return apiErrorHandler.handleDioErrorByStatusCode(
-          response.statusCode ?? 500,
-          jsonDecode(response.data.toString())['message'],
-        );
-      }
+      return _handleResponse(response);
     } on DioException catch (error) {
       return apiErrorHandler.handleDioError(error);
     } catch (error) {
@@ -118,14 +105,7 @@ class DioClient {
         options: Options(headers: headers),
       );
 
-      if (response.statusCode == StatusCode.ok) {
-        return json.decode(response.data);
-      } else {
-        return apiErrorHandler.handleDioErrorByStatusCode(
-          response.statusCode ?? 500,
-          jsonDecode(response.data.toString())['message'],
-        );
-      }
+      return _handleResponse(response);
     } on DioException catch (error) {
       return apiErrorHandler.handleDioError(error);
     } catch (error) {
@@ -147,18 +127,27 @@ class DioClient {
         data: data,
         options: Options(headers: headers),
       );
-      if (response.statusCode == StatusCode.ok) {
-        return json.decode(response.data);
-      } else {
-        return apiErrorHandler.handleDioErrorByStatusCode(
-          response.statusCode ?? 500,
-          jsonDecode(response.data.toString())['message'],
-        );
-      }
+      return _handleResponse(response);
     } on DioException catch (error) {
       return apiErrorHandler.handleDioError(error);
     } catch (error) {
       rethrow;
+    }
+  }
+
+  dynamic _handleResponse(Response<dynamic> response) {
+    if (response.statusCode != StatusCode.ok) {
+      return apiErrorHandler.handleDioResponse(response);
+    }
+    final body = response.data;
+    if (body == null || body is! String) return body;
+    try {
+      return json.decode(body);
+    } on FormatException {
+      throw ServerException(
+        errors: S.current.error_bad_response,
+        statusCode: response.statusCode,
+      );
     }
   }
 }

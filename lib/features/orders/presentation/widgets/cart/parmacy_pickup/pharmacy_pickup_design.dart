@@ -12,7 +12,6 @@ import 'package:bond/widgets/main_widget/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class PharmacyPickupDesign extends StatefulWidget {
   final BranchesModel? selectedBranch;
@@ -33,7 +32,12 @@ class _PharmacyPickupDesignState extends State<PharmacyPickupDesign> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       final cubit = context.read<BranchesCubit>();
+      final nearestBranch = cubit.state.data?.nearestBranch;
+      if (widget.selectedBranch == null && nearestBranch != null) {
+        widget.onBranchSelected(nearestBranch);
+      }
       cubit.findAndSetNearestBranch();
     });
   }
@@ -42,7 +46,10 @@ class _PharmacyPickupDesignState extends State<PharmacyPickupDesign> {
   Widget build(BuildContext context) {
     return BlocConsumer<BranchesCubit, BaseState<BranchesDataState>>(
       listener: (context, state) {
-        if(state.isSuccess&&state.data != null &&state.data!.nearestBranch != null){
+        if (widget.selectedBranch == null &&
+            state.isSuccess &&
+            state.data != null &&
+            state.data!.nearestBranch != null) {
           widget.onBranchSelected(state.data!.nearestBranch!);
         }
       },
@@ -215,5 +222,4 @@ class _PharmacyPickupDesignState extends State<PharmacyPickupDesign> {
       onBranchSelected: widget.onBranchSelected,
     );
   }
-
 }

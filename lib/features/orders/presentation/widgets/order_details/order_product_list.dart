@@ -1,3 +1,4 @@
+import 'package:bond/core/utils/price_formatter.dart';
 import 'package:animate_do/animate_do.dart';
 import 'package:bond/core/enum/order_type.dart';
 import 'package:bond/features/orders/data/models/response/orders.dart';
@@ -44,7 +45,9 @@ class OrderProductList extends StatelessWidget {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(16.r),
                       border: Border.all(
-                        color: context.colorScheme.outline.withValues(alpha: 0.2),
+                        color: context.colorScheme.outline.withValues(
+                          alpha: 0.2,
+                        ),
                       ),
                     ),
                     child: ClipRRect(
@@ -95,7 +98,7 @@ class OrderProductList extends StatelessWidget {
                             ),
                             const Spacer(),
                             AppText(
-                              text: item.totalPrice?.toStringAsFixed(0) ?? '0',
+                              text: formatPrice(item.totalPrice),
                               textSize: 14,
                               fontWeight: FontWeight.w800,
                               color: context.colorScheme.primary,

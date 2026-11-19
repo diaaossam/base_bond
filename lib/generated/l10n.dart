@@ -3038,6 +3038,1139 @@ class S {
   String get orders {
     return Intl.message('Orders', name: 'orders', desc: '', args: []);
   }
+
+  /// `Bundle`
+  String get bundle {
+    return Intl.message('Bundle', name: 'bundle', desc: '', args: []);
+  }
+
+  /// `Reference price (not final)`
+  String get bundleReferencePrice {
+    return Intl.message(
+      'Reference price (not final)',
+      name: 'bundleReferencePrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bundle details may have changed. Price and availability require confirmation.`
+  String get bundleSnapshotNotice {
+    return Intl.message(
+      'Bundle details may have changed. Price and availability require confirmation.',
+      name: 'bundleSnapshotNotice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bundle checkout is not available yet. Your selections are saved.`
+  String get bundleCheckoutPending {
+    return Intl.message(
+      'Bundle checkout is not available yet. Your selections are saved.',
+      name: 'bundleCheckoutPending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reported availability`
+  String get bundleAvailability {
+    return Intl.message(
+      'Reported availability',
+      name: 'bundleAvailability',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bundle quantity`
+  String get bundleQuantity {
+    return Intl.message(
+      'Bundle quantity',
+      name: 'bundleQuantity',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add one bundle`
+  String get bundleIncrease {
+    return Intl.message(
+      'Add one bundle',
+      name: 'bundleIncrease',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remove one bundle`
+  String get bundleDecrease {
+    return Intl.message(
+      'Remove one bundle',
+      name: 'bundleDecrease',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pricing preview only. Checkout is unavailable until the new order flow is integrated.`
+  String get quotePreviewCheckoutBlocked {
+    return Intl.message(
+      'Pricing preview only. Checkout is unavailable until the new order flow is integrated.',
+      name: 'quotePreviewCheckoutBlocked',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign in to calculate current offer prices.`
+  String get quoteGuest {
+    return Intl.message(
+      'Sign in to calculate current offer prices.',
+      name: 'quoteGuest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pickup pricing is not supported by the current Quote API contract.`
+  String get quotePickupUnsupported {
+    return Intl.message(
+      'Pickup pricing is not supported by the current Quote API contract.',
+      name: 'quotePickupUnsupported',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pricing requests are temporarily limited. Please wait before retrying.`
+  String get quoteRateLimited {
+    return Intl.message(
+      'Pricing requests are temporarily limited. Please wait before retrying.',
+      name: 'quoteRateLimited',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Prices could not be updated. Please try again.`
+  String get quoteFailure {
+    return Intl.message(
+      'Prices could not be updated. Please try again.',
+      name: 'quoteFailure',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Updating prices…`
+  String get quoteUpdating {
+    return Intl.message(
+      'Updating prices…',
+      name: 'quoteUpdating',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `These prices are out of date and are not confirmed.`
+  String get quoteStale {
+    return Intl.message(
+      'These prices are out of date and are not confirmed.',
+      name: 'quoteStale',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Retry pricing`
+  String get quoteRetry {
+    return Intl.message(
+      'Retry pricing',
+      name: 'quoteRetry',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Subtotal`
+  String get quoteSubtotal {
+    return Intl.message('Subtotal', name: 'quoteSubtotal', desc: '', args: []);
+  }
+
+  /// `Promotion discounts`
+  String get quotePromotionDiscount {
+    return Intl.message(
+      'Promotion discounts',
+      name: 'quotePromotionDiscount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Coupon discount`
+  String get quoteCouponDiscount {
+    return Intl.message(
+      'Coupon discount',
+      name: 'quoteCouponDiscount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select a delivery address to confirm shipping.`
+  String get quoteAddressNeeded {
+    return Intl.message(
+      'Select a delivery address to confirm shipping.',
+      name: 'quoteAddressNeeded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add more qualifying items to unlock the offer`
+  String get quoteHintBuy {
+    return Intl.message(
+      'Add more qualifying items to unlock the offer',
+      name: 'quoteHintBuy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add your reward items`
+  String get quoteHintReward {
+    return Intl.message(
+      'Add your reward items',
+      name: 'quoteHintReward',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Spend more to unlock the offer`
+  String get quoteHintSpend {
+    return Intl.message(
+      'Spend more to unlock the offer',
+      name: 'quoteHintSpend',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You have reached the limit for this offer.`
+  String get quoteHintLimit {
+    return Intl.message(
+      'You have reached the limit for this offer.',
+      name: 'quoteHintLimit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Internal checkout preview — not available in release builds`
+  String get checkoutInternalPreview {
+    return Intl.message(
+      'Internal checkout preview — not available in release builds',
+      name: 'checkoutInternalPreview',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Creating your order. Please wait; do not submit again.`
+  String get checkoutSubmitting {
+    return Intl.message(
+      'Creating your order. Please wait; do not submit again.',
+      name: 'checkoutSubmitting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Prices or offers changed. Review the updated totals and confirm before placing your order again.`
+  String get checkoutReviewPrices {
+    return Intl.message(
+      'Prices or offers changed. Review the updated totals and confirm before placing your order again.',
+      name: 'checkoutReviewPrices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I have reviewed the updated prices`
+  String get checkoutConfirmPrices {
+    return Intl.message(
+      'I have reviewed the updated prices',
+      name: 'checkoutConfirmPrices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The order result could not be confirmed. Do not submit again. Check your orders or contact support to reconcile this attempt.`
+  String get checkoutUncertain {
+    return Intl.message(
+      'The order result could not be confirmed. Do not submit again. Check your orders or contact support to reconcile this attempt.',
+      name: 'checkoutUncertain',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order created; payment is not confirmed. Payment verification is unavailable in this preview. Keep this order number and contact support; do not create another order.`
+  String get checkoutPaymentRecovery {
+    return Intl.message(
+      'Order created; payment is not confirmed. Payment verification is unavailable in this preview. Keep this order number and contact support; do not create another order.',
+      name: 'checkoutPaymentRecovery',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your cart was retained because its selections changed or cleanup could not be confirmed. Check the created order before ordering these items again.`
+  String get checkoutCartRetained {
+    return Intl.message(
+      'Your cart was retained because its selections changed or cleanup could not be confirmed. Check the created order before ordering these items again.',
+      name: 'checkoutCartRetained',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not save the checkout recovery marker. No order was submitted.`
+  String get checkoutStorageFailure {
+    return Intl.message(
+      'Could not save the checkout recovery marker. No order was submitted.',
+      name: 'checkoutStorageFailure',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order created, but its payment link is missing or invalid. Payment is not confirmed. Keep the order number and contact support; do not submit again.`
+  String get checkoutPaymentUrlMissing {
+    return Intl.message(
+      'Order created, but its payment link is missing or invalid. Payment is not confirmed. Keep the order number and contact support; do not submit again.',
+      name: 'checkoutPaymentUrlMissing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Card checkout is blocked in this preview until trusted payment verification is available. Cash checkout remains available.`
+  String get checkoutCardBlocked {
+    return Intl.message(
+      'Card checkout is blocked in this preview until trusted payment verification is available. Cash checkout remains available.',
+      name: 'checkoutCardBlocked',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Offers`
+  String get offersTitle {
+    return Intl.message('Offers', name: 'offersTitle', desc: '', args: []);
+  }
+
+  /// `Bundles`
+  String get bundlesTitle {
+    return Intl.message('Bundles', name: 'bundlesTitle', desc: '', args: []);
+  }
+
+  /// `Offer details`
+  String get promotionDetailsTitle {
+    return Intl.message(
+      'Offer details',
+      name: 'promotionDetailsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bundle details`
+  String get bundleDetailsTitle {
+    return Intl.message(
+      'Bundle details',
+      name: 'bundleDetailsTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buy & get`
+  String get offerBuyGet {
+    return Intl.message('Buy & get', name: 'offerBuyGet', desc: '', args: []);
+  }
+
+  /// `Rewards`
+  String get offerBuyDiscount {
+    return Intl.message(
+      'Rewards',
+      name: 'offerBuyDiscount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Spend & get`
+  String get offerSpendReward {
+    return Intl.message(
+      'Spend & get',
+      name: 'offerSpendReward',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Direct discount`
+  String get offerDirectDiscount {
+    return Intl.message(
+      'Direct discount',
+      name: 'offerDirectDiscount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All offers`
+  String get discoveryAll {
+    return Intl.message('All offers', name: 'discoveryAll', desc: '', args: []);
+  }
+
+  /// `View details`
+  String get discoveryDetails {
+    return Intl.message(
+      'View details',
+      name: 'discoveryDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nothing to show here yet. Check back soon.`
+  String get discoveryEmpty {
+    return Intl.message(
+      'Nothing to show here yet. Check back soon.',
+      name: 'discoveryEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not load this page. Please try again.`
+  String get discoveryLoadFailed {
+    return Intl.message(
+      'Could not load this page. Please try again.',
+      name: 'discoveryLoadFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This offer is unavailable. It may have ended or been removed.`
+  String get discoveryUnavailable {
+    return Intl.message(
+      'This offer is unavailable. It may have ended or been removed.',
+      name: 'discoveryUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Offers and bundles are available in the internal preview only.`
+  String get discoveryPreviewOnly {
+    return Intl.message(
+      'Offers and bundles are available in the internal preview only.',
+      name: 'discoveryPreviewOnly',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Additional results are not available in this preview yet.`
+  String get discoveryPaginationPending {
+    return Intl.message(
+      'Additional results are not available in this preview yet.',
+      name: 'discoveryPaginationPending',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Load more`
+  String get discoveryMore {
+    return Intl.message('Load more', name: 'discoveryMore', desc: '', args: []);
+  }
+
+  /// `Yes`
+  String get discoveryYes {
+    return Intl.message('Yes', name: 'discoveryYes', desc: '', args: []);
+  }
+
+  /// `No`
+  String get discoveryNo {
+    return Intl.message('No', name: 'discoveryNo', desc: '', args: []);
+  }
+
+  /// `Savings`
+  String get bundleSavings {
+    return Intl.message('Savings', name: 'bundleSavings', desc: '', args: []);
+  }
+
+  /// `Availability is confirmed when pricing your cart`
+  String get bundleAvailabilityUnknown {
+    return Intl.message(
+      'Availability is confirmed when pricing your cart',
+      name: 'bundleAvailabilityUnknown',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Currently unavailable`
+  String get bundleUnavailable {
+    return Intl.message(
+      'Currently unavailable',
+      name: 'bundleUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Available units`
+  String get bundleAvailableUnits {
+    return Intl.message(
+      'Available units',
+      name: 'bundleAvailableUnits',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Included in this bundle`
+  String get bundleComponents {
+    return Intl.message(
+      'Included in this bundle',
+      name: 'bundleComponents',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Quantity`
+  String get bundleComponentQuantity {
+    return Intl.message(
+      'Quantity',
+      name: 'bundleComponentQuantity',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add bundle to cart`
+  String get bundleAddToCart {
+    return Intl.message(
+      'Add bundle to cart',
+      name: 'bundleAddToCart',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `In cart`
+  String get bundleInCart {
+    return Intl.message('In cart', name: 'bundleInCart', desc: '', args: []);
+  }
+
+  /// `Bundle selection updated`
+  String get bundleSelectionUpdated {
+    return Intl.message(
+      'Bundle selection updated',
+      name: 'bundleSelectionUpdated',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not update this bundle. Check availability or try again.`
+  String get bundleSelectionFailed {
+    return Intl.message(
+      'Could not update this bundle. Check availability or try again.',
+      name: 'bundleSelectionFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Final prices and availability are confirmed by the server when your cart is quoted.`
+  String get discoveryQuoteNotice {
+    return Intl.message(
+      'Final prices and availability are confirmed by the server when your cart is quoted.',
+      name: 'discoveryQuoteNotice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buy products`
+  String get offerBuyProducts {
+    return Intl.message(
+      'Buy products',
+      name: 'offerBuyProducts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reward products`
+  String get offerRewardProducts {
+    return Intl.message(
+      'Reward products',
+      name: 'offerRewardProducts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Discounted products`
+  String get offerDiscountProducts {
+    return Intl.message(
+      'Discounted products',
+      name: 'offerDiscountProducts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Offer products`
+  String get offerEligibleProducts {
+    return Intl.message(
+      'Offer products',
+      name: 'offerEligibleProducts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Offer conditions`
+  String get offerConditions {
+    return Intl.message(
+      'Offer conditions',
+      name: 'offerConditions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buy quantity`
+  String get offerBuyQuantity {
+    return Intl.message(
+      'Buy quantity',
+      name: 'offerBuyQuantity',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reward quantity`
+  String get offerGetQuantity {
+    return Intl.message(
+      'Reward quantity',
+      name: 'offerGetQuantity',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reward discount`
+  String get offerRewardDiscount {
+    return Intl.message(
+      'Reward discount',
+      name: 'offerRewardDiscount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Spend threshold`
+  String get offerSpendThreshold {
+    return Intl.message(
+      'Spend threshold',
+      name: 'offerSpendThreshold',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Discount amount`
+  String get offerDiscountAmount {
+    return Intl.message(
+      'Discount amount',
+      name: 'offerDiscountAmount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Discount percentage`
+  String get offerDiscountPercentage {
+    return Intl.message(
+      'Discount percentage',
+      name: 'offerDiscountPercentage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reward uses the same products`
+  String get offerSameProducts {
+    return Intl.message(
+      'Reward uses the same products',
+      name: 'offerSameProducts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Applies to all products`
+  String get offerAllProducts {
+    return Intl.message(
+      'Applies to all products',
+      name: 'offerAllProducts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Maximum applications per order`
+  String get offerOrderLimit {
+    return Intl.message(
+      'Maximum applications per order',
+      name: 'offerOrderLimit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Per customer limit`
+  String get offerCustomerLimit {
+    return Intl.message(
+      'Per customer limit',
+      name: 'offerCustomerLimit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Exclusive offer`
+  String get offerExclusive {
+    return Intl.message(
+      'Exclusive offer',
+      name: 'offerExclusive',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Combinable with coupons`
+  String get offerCoupons {
+    return Intl.message(
+      'Combinable with coupons',
+      name: 'offerCoupons',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Starts`
+  String get offerStarts {
+    return Intl.message('Starts', name: 'offerStarts', desc: '', args: []);
+  }
+
+  /// `Ends`
+  String get offerEnds {
+    return Intl.message('Ends', name: 'offerEnds', desc: '', args: []);
+  }
+
+  /// `ORDER RECEIPT`
+  String get orderReceiptTitle {
+    return Intl.message(
+      'ORDER RECEIPT',
+      name: 'orderReceiptTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `THANK YOU`
+  String get orderThanks {
+    return Intl.message('THANK YOU', name: 'orderThanks', desc: '', args: []);
+  }
+
+  /// `Payment status`
+  String get orderPaymentStatus {
+    return Intl.message(
+      'Payment status',
+      name: 'orderPaymentStatus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Review & place order`
+  String get orderCheckoutTitle {
+    return Intl.message(
+      'Review & place order',
+      name: 'orderCheckoutTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delivery & payment`
+  String get orderDeliveryDetails {
+    return Intl.message(
+      'Delivery & payment',
+      name: 'orderDeliveryDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Refresh`
+  String get discoveryRefresh {
+    return Intl.message(
+      'Refresh',
+      name: 'discoveryRefresh',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Browse products`
+  String get discoveryBrowse {
+    return Intl.message(
+      'Browse products',
+      name: 'discoveryBrowse',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clear filter`
+  String get offerClearFilter {
+    return Intl.message(
+      'Clear filter',
+      name: 'offerClearFilter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, one{1 active offer} other{{count} active offers}}`
+  String offerActiveCount(int count) {
+    return Intl.plural(
+      count,
+      one: '1 active offer',
+      other: '$count active offers',
+      name: 'offerActiveCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `No offers right now`
+  String get offerNoneTitle {
+    return Intl.message(
+      'No offers right now',
+      name: 'offerNoneTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New deals are added regularly. Check back soon.`
+  String get offerNoneBody {
+    return Intl.message(
+      'New deals are added regularly. Check back soon.',
+      name: 'offerNoneBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No {type} offers`
+  String offerFilteredTitle(String type) {
+    return Intl.message(
+      'No $type offers',
+      name: 'offerFilteredTitle',
+      desc: '',
+      args: [type],
+    );
+  }
+
+  /// `Try another type or see all offers.`
+  String get offerFilteredBody {
+    return Intl.message(
+      'Try another type or see all offers.',
+      name: 'offerFilteredBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load offers. Check your connection and try again.`
+  String get offerListFailure {
+    return Intl.message(
+      'Couldn\'t load offers. Check your connection and try again.',
+      name: 'offerListFailure',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load bundles. Check your connection and try again.`
+  String get bundleListFailure {
+    return Intl.message(
+      'Couldn\'t load bundles. Check your connection and try again.',
+      name: 'bundleListFailure',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No bundles yet`
+  String get bundleNoneTitle {
+    return Intl.message(
+      'No bundles yet',
+      name: 'bundleNoneTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bundle deals will show up here when they're available.`
+  String get bundleNoneBody {
+    return Intl.message(
+      'Bundle deals will show up here when they\'re available.',
+      name: 'bundleNoneBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sort bundles`
+  String get bundleSortLabel {
+    return Intl.message(
+      'Sort bundles',
+      name: 'bundleSortLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Biggest savings`
+  String get bundleSortSavings {
+    return Intl.message(
+      'Biggest savings',
+      name: 'bundleSortSavings',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Newest`
+  String get bundleSortNewest {
+    return Intl.message('Newest', name: 'bundleSortNewest', desc: '', args: []);
+  }
+
+  /// `Lowest price`
+  String get bundleSortPrice {
+    return Intl.message(
+      'Lowest price',
+      name: 'bundleSortPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, one{1 bundle} other{{count} bundles}}`
+  String bundleResultCount(int count) {
+    return Intl.plural(
+      count,
+      one: '1 bundle',
+      other: '$count bundles',
+      name: 'bundleResultCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count, plural, one{1 item} other{{count} items}}`
+  String bundleItemCount(int count) {
+    return Intl.plural(
+      count,
+      one: '1 item',
+      other: '$count items',
+      name: 'bundleItemCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Save {percent}`
+  String bundleSavePercent(String percent) {
+    return Intl.message(
+      'Save $percent',
+      name: 'bundleSavePercent',
+      desc: '',
+      args: [percent],
+    );
+  }
+
+  /// `Expired`
+  String get offerExpired {
+    return Intl.message('Expired', name: 'offerExpired', desc: '', args: []);
+  }
+
+  /// `{days, plural, one{Ends in 1 day} other{Ends in {days} days}}`
+  String offerEndsSoon(int days) {
+    return Intl.plural(
+      days,
+      one: 'Ends in 1 day',
+      other: 'Ends in $days days',
+      name: 'offerEndsSoon',
+      desc: '',
+      args: [days],
+    );
+  }
+
+  /// `Until {date}`
+  String offerUntilDate(String date) {
+    return Intl.message(
+      'Until $date',
+      name: 'offerUntilDate',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `Starts {date}`
+  String offerStartsDate(String date) {
+    return Intl.message(
+      'Starts $date',
+      name: 'offerStartsDate',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `Min. spend {amount}`
+  String offerMinimum(String amount) {
+    return Intl.message(
+      'Min. spend $amount',
+      name: 'offerMinimum',
+      desc: '',
+      args: [amount],
+    );
+  }
+
+  /// `Buy {buy}, get {get} free`
+  String offerBuyFreeTitle(String buy, String get) {
+    return Intl.message(
+      'Buy $buy, get $get free',
+      name: 'offerBuyFreeTitle',
+      desc: '',
+      args: [buy, get],
+    );
+  }
+
+  /// `{buy}+{get} free`
+  String offerBuyFreeValue(String buy, String get) {
+    return Intl.message(
+      '$buy+$get free',
+      name: 'offerBuyFreeValue',
+      desc: '',
+      args: [buy, get],
+    );
+  }
+
+  /// `Buy {buy}, get {percent} off a reward item`
+  String offerBuyRewardTitle(String buy, String percent) {
+    return Intl.message(
+      'Buy $buy, get $percent off a reward item',
+      name: 'offerBuyRewardTitle',
+      desc: '',
+      args: [buy, percent],
+    );
+  }
+
+  /// `{percent} off`
+  String offerDiscountValue(String percent) {
+    return Intl.message(
+      '$percent off',
+      name: 'offerDiscountValue',
+      desc: '',
+      args: [percent],
+    );
+  }
+
+  /// `{amount} off`
+  String offerMoneyOff(String amount) {
+    return Intl.message(
+      '$amount off',
+      name: 'offerMoneyOff',
+      desc: '',
+      args: [amount],
+    );
+  }
+
+  /// `Spend {amount}`
+  String offerSpendTitle(String amount) {
+    return Intl.message(
+      'Spend $amount',
+      name: 'offerSpendTitle',
+      desc: '',
+      args: [amount],
+    );
+  }
+
+  /// `Shop now`
+  String get offerShopNow {
+    return Intl.message('Shop now', name: 'offerShopNow', desc: '', args: []);
+  }
+
+  /// `Try again`
+  String get discoveryTryAgain {
+    return Intl.message(
+      'Try again',
+      name: 'discoveryTryAgain',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Included products`
+  String get offerIncludedProducts {
+    return Intl.message(
+      'Included products',
+      name: 'offerIncludedProducts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save {value}`
+  String offerSaveValue(String value) {
+    return Intl.message(
+      'Save $value',
+      name: 'offerSaveValue',
+      desc: '',
+      args: [value],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

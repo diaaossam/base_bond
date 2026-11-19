@@ -354,5 +354,247 @@
   "next": "Next",
   "deleteAccount": "Delete Account",
   "deleteBody": "Are you sure you want to Delete ?",
-  "orders": "Orders"
+  "orders": "Orders",
+  "bundle": "Bundle",
+  "bundleReferencePrice": "Reference price (not final)",
+  "bundleSnapshotNotice": "Bundle details may have changed. Price and availability require confirmation.",
+  "bundleCheckoutPending": "Bundle checkout is not available yet. Your selections are saved.",
+  "bundleAvailability": "Reported availability",
+  "bundleQuantity": "Bundle quantity",
+  "bundleIncrease": "Add one bundle",
+  "bundleDecrease": "Remove one bundle",
+  "quotePreviewCheckoutBlocked": "Pricing preview only. Checkout is unavailable until the new order flow is integrated.",
+  "quoteGuest": "Sign in to calculate current offer prices.",
+  "quotePickupUnsupported": "Pickup pricing is not supported by the current Quote API contract.",
+  "quoteRateLimited": "Pricing requests are temporarily limited. Please wait before retrying.",
+  "quoteFailure": "Prices could not be updated. Please try again.",
+  "quoteUpdating": "Updating prices…",
+  "quoteStale": "These prices are out of date and are not confirmed.",
+  "quoteRetry": "Retry pricing",
+  "quoteSubtotal": "Subtotal",
+  "quotePromotionDiscount": "Promotion discounts",
+  "quoteCouponDiscount": "Coupon discount",
+  "quoteAddressNeeded": "Select a delivery address to confirm shipping.",
+  "quoteHintBuy": "Add more qualifying items to unlock the offer",
+  "quoteHintReward": "Add your reward items",
+  "quoteHintSpend": "Spend more to unlock the offer",
+  "quoteHintLimit": "You have reached the limit for this offer.",
+  "checkoutInternalPreview": "Internal checkout preview — not available in release builds",
+  "checkoutSubmitting": "Creating your order. Please wait; do not submit again.",
+  "checkoutReviewPrices": "Prices or offers changed. Review the updated totals and confirm before placing your order again.",
+  "checkoutConfirmPrices": "I have reviewed the updated prices",
+  "checkoutUncertain": "The order result could not be confirmed. Do not submit again. Check your orders or contact support to reconcile this attempt.",
+  "checkoutPaymentRecovery": "Order created; payment is not confirmed. Payment verification is unavailable in this preview. Keep this order number and contact support; do not create another order.",
+  "checkoutCartRetained": "Your cart was retained because its selections changed or cleanup could not be confirmed. Check the created order before ordering these items again.",
+  "checkoutStorageFailure": "Could not save the checkout recovery marker. No order was submitted.",
+  "checkoutPaymentUrlMissing": "Order created, but its payment link is missing or invalid. Payment is not confirmed. Keep the order number and contact support; do not submit again.",
+  "checkoutCardBlocked": "Card checkout is blocked in this preview until trusted payment verification is available. Cash checkout remains available.",
+  "offersTitle": "Offers",
+  "bundlesTitle": "Bundles",
+  "promotionDetailsTitle": "Offer details",
+  "bundleDetailsTitle": "Bundle details",
+  "offerBuyGet": "Buy & get",
+  "offerBuyDiscount": "Rewards",
+  "offerSpendReward": "Spend & get",
+  "offerDirectDiscount": "Direct discount",
+  "discoveryAll": "All offers",
+  "discoveryDetails": "View details",
+  "discoveryEmpty": "Nothing to show here yet. Check back soon.",
+  "discoveryLoadFailed": "Could not load this page. Please try again.",
+  "discoveryUnavailable": "This offer is unavailable. It may have ended or been removed.",
+  "discoveryPreviewOnly": "Offers and bundles are available in the internal preview only.",
+  "discoveryPaginationPending": "Additional results are not available in this preview yet.",
+  "discoveryMore": "Load more",
+  "discoveryYes": "Yes",
+  "discoveryNo": "No",
+  "bundleSavings": "Savings",
+  "bundleAvailabilityUnknown": "Availability is confirmed when pricing your cart",
+  "bundleUnavailable": "Currently unavailable",
+  "bundleAvailableUnits": "Available units",
+  "bundleComponents": "Included in this bundle",
+  "bundleComponentQuantity": "Quantity",
+  "bundleAddToCart": "Add bundle to cart",
+  "bundleInCart": "In cart",
+  "bundleSelectionUpdated": "Bundle selection updated",
+  "bundleSelectionFailed": "Could not update this bundle. Check availability or try again.",
+  "discoveryQuoteNotice": "Final prices and availability are confirmed by the server when your cart is quoted.",
+  "offerBuyProducts": "Buy products",
+  "offerRewardProducts": "Reward products",
+  "offerDiscountProducts": "Discounted products",
+  "offerEligibleProducts": "Offer products",
+  "offerConditions": "Offer conditions",
+  "offerBuyQuantity": "Buy quantity",
+  "offerGetQuantity": "Reward quantity",
+  "offerRewardDiscount": "Reward discount",
+  "offerSpendThreshold": "Spend threshold",
+  "offerDiscountAmount": "Discount amount",
+  "offerDiscountPercentage": "Discount percentage",
+  "offerSameProducts": "Reward uses the same products",
+  "offerAllProducts": "Applies to all products",
+  "offerOrderLimit": "Maximum applications per order",
+  "offerCustomerLimit": "Per customer limit",
+  "offerExclusive": "Exclusive offer",
+  "offerCoupons": "Combinable with coupons",
+  "offerStarts": "Starts",
+  "offerEnds": "Ends",
+  "orderReceiptTitle": "ORDER RECEIPT",
+  "orderThanks": "THANK YOU",
+  "orderPaymentStatus": "Payment status",
+  "orderCheckoutTitle": "Review & place order",
+  "orderDeliveryDetails": "Delivery & payment",
+  "discoveryRefresh": "Refresh",
+  "discoveryBrowse": "Browse products",
+  "offerClearFilter": "Clear filter",
+  "offerActiveCount": "{count, plural, one{1 active offer} other{{count} active offers}}",
+  "@offerActiveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offerNoneTitle": "No offers right now",
+  "offerNoneBody": "New deals are added regularly. Check back soon.",
+  "offerFilteredTitle": "No {type} offers",
+  "@offerFilteredTitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "offerFilteredBody": "Try another type or see all offers.",
+  "offerListFailure": "Couldn't load offers. Check your connection and try again.",
+  "bundleListFailure": "Couldn't load bundles. Check your connection and try again.",
+  "bundleNoneTitle": "No bundles yet",
+  "bundleNoneBody": "Bundle deals will show up here when they're available.",
+  "bundleSortLabel": "Sort bundles",
+  "bundleSortSavings": "Biggest savings",
+  "bundleSortNewest": "Newest",
+  "bundleSortPrice": "Lowest price",
+  "bundleResultCount": "{count, plural, one{1 bundle} other{{count} bundles}}",
+  "@bundleResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bundleItemCount": "{count, plural, one{1 item} other{{count} items}}",
+  "@bundleItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bundleSavePercent": "Save {percent}",
+  "@bundleSavePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "offerExpired": "Expired",
+  "offerEndsSoon": "{days, plural, one{Ends in 1 day} other{Ends in {days} days}}",
+  "@offerEndsSoon": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "offerUntilDate": "Until {date}",
+  "@offerUntilDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "offerStartsDate": "Starts {date}",
+  "@offerStartsDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "offerMinimum": "Min. spend {amount}",
+  "@offerMinimum": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offerBuyFreeTitle": "Buy {buy}, get {get} free",
+  "@offerBuyFreeTitle": {
+    "placeholders": {
+      "buy": {
+        "type": "String"
+      },
+      "get": {
+        "type": "String"
+      }
+    }
+  },
+  "offerBuyFreeValue": "{buy}+{get} free",
+  "@offerBuyFreeValue": {
+    "placeholders": {
+      "buy": {
+        "type": "String"
+      },
+      "get": {
+        "type": "String"
+      }
+    }
+  },
+  "offerBuyRewardTitle": "Buy {buy}, get {percent} off a reward item",
+  "@offerBuyRewardTitle": {
+    "placeholders": {
+      "buy": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "offerDiscountValue": "{percent} off",
+  "@offerDiscountValue": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "offerMoneyOff": "{amount} off",
+  "@offerMoneyOff": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offerSpendTitle": "Spend {amount}",
+  "@offerSpendTitle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "offerShopNow": "Shop now",
+  "discoveryTryAgain": "Try again",
+  "offerIncludedProducts": "Included products",
+  "offerSaveValue": "Save {value}",
+  "@offerSaveValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

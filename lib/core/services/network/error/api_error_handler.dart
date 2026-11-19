@@ -7,74 +7,56 @@ import 'exceptions.dart';
 
 @injectable
 class ApiErrorHandler {
-  dynamic handleDioError(DioException error) {
-    switch (error.type) {
-      case DioExceptionType.connectionTimeout:
-      case DioExceptionType.sendTimeout:
-      case DioExceptionType.receiveTimeout:
-        throw ServerException(
-          errors: S.current.error_bad_request,
-          statusCode: error.response?.statusCode,
-        );
-      case DioExceptionType.badResponse:
-        switch (error.response?.statusCode) {
-          case StatusCode.badRequest:
-            throw ServerException(
-              errors: S.current.error_bad_request,
-              statusCode: error.response?.statusCode,
-            );
-          case StatusCode.unauthorized:
-          case StatusCode.forbidden:
-            throw ServerException(
-              errors: S.current.error_unauthorized,
-              statusCode: error.response?.statusCode,
-            );
-          case StatusCode.notFound:
-            throw ServerException(
-              errors: S.current.error_not_found,
-              statusCode: error.response?.statusCode,
-            );
-          case StatusCode.conflict:
-            throw ServerException(
-              errors: S.current.error_conflict,
-              statusCode: error.response?.statusCode,
-            );
-          case StatusCode.internalServerError:
-            throw ServerException(
-              errors: S.current.error_internal_server,
-              statusCode: error.response?.statusCode,
-            );
-          case StatusCode.badResponse:
-            throw ServerException(
-              errors: error.response?.data['message'],
-              statusCode: error.response?.statusCode,
-            );
-        }
-        break;
-      case DioExceptionType.cancel:
-        break;
-      case DioExceptionType.badCertificate:
-      case DioExceptionType.connectionError:
-      case DioExceptionType.unknown:
-        throw ServerException(
-          errors: S.current.error_internal_server,
-          statusCode: error.response?.statusCode,
-        );
+  Never handleDioError(DioException error) {
+    final response = error.response;
+    if (response != null) {
+      return handleDioResponse(response);
     }
+
+    final isTimeout =
+        error.type == DioExceptionType.connectionTimeout ||
+        error.type == DioExceptionType.sendTimeout ||
+        error.type == DioExceptionType.receiveTimeout;
+    throw ServerException(
+      errors: isTimeout
+          ? S.current.error_bad_request
+          : S.current.error_internal_server,
+      statusCode: response?.statusCode,
+    );
   }
 
-  dynamic handleDioErrorByStatusCode(int statusCode, String message) {
+  Never handleDioResponse(Response<dynamic> response) {
+    final retryHeaders = response.headers['retry-after'];
+    throw ServerException.fromApiResponse(
+      response.data,
+      statusCode: response.statusCode,
+      fallbackMessage: _fallbackMessage(response.statusCode),
+      retryAfterHeader: retryHeaders != null && retryHeaders.isNotEmpty
+          ? retryHeaders.first
+          : null,
+    );
+  }
+
+  // Retained for callers using the existing status/message API.
+  Never handleDioErrorByStatusCode(int statusCode, String message) {
+    throw ServerException(errors: message, statusCode: statusCode);
+  }
+
+  String _fallbackMessage(int? statusCode) {
     switch (statusCode) {
       case StatusCode.badRequest:
+        return S.current.error_bad_request;
       case StatusCode.unauthorized:
       case StatusCode.forbidden:
+        return S.current.error_unauthorized;
       case StatusCode.notFound:
+        return S.current.error_not_found;
       case StatusCode.conflict:
-      case StatusCode.internalServerError:
+        return S.current.error_conflict;
       case StatusCode.badResponse:
-        throw ServerException(errors: message, statusCode: statusCode);
+        return S.current.error_bad_response;
       default:
-        throw ServerException(errors: message, statusCode: statusCode);
+        return S.current.error_internal_server;
     }
   }
 }

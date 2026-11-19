@@ -1,3 +1,4 @@
+import '../common/product_catalog_price.dart';
 import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/core/extensions/app_localizations_extension.dart';
 import 'package:bond/core/extensions/color_extensions.dart';
@@ -172,11 +173,15 @@ class _CartButtonDesignState extends State<CartButtonDesign> {
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      AppText(
-                        text:
-                            "${cartItem.price?.toStringAsFixed(2)} ${context.localizations.egp}",
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
+                      Flexible(
+                        child: ProductCatalogPrice(
+                          product: widget.productModel,
+                          textSize: 11,
+                          decimalPlaces: 2,
+                          color: Colors.white,
+                          referenceColor: Colors.white.withValues(alpha: 0.8),
+                          showLegacyReference: false,
+                        ),
                       ),
                     ],
                   ),

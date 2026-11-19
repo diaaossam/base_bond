@@ -1,148 +1,122 @@
-import 'package:animate_do/animate_do.dart';
 import 'package:auto_route/auto_route.dart';
-import 'package:bond/config/router/app_router.gr.dart';
-import 'package:bond/core/extensions/app_localizations_extension.dart';
-import 'package:bond/core/extensions/color_extensions.dart';
-import 'package:bond/features/orders/data/models/response/orders.dart';
-import 'package:bond/gen/assets.gen.dart';
-import 'package:bond/widgets/image_picker/app_image.dart';
-import 'package:bond/widgets/main_widget/app_text.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
+import '../../../../../config/router/app_router.gr.dart';
+import '../../../../../core/extensions/app_localizations_extension.dart';
+import '../../../data/models/response/orders.dart';
+import '../confirmation/order_presentation.dart';
 import 'order_status_bagde.dart';
 
 class OrderItemCard extends StatelessWidget {
   final Orders order;
   final int index;
-
   const OrderItemCard({super.key, required this.order, required this.index});
-
   @override
   Widget build(BuildContext context) {
-    return FadeInUp(
-      duration: Duration(milliseconds: 400 + (index * 50).clamp(0, 300)),
-      from: 20,
-      child: Container(
-        margin: EdgeInsets.only(bottom: 16.h),
-        padding: EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: context.colorScheme.surface,
-          borderRadius: BorderRadius.circular(20.r),
-          boxShadow: [
-            BoxShadow(
-              color: context.colorScheme.primary.withValues(alpha: 0.2),
-              blurRadius: 20,
-              offset: const Offset(3, 8),
-              spreadRadius: 2,
-            ),
-          ],
+    final theme = Theme.of(context);
+    final c = theme.colorScheme;
+    final media = MediaQuery.maybeOf(context);
+    final reduced =
+        media?.disableAnimations == true || media?.accessibleNavigation == true;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: reduced ? Duration.zero : const Duration(milliseconds: 320),
+      curve: Curves.easeOutCubic,
+      builder: (context, value, child) => Opacity(
+        opacity: value,
+        child: Transform.translate(
+          offset: Offset(0, (1 - value) * 10),
+          child: child,
         ),
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: EdgeInsets.all(8.w),
-                      decoration: BoxDecoration(
-                        color: context.colorScheme.primary.withValues(
-                          alpha: 0.1,
-                        ),
-                        borderRadius: BorderRadius.circular(10.r),
-                      ),
-                      child: Icon(
-                        Icons.receipt_long_rounded,
-                        color: context.colorScheme.primary,
-                        size: 17.sp,
-                      ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 16),
+        child: OrderSurface(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(11),
+                    decoration: BoxDecoration(
+                      color: c.primaryContainer,
+                      borderRadius: BorderRadius.circular(14),
                     ),
-                    12.horizontalSpace,
-                    Column(
+                    child: Icon(
+                      Icons.receipt_long_outlined,
+                      color: c.primary,
+                      size: 23,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        AppText(
-                          text: '#${order.orderNumber ?? ''}',
-                          textSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: context.colorScheme.onSurface,
+                        Text(
+                          '#${order.orderNumber ?? ''}',
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
-                        4.verticalSpace,
-                        AppText.hint(
-                          text: DateFormat.yMd().format(order.createdAt!),
-                          textSize: 11,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                OrderStatusBadge(orderType: order.status),
-              ],
-            ),
-            10.verticalSpace,
-            Row(
-              children: [
-                Icon(
-                  Icons.location_on_outlined,
-                  size: 16.sp,
-                  color: context.colorScheme.shadow,
-                ),
-                8.horizontalSpace,
-                Expanded(
-                  child: AppText.hint(
-                    text: order.address ?? '',
-                    maxLines: 2,
-                    textSize: 10,
-                  ),
-                ),
-                InkWell(
-                  onTap: () =>
-                      context.router.push(OrderDetailsRoute(order: order)),
-                  child: Container(
-                    padding: EdgeInsets.symmetric(vertical: 7, horizontal: 10),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      color: context.colorScheme.primary,
-                    ),
-                    child: Row(
-                      children: [
-                        AppText(
-                          text: context.localizations.details,
-                          color: Colors.white,
-                          textSize: 10,
-                        ),
-                        5.horizontalSpace,
-                        AppImage.asset(
-                          Assets.icons.arrowForward,
-                          size: 15,
-                          color: Colors.white,
-                        ),
+                        if (order.createdAt != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 5),
+                            child: Text(
+                              MaterialLocalizations.of(
+                                context,
+                              ).formatMediumDate(order.createdAt!),
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: c.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
                       ],
                     ),
                   ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              OrderStatusBadge(orderType: order.status),
+              if (order.address?.isNotEmpty == true)
+                Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.location_on_outlined,
+                        color: c.onSurfaceVariant,
+                        size: 19,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          order.address!,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: c.onSurfaceVariant,
+                            height: 1.5,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ],
-            ),
-          ],
+              const SizedBox(height: 18),
+              OrderActionButton(
+                label: context.localizations.details,
+                secondary: true,
+                icon: Icons.arrow_forward_rounded,
+                onPressed: () =>
+                    context.router.push(OrderDetailsRoute(order: order)),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

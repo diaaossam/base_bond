@@ -1,12 +1,11 @@
-import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/core/extensions/app_localizations_extension.dart';
 import 'package:bond/core/extensions/color_extensions.dart';
-import 'package:bond/features/product/presentation/cubit/details/product_details_cubit.dart';
-import 'package:bond/widgets/main_widget/app_text.dart';
 import 'package:bond/features/product/data/models/response/product_model.dart';
+import 'package:bond/widgets/main_widget/app_text.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../common/product_catalog_price.dart';
 
 class ProductPriceSection extends StatelessWidget {
   final ProductModel product;
@@ -15,77 +14,37 @@ class ProductPriceSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hasDiscount =
-        product.discountPercentage != null && product.discountPercentage! > 0;
-    return BlocBuilder<ProductDetailsCubit, BaseState>(
-      builder: (context, state) {
-        return Container(
-          decoration: BoxDecoration(
-            color: context.colorScheme.primaryContainer.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(
-              color: context.colorScheme.primaryContainer.withValues(
-                alpha: 0.3,
-              ),
-              width: 1,
-            ),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    final legacyDiscount =
+        product.promoPrice == null &&
+        product.discountPercentage != null &&
+        product.discountPercentage! > 0;
+    return Container(
+      padding: EdgeInsets.all(12.w),
+      decoration: BoxDecoration(
+        color: context.colorScheme.primaryContainer.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(
+          color: context.colorScheme.primaryContainer.withValues(alpha: 0.3),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Sale Price
-                  Row(
-                    children: [
-                      AppText(
-                        text: product.salePrice?.toStringAsFixed(0) ?? '0',
-                        textSize: 16,
-                        fontWeight: FontWeight.w800,
-                        color: context.colorScheme.primary,
-                      ),
-                      SizedBox(width: 6.w),
-                      AppText(
-                        text: context.localizations.egp,
-                        textSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: context.colorScheme.primary.withValues(
-                          alpha: 0.8,
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  // Old Price (if discount exists)
-                  if (hasDiscount && product.oldPrice != null) ...[
-                    SizedBox(height: 4.h),
-                    Row(
-                      children: [
-                        AppText(
-                          text: product.oldPrice!.toStringAsFixed(0),
-                          textSize: 12,
-                          fontWeight: FontWeight.w500,
-                          color: context.colorScheme.shadow,
-                          textDecoration: TextDecoration.lineThrough,
-                        ),
-                        SizedBox(width: 4.w),
-                        AppText(
-                          text: context.localizations.egp,
-                          textSize: 11,
-                          fontWeight: FontWeight.w500,
-                          color: context.colorScheme.shadow,
-                          textDecoration: TextDecoration.lineThrough,
-                        ),
-                      ],
-                    ),
-                  ],
-                ],
+              Expanded(
+                child: ProductCatalogPrice(
+                  product: product,
+                  textSize: 16,
+                  referenceTextSize: 12,
+                  decimalPlaces: 0,
+                  showLegacyReference: legacyDiscount,
+                ),
               ),
-              if (hasDiscount)
+              if (legacyDiscount)
                 Container(
                   padding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
+                    horizontal: 12.w,
                     vertical: 4.h,
                   ),
                   decoration: BoxDecoration(
@@ -93,28 +52,34 @@ class ProductPriceSection extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12.r),
                   ),
                   child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       AppText(
                         text: context.localizations.discount,
                         textSize: 10,
                         fontWeight: FontWeight.w600,
-                        color: Colors.white,
+                        color: context.colorScheme.onError,
                       ),
                       SizedBox(height: 2.h),
                       AppText(
-                        text:
-                            '${product.discountPercentage!.toStringAsFixed(0)}%',
+                        text: '${product.discountPercentage!.toStringAsFixed(0)}%',
                         textSize: 14,
                         fontWeight: FontWeight.w800,
-                        color: Colors.white,
+                        color: context.colorScheme.onError,
                       ),
                     ],
                   ),
                 ),
             ],
           ),
-        );
-      },
+          if (product.promotions.any(
+            (offer) => offer.label?.trim().isNotEmpty == true,
+          )) ...[
+            SizedBox(height: 8.h),
+            ProductPromotionLabels(product: product),
+          ],
+        ],
+      ),
     );
   }
 }

@@ -20,10 +20,47 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ar';
 
-  static String m0(phone) =>
+  static String m0(count) =>
+      "${Intl.plural(count, one: 'منتج واحد', two: 'منتجان', other: '${count} منتجات')}";
+
+  static String m1(count) =>
+      "${Intl.plural(count, one: 'باقة واحدة', two: 'باقتان', other: '${count} باقات')}";
+
+  static String m2(percent) => "وفّر ${percent}";
+
+  static String m3(count) =>
+      "${Intl.plural(count, one: 'عرض نشط واحد', two: 'عرضان نشطان', other: '${count} عروض نشطة')}";
+
+  static String m4(buy, get) => "اشترِ ${buy} واحصل على ${get} مجانًا";
+
+  static String m5(buy, get) => "${buy}+${get} مجانًا";
+
+  static String m6(buy, percent) =>
+      "اشترِ ${buy} واحصل على خصم ${percent} على منتج المكافأة";
+
+  static String m7(percent) => "خصم ${percent}";
+
+  static String m8(days) =>
+      "${Intl.plural(days, one: 'ينتهي خلال يوم', two: 'ينتهي خلال يومين', other: 'ينتهي خلال ${days} أيام')}";
+
+  static String m9(type) => "لا توجد عروض من نوع «${type}»";
+
+  static String m10(amount) => "الحد الأدنى للشراء ${amount}";
+
+  static String m11(amount) => "خصم ${amount}";
+
+  static String m12(value) => "وفّر ${value}";
+
+  static String m13(amount) => "أنفق ${amount}";
+
+  static String m14(date) => "يبدأ في ${date}";
+
+  static String m15(date) => "حتى ${date}";
+
+  static String m16(phone) =>
       "تم إرسال الرمز إلى ${phone}. عدّل الرقم أدناه لإعادة الإرسال إلى رقم جديد.";
 
-  static String m1(target) =>
+  static String m17(target) =>
       "لقد أرسلنا رمزاً مكوناً من 6 أرقام إلى ${target}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -85,6 +122,60 @@ class MessageLookup extends MessageLookupByLibrary {
       "دفع آمن وتوصيل سريع",
     ),
     "brand": MessageLookupByLibrary.simpleMessage("العلامة التجارية"),
+    "bundle": MessageLookupByLibrary.simpleMessage("باقة"),
+    "bundleAddToCart": MessageLookupByLibrary.simpleMessage(
+      "إضافة الباقة للسلة",
+    ),
+    "bundleAvailability": MessageLookupByLibrary.simpleMessage("التوفر المسجل"),
+    "bundleAvailabilityUnknown": MessageLookupByLibrary.simpleMessage(
+      "يتم تأكيد التوفر عند تسعير السلة",
+    ),
+    "bundleAvailableUnits": MessageLookupByLibrary.simpleMessage(
+      "الوحدات المتاحة",
+    ),
+    "bundleCheckoutPending": MessageLookupByLibrary.simpleMessage(
+      "إتمام الطلب الذي يحتوي على باقات غير متاح حاليًا. تم حفظ اختياراتك.",
+    ),
+    "bundleComponentQuantity": MessageLookupByLibrary.simpleMessage("الكمية"),
+    "bundleComponents": MessageLookupByLibrary.simpleMessage("محتويات الباقة"),
+    "bundleDecrease": MessageLookupByLibrary.simpleMessage("إزالة باقة واحدة"),
+    "bundleDetailsTitle": MessageLookupByLibrary.simpleMessage("تفاصيل الباقة"),
+    "bundleInCart": MessageLookupByLibrary.simpleMessage("في السلة"),
+    "bundleIncrease": MessageLookupByLibrary.simpleMessage("إضافة باقة واحدة"),
+    "bundleItemCount": m0,
+    "bundleListFailure": MessageLookupByLibrary.simpleMessage(
+      "تعذّر تحميل الباقات. تحقق من اتصالك وحاول مرة أخرى.",
+    ),
+    "bundleNoneBody": MessageLookupByLibrary.simpleMessage(
+      "ستظهر عروض الباقات هنا عند توفرها.",
+    ),
+    "bundleNoneTitle": MessageLookupByLibrary.simpleMessage(
+      "لا توجد باقات حاليًا",
+    ),
+    "bundleQuantity": MessageLookupByLibrary.simpleMessage("عدد الباقات"),
+    "bundleReferencePrice": MessageLookupByLibrary.simpleMessage(
+      "سعر استرشادي (غير نهائي)",
+    ),
+    "bundleResultCount": m1,
+    "bundleSavePercent": m2,
+    "bundleSavings": MessageLookupByLibrary.simpleMessage("التوفير"),
+    "bundleSelectionFailed": MessageLookupByLibrary.simpleMessage(
+      "تعذر تحديث الباقة. تحقق من التوفر أو حاول مرة أخرى.",
+    ),
+    "bundleSelectionUpdated": MessageLookupByLibrary.simpleMessage(
+      "تم تحديث الباقة في السلة",
+    ),
+    "bundleSnapshotNotice": MessageLookupByLibrary.simpleMessage(
+      "قد تكون بيانات الباقة تغيرت. السعر والتوفر بحاجة إلى تأكيد.",
+    ),
+    "bundleSortLabel": MessageLookupByLibrary.simpleMessage("ترتيب الباقات"),
+    "bundleSortNewest": MessageLookupByLibrary.simpleMessage("الأحدث"),
+    "bundleSortPrice": MessageLookupByLibrary.simpleMessage("أقل سعر"),
+    "bundleSortSavings": MessageLookupByLibrary.simpleMessage("أكبر توفير"),
+    "bundleUnavailable": MessageLookupByLibrary.simpleMessage(
+      "غير متاح حاليًا",
+    ),
+    "bundlesTitle": MessageLookupByLibrary.simpleMessage("الباقات"),
     "cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
     "cancelOrder": MessageLookupByLibrary.simpleMessage("إلغاء الطلب"),
     "cancelOrderConfirm": MessageLookupByLibrary.simpleMessage(
@@ -98,6 +189,36 @@ class MessageLookup extends MessageLookupByLibrary {
     "category": MessageLookupByLibrary.simpleMessage("الفئة"),
     "changeProfilePicture": MessageLookupByLibrary.simpleMessage(
       "تغيير صورة الملف الشخصي",
+    ),
+    "checkoutCardBlocked": MessageLookupByLibrary.simpleMessage(
+      "الدفع بالبطاقة غير متاح في هذه المعاينة حتى يتوفر التحقق الموثوق من الدفع. يمكنك اختيار الدفع النقدي.",
+    ),
+    "checkoutCartRetained": MessageLookupByLibrary.simpleMessage(
+      "تم الاحتفاظ بالسلة لتغير محتوياتها أو لتعذر تأكيد مسحها. راجع الطلب الذي تم إنشاؤه قبل طلب هذه المنتجات مرة أخرى.",
+    ),
+    "checkoutConfirmPrices": MessageLookupByLibrary.simpleMessage(
+      "راجعت الأسعار المحدثة",
+    ),
+    "checkoutInternalPreview": MessageLookupByLibrary.simpleMessage(
+      "معاينة داخلية لإتمام الطلب — غير متاحة في إصدار الإنتاج",
+    ),
+    "checkoutPaymentRecovery": MessageLookupByLibrary.simpleMessage(
+      "تم إنشاء الطلب ولم يتم تأكيد الدفع. التحقق من الدفع غير متاح في هذه المعاينة. احتفظ برقم الطلب وتواصل مع الدعم ولا تنشئ طلبًا آخر.",
+    ),
+    "checkoutPaymentUrlMissing": MessageLookupByLibrary.simpleMessage(
+      "تم إنشاء الطلب لكن رابط الدفع مفقود أو غير صالح. لم يتم تأكيد الدفع. احتفظ برقم الطلب وتواصل مع الدعم ولا ترسل الطلب مرة أخرى.",
+    ),
+    "checkoutReviewPrices": MessageLookupByLibrary.simpleMessage(
+      "تغيرت الأسعار أو العروض. راجع الإجمالي المحدث وأكده قبل إرسال الطلب مرة أخرى.",
+    ),
+    "checkoutStorageFailure": MessageLookupByLibrary.simpleMessage(
+      "تعذر حفظ بيانات استعادة الطلب. لم يتم إرسال أي طلب.",
+    ),
+    "checkoutSubmitting": MessageLookupByLibrary.simpleMessage(
+      "جارٍ إنشاء طلبك. يرجى الانتظار وعدم إعادة الإرسال.",
+    ),
+    "checkoutUncertain": MessageLookupByLibrary.simpleMessage(
+      "تعذر تأكيد نتيجة الطلب. لا ترسل الطلب مرة أخرى. راجع طلباتك أو تواصل مع الدعم للتحقق من المحاولة.",
     ),
     "chooseAnotherBranch": MessageLookupByLibrary.simpleMessage(
       "اختر فرعاً آخر",
@@ -161,6 +282,32 @@ class MessageLookup extends MessageLookupByLibrary {
     "discountApplied": MessageLookupByLibrary.simpleMessage(
       "تم تطبيق الخصم بنجاح",
     ),
+    "discoveryAll": MessageLookupByLibrary.simpleMessage("كل العروض"),
+    "discoveryBrowse": MessageLookupByLibrary.simpleMessage("تصفّح المنتجات"),
+    "discoveryDetails": MessageLookupByLibrary.simpleMessage("عرض التفاصيل"),
+    "discoveryEmpty": MessageLookupByLibrary.simpleMessage(
+      "لا توجد نتائج حاليًا. تفقّد هذه الصفحة لاحقًا.",
+    ),
+    "discoveryLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "تعذر تحميل الصفحة. يرجى المحاولة مرة أخرى.",
+    ),
+    "discoveryMore": MessageLookupByLibrary.simpleMessage("تحميل المزيد"),
+    "discoveryNo": MessageLookupByLibrary.simpleMessage("لا"),
+    "discoveryPaginationPending": MessageLookupByLibrary.simpleMessage(
+      "النتائج الإضافية غير متاحة في هذه المعاينة حاليًا.",
+    ),
+    "discoveryPreviewOnly": MessageLookupByLibrary.simpleMessage(
+      "العروض والباقات متاحة في المعاينة الداخلية فقط.",
+    ),
+    "discoveryQuoteNotice": MessageLookupByLibrary.simpleMessage(
+      "يؤكد الخادم الأسعار النهائية والتوفر عند تسعير السلة.",
+    ),
+    "discoveryRefresh": MessageLookupByLibrary.simpleMessage("تحديث"),
+    "discoveryTryAgain": MessageLookupByLibrary.simpleMessage("حاول مرة أخرى"),
+    "discoveryUnavailable": MessageLookupByLibrary.simpleMessage(
+      "هذا العرض غير متاح. ربما انتهى أو تمت إزالته.",
+    ),
+    "discoveryYes": MessageLookupByLibrary.simpleMessage("نعم"),
     "division": MessageLookupByLibrary.simpleMessage("القسم"),
     "doYouHaveDiscount": MessageLookupByLibrary.simpleMessage(
       "هل لديك كود خصم؟",
@@ -393,21 +540,101 @@ class MessageLookup extends MessageLookupByLibrary {
     "notifyWhenAvailableSuccess": MessageLookupByLibrary.simpleMessage(
       "سنعلمك عند توفر المنتج",
     ),
+    "offerActiveCount": m3,
+    "offerAllProducts": MessageLookupByLibrary.simpleMessage(
+      "ينطبق على جميع المنتجات",
+    ),
+    "offerBuyDiscount": MessageLookupByLibrary.simpleMessage("المكافآت"),
+    "offerBuyFreeTitle": m4,
+    "offerBuyFreeValue": m5,
+    "offerBuyGet": MessageLookupByLibrary.simpleMessage("اشترِ واحصل"),
+    "offerBuyProducts": MessageLookupByLibrary.simpleMessage("منتجات الشراء"),
+    "offerBuyQuantity": MessageLookupByLibrary.simpleMessage("كمية الشراء"),
+    "offerBuyRewardTitle": m6,
+    "offerClearFilter": MessageLookupByLibrary.simpleMessage("إلغاء الفلتر"),
+    "offerConditions": MessageLookupByLibrary.simpleMessage("شروط العرض"),
+    "offerCoupons": MessageLookupByLibrary.simpleMessage(
+      "يمكن دمجه مع الكوبونات",
+    ),
+    "offerCustomerLimit": MessageLookupByLibrary.simpleMessage("الحد لكل عميل"),
+    "offerDirectDiscount": MessageLookupByLibrary.simpleMessage("خصم مباشر"),
+    "offerDiscountAmount": MessageLookupByLibrary.simpleMessage("مبلغ الخصم"),
+    "offerDiscountPercentage": MessageLookupByLibrary.simpleMessage(
+      "نسبة الخصم",
+    ),
+    "offerDiscountProducts": MessageLookupByLibrary.simpleMessage(
+      "المنتجات المخفضة",
+    ),
+    "offerDiscountValue": m7,
+    "offerEligibleProducts": MessageLookupByLibrary.simpleMessage(
+      "منتجات العرض",
+    ),
+    "offerEnds": MessageLookupByLibrary.simpleMessage("ينتهي"),
+    "offerEndsSoon": m8,
+    "offerExclusive": MessageLookupByLibrary.simpleMessage("عرض حصري"),
+    "offerExpired": MessageLookupByLibrary.simpleMessage("منتهي"),
+    "offerFilteredBody": MessageLookupByLibrary.simpleMessage(
+      "جرّب نوعًا آخر أو استعرض كل العروض.",
+    ),
+    "offerFilteredTitle": m9,
+    "offerGetQuantity": MessageLookupByLibrary.simpleMessage("كمية المكافأة"),
+    "offerIncludedProducts": MessageLookupByLibrary.simpleMessage(
+      "المنتجات المشمولة",
+    ),
+    "offerListFailure": MessageLookupByLibrary.simpleMessage(
+      "تعذّر تحميل العروض. تحقق من اتصالك وحاول مرة أخرى.",
+    ),
+    "offerMinimum": m10,
+    "offerMoneyOff": m11,
+    "offerNoneBody": MessageLookupByLibrary.simpleMessage(
+      "نضيف عروضًا جديدة باستمرار. تحقق مرة أخرى قريبًا.",
+    ),
+    "offerNoneTitle": MessageLookupByLibrary.simpleMessage(
+      "لا توجد عروض حاليًا",
+    ),
+    "offerOrderLimit": MessageLookupByLibrary.simpleMessage(
+      "الحد الأقصى للتطبيقات لكل طلب",
+    ),
+    "offerRewardDiscount": MessageLookupByLibrary.simpleMessage("خصم المكافأة"),
+    "offerRewardProducts": MessageLookupByLibrary.simpleMessage(
+      "منتجات المكافأة",
+    ),
+    "offerSameProducts": MessageLookupByLibrary.simpleMessage(
+      "المكافأة من نفس المنتجات",
+    ),
+    "offerSaveValue": m12,
+    "offerShopNow": MessageLookupByLibrary.simpleMessage("تسوّق الآن"),
+    "offerSpendReward": MessageLookupByLibrary.simpleMessage("أنفق واحصل"),
+    "offerSpendThreshold": MessageLookupByLibrary.simpleMessage("حد الإنفاق"),
+    "offerSpendTitle": m13,
+    "offerStarts": MessageLookupByLibrary.simpleMessage("يبدأ"),
+    "offerStartsDate": m14,
+    "offerUntilDate": m15,
+    "offersTitle": MessageLookupByLibrary.simpleMessage("العروض"),
     "or": MessageLookupByLibrary.simpleMessage("أو"),
     "orderCanceled": MessageLookupByLibrary.simpleMessage("تم إلغاء الطلب"),
+    "orderCheckoutTitle": MessageLookupByLibrary.simpleMessage(
+      "مراجعة الطلب وإرساله",
+    ),
     "orderConfirmed": MessageLookupByLibrary.simpleMessage(
       "تم تأكيد طلبك وجاري تجهيزه",
     ),
     "orderDelivered": MessageLookupByLibrary.simpleMessage("تم توصيل طلبك"),
+    "orderDeliveryDetails": MessageLookupByLibrary.simpleMessage(
+      "التوصيل والدفع",
+    ),
     "orderDetails": MessageLookupByLibrary.simpleMessage("تفاصيل الطلب"),
     "orderOnTheWay": MessageLookupByLibrary.simpleMessage("طلبك في الطريق"),
+    "orderPaymentStatus": MessageLookupByLibrary.simpleMessage("حالة الدفع"),
     "orderPlacedSuccess": MessageLookupByLibrary.simpleMessage(
       "تم تقديم الطلب بنجاح",
     ),
     "orderPlacedSuccess2": MessageLookupByLibrary.simpleMessage(
       "شكراً لك! تم استلام طلبك وسيتم معالجته قريباً",
     ),
+    "orderReceiptTitle": MessageLookupByLibrary.simpleMessage("إيصال الطلب"),
     "orderReturned": MessageLookupByLibrary.simpleMessage("تم إرجاع الطلب"),
+    "orderThanks": MessageLookupByLibrary.simpleMessage("شكرًا لك"),
     "orderWithYourInsurance": MessageLookupByLibrary.simpleMessage(
       "اطلب بتأمينك",
     ),
@@ -416,8 +643,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "otpBody": MessageLookupByLibrary.simpleMessage(
       "لقد أرسلنا رمزاً مكوناً من 6 أرقام إلى بريدك الإلكتروني",
     ),
-    "otpBodyPhone": m0,
-    "otpSentTo": m1,
+    "otpBodyPhone": m16,
+    "otpSentTo": m17,
     "otpTitle": MessageLookupByLibrary.simpleMessage("أدخل رمز التحقق (OTP)"),
     "ourBranches": MessageLookupByLibrary.simpleMessage("فروعنا"),
     "ourServices": MessageLookupByLibrary.simpleMessage("خدماتنا"),
@@ -500,6 +727,53 @@ class MessageLookup extends MessageLookupByLibrary {
     "profileImage": MessageLookupByLibrary.simpleMessage("صورة الملف الشخصي"),
     "profileUpdated": MessageLookupByLibrary.simpleMessage(
       "تم تحديث الملف الشخصي بنجاح",
+    ),
+    "promotionDetailsTitle": MessageLookupByLibrary.simpleMessage(
+      "تفاصيل العرض",
+    ),
+    "quoteAddressNeeded": MessageLookupByLibrary.simpleMessage(
+      "اختر عنوان التوصيل لتأكيد تكلفة الشحن.",
+    ),
+    "quoteCouponDiscount": MessageLookupByLibrary.simpleMessage("خصم القسيمة"),
+    "quoteFailure": MessageLookupByLibrary.simpleMessage(
+      "تعذر تحديث الأسعار. يرجى إعادة المحاولة.",
+    ),
+    "quoteGuest": MessageLookupByLibrary.simpleMessage(
+      "سجّل الدخول لحساب أسعار العروض الحالية.",
+    ),
+    "quoteHintBuy": MessageLookupByLibrary.simpleMessage(
+      "أضف المزيد من المنتجات المشمولة للحصول على العرض",
+    ),
+    "quoteHintLimit": MessageLookupByLibrary.simpleMessage(
+      "لقد وصلت إلى الحد الأقصى لهذا العرض.",
+    ),
+    "quoteHintReward": MessageLookupByLibrary.simpleMessage(
+      "أضف منتجات الهدية",
+    ),
+    "quoteHintSpend": MessageLookupByLibrary.simpleMessage(
+      "أنفق مبلغًا إضافيًا للحصول على العرض",
+    ),
+    "quotePickupUnsupported": MessageLookupByLibrary.simpleMessage(
+      "تسعير الاستلام من الفرع غير مدعوم في مواصفات واجهة التسعير الحالية.",
+    ),
+    "quotePreviewCheckoutBlocked": MessageLookupByLibrary.simpleMessage(
+      "معاينة الأسعار فقط. إتمام الطلب غير متاح حتى اكتمال ربط مسار الطلب الجديد.",
+    ),
+    "quotePromotionDiscount": MessageLookupByLibrary.simpleMessage(
+      "خصومات العروض",
+    ),
+    "quoteRateLimited": MessageLookupByLibrary.simpleMessage(
+      "تم تقييد طلبات التسعير مؤقتًا. يرجى الانتظار قبل إعادة المحاولة.",
+    ),
+    "quoteRetry": MessageLookupByLibrary.simpleMessage("إعادة محاولة التسعير"),
+    "quoteStale": MessageLookupByLibrary.simpleMessage(
+      "هذه الأسعار غير محدثة وغير مؤكدة.",
+    ),
+    "quoteSubtotal": MessageLookupByLibrary.simpleMessage(
+      "المجموع قبل الخصومات",
+    ),
+    "quoteUpdating": MessageLookupByLibrary.simpleMessage(
+      "جارٍ تحديث الأسعار…",
     ),
     "rateProduct": MessageLookupByLibrary.simpleMessage("تقييم المنتج"),
     "rated": MessageLookupByLibrary.simpleMessage("تم التقييم"),

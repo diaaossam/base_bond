@@ -45,12 +45,16 @@ class CartParams {
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
-    map['address_id'] = addressId;
+    if (deliveryMethod != DeliveryMethod.pharmacy_pickup) {
+      map['address_id'] = addressId;
+    }
     map['coupon_code'] = discountCode;
     map['note'] = note;
     map['delivery_way'] = deliveryMethod?.name;
     map['payment_method'] = paymentType?.name;
-    map['pharmacy_branch_id'] = pharmacyBranchId;
+    if (deliveryMethod == DeliveryMethod.pharmacy_pickup) {
+      map['pharmacy_branch_id'] = pharmacyBranchId;
+    }
     if (items != null) {
       map['items'] = items?.map((v) => v.toJson()).toList();
     }

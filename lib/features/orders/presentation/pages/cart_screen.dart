@@ -1,3 +1,5 @@
+import '../../../../config/environment/environment_helper.dart';
+import '../widgets/cart/quote/quote_cart_scope.dart';
 import 'package:auto_route/annotations.dart';
 import 'package:bond/features/insurance_profile/presentation/cubit/branches/branches_cubit.dart';
 import 'package:bond/features/location/presentation/cubit/my_address/my_address_cubit.dart';
@@ -24,7 +26,10 @@ class CartScreen extends StatelessWidget {
           title: context.localizations.cart,
           showBackButton: false,
         ),
-        body: const CartBody(),
+        body: const QuoteCartScope(
+          enabled: Environment.quotePreviewEnabled,
+          child: CartBody(quotePreviewEnabled: Environment.quotePreviewEnabled),
+        ),
       ),
     );
   }

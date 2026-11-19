@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7fa">
+<title>Offers &amp; Bundles · Bond</title>
+<style>
+:root{color-scheme:light;--canvas:#f6f7fa;--paper:#fff;--ink:#211a2d;--muted:#554e64;--line:#e3dfea;--purple:#331963;--lavender:#f3eeff;--green:#e8f5d3;--green-ink:#28470e;--amber:#854407;--radius:16px;--space:8px;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#ebe7f2;color:var(--ink)}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid #7953bc;outline-offset:2px}
+button:disabled{cursor:default}
+h1,h2,h3,p{margin:0}
+svg{display:block;flex:none}
+.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.toolbar{max-width:424px;margin:0 auto;padding:16px 16px 12px;color:var(--purple)}
+.toolbar-row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.toolbar strong{font-size:12px;letter-spacing:.035em}
+.tools,.toolbar nav{display:flex;gap:4px}
+.toolbar nav{margin-top:8px}
+.toolbar nav button{flex:1}
+.toolbar button,.toolbar select{min-height:48px;padding:0 10px;border:1px solid #cfc4df;border-radius:12px;background:#f9f6ff;font-weight:650;font-size:12px}
+.toolbar nav [aria-current="page"]{background:var(--purple);color:white;border-color:var(--purple)}
+[hidden]{display:none!important}
+body.clean .toolbar{display:none}
+.phone{width:min(100%,390px);height:800px;height:min(800px,calc(100dvh - 134px));min-height:480px;position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:hidden;margin:auto;background:var(--canvas);border:1px solid #d5ccdf;border-radius:28px;box-shadow:0 16px 48px #35234b19}
+body.clean .phone{height:100dvh;min-height:0}
+.appbar{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;padding:8px 16px;background:var(--paper);border-bottom:1px solid var(--line)}
+.appbar h1{text-align:center;font-size:21px;line-height:1.2;color:var(--purple);letter-spacing:-.025em}
+.icon-btn{min-width:48px;min-height:48px;display:grid;place-items:center;border:0;background:transparent;color:var(--purple);border-radius:12px;position:relative}
+.icon-btn:hover{background:var(--lavender)}
+.cart-count{position:absolute;inset-block-start:2px;inset-inline-end:0;min-width:18px;padding:0 4px;border-radius:14px;background:var(--green);color:var(--green-ink);font-size:11px;font-weight:800}
+[dir=rtl] .mirror{transform:scaleX(-1)}
+main{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;padding:12px 16px 16px;overscroll-behavior:contain}
+.filters{display:grid;gap:8px}
+.filter-row{display:flex;gap:6px}
+.chip{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;flex:1 1 auto;min-height:44px;padding:2px 6px;border:1px solid #ded8e7;border-radius:24px;background:white;color:#423750;font-size:11.5px;font-weight:700;line-height:1.2}
+.chip[aria-pressed=true]{background:var(--green);border-color:#9bb778;color:var(--green-ink)}
+.chip .icon{width:12px;height:12px;stroke-width:2.4}
+.chip span:first-of-type{text-align:center}
+.count{background:#f0edf4;border-radius:20px;padding:2px 5px;font-size:10.5px;line-height:1.2;font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true] .count{background:#d4e8b8}
+.list-meta{display:flex;align-items:center;justify-content:space-between;min-height:48px;color:var(--muted);font-size:13px;font-weight:650}
+.sort-meta{margin-bottom:8px}
+.text-btn{min-height:48px;border:0;background:none;color:var(--purple);font-weight:750;padding:0 8px;border-radius:12px}
+.text-btn:hover{background:var(--lavender)}
+.sort{min-height:48px;max-width:70%;padding:0 8px;background:white;border:1px solid var(--line);border-radius:12px;font-weight:650;color:var(--purple)}
+.list{display:grid;gap:8px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 3px #33196306}
+.buy{--tint:#eeedfe;--tone:#3c3489}.direct{--tint:#e1f5ee;--tone:#085041}.spend{--tint:#faece7;--tone:#712b13}.rewards{--tint:#fbeaf0;--tone:#72243e}
+.offer{width:100%;display:grid;grid-template-columns:80px minmax(0,1fr) 14px;align-items:center;gap:12px;padding:10px;text-align:start}
+.offer:hover,.bundle-body:hover{background:#fcfaff}
+.thumb{width:80px;height:80px;display:grid;place-items:center;background:var(--tint,var(--lavender));color:var(--tone,var(--purple));border-radius:12px;overflow:hidden}
+.thumb .icon{width:34px;height:34px;stroke-width:1.55}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.offer-copy{display:grid;justify-items:start;gap:3px;min-width:0}
+.pill,.value{display:inline-block;max-width:100%;border-radius:8px;background:var(--tint);color:var(--tone);font-size:11px;font-weight:800;padding:2px 7px;line-height:1.2}
+.value{background:var(--tone);color:white;padding:4px 8px;font-size:17px;line-height:1.15}
+.title,.helper{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.title{font-size:16px;line-height:1.25;font-weight:750;letter-spacing:-.015em}
+.helper{font-size:12px;color:var(--muted)}
+.secondary{font-size:13px;text-align:start;width:auto;max-width:100%}
+.ending{color:var(--amber);font-weight:700}
+.chevron{color:#655578;width:16px;height:16px}
+.expired{--tint:#efedf1;--tone:#47444d}
+.expired .thumb,.expired .value{opacity:.55;filter:grayscale(1)}
+.expired .title,.expired .helper{color:#5c5764}
+.status-tag{background:#efedf1;color:#47444d}
+.bundle{overflow:hidden}
+.bundle-body{display:grid;grid-template-columns:1fr auto;gap:8px;text-align:start;align-items:center;width:100%;border:0;background:none;padding:12px 12px 4px}
+.bundle-core{display:grid;gap:4px;min-width:0}
+.bundle h2{font-size:16px;line-height:1.3}
+.thumbs{display:flex;align-items:center;padding-inline-start:0}
+.mini{width:44px;height:44px;display:grid;place-items:center;border:2px solid white;border-radius:12px;background:var(--tile,#f3eeff);color:#4e3975;position:relative}
+.mini+.mini{margin-inline-start:-8px}
+.mini .icon{width:23px;height:23px}
+.mini.more{width:36px;background:#f0ebf9;font-size:12px;font-weight:800}
+.price-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.price-row del{color:var(--muted);font-size:12px}
+.price-row strong{font-size:17px}
+.save{background:var(--green);color:var(--green-ink);border-radius:8px;padding:3px 7px;font-size:11px;font-weight:800}
+.bundle-action{padding:4px 12px 12px}
+.primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:8px 14px;border:0;border-radius:12px;background:var(--purple);color:white;font-weight:750}
+.primary:hover{background:#48277e}
+.primary:disabled{background:#e9e4ee;color:#5c5367}
+.empty{flex:1;display:grid;align-content:center;justify-items:center;text-align:center;gap:8px;padding:16px 12px 24px}
+.empty h2{font-size:20px;line-height:1.25;color:var(--purple)}
+.empty p{font-size:14px;color:var(--muted);max-width:268px}
+.empty .primary{width:min(100%,224px);margin-top:8px}
+.illustration{width:160px;height:160px;margin-bottom:4px}
+.illustration.small{width:104px;height:104px}
+.skeleton{pointer-events:none;min-height:111px}
+.skeleton.bundle-body{min-height:115px}
+.skeleton-shape{border-radius:8px;background:linear-gradient(105deg,#ece8f1 30%,#faf7fc 49%,#ece8f1 68%);background-size:250% 100%;animation:shimmer 1.7s linear infinite}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+.sheet{position:absolute;inset:auto 0 0;margin:0;width:100%;max-width:none;max-height:88%;border:0;padding:0;border-radius:24px 24px 0 0;color:var(--ink);background:white;box-shadow:0 -12px 40px #271b4033;overscroll-behavior:contain}
+.sheet::backdrop{background:#24163280}
+.sheet-inner{padding:16px;display:grid;gap:16px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--purple)}
+.sheet-head h2{font-size:20px;line-height:1.25}
+.sheet-hero{display:flex;align-items:center;gap:12px;padding:12px;background:var(--tint,var(--lavender));border-radius:16px}
+.sheet-hero p{margin-top:8px;color:var(--muted)}
+.section{display:grid;gap:8px}
+.section h3{font-size:15px;color:var(--purple)}
+.section p,.section li{color:var(--muted);font-size:13px}
+.section ul{margin:0;padding-inline-start:20px}
+.product{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:12px}
+.product strong{flex:1}
+.sheet-foot{position:sticky;bottom:0;padding:8px 16px max(12px,env(safe-area-inset-bottom));background:white;border-top:1px solid var(--line)}
+.toast{position:absolute;z-index:4;inset:auto 16px 12px;padding:12px 16px;border-radius:12px;background:#2d1b4a;color:white;text-align:center;font-weight:650;pointer-events:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.notes{width:min(100% - 32px,390px);margin:16px auto 24px;color:#46375a;font-size:13px}
+.notes summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:750}
+.notes p{margin-bottom:8px}
+body.clean .notes{display:none}
+.exit-clean{position:fixed;z-index:5;inset:auto 8px 8px auto;transform:translateY(150%);min-height:48px}
+.exit-clean:focus{transform:none}
+@media(max-width:480px){.phone{border:0;border-radius:0;width:100%;height:calc(100dvh - 128px);box-shadow:none}.toolbar{max-width:none}.notes{margin-top:4px}}
+@media(max-width:345px){main{padding-inline:8px}.offer{gap:8px}.chip{font-size:11px;padding-inline:4px}.toolbar{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){.skeleton-shape{animation:none}}
+</style>
+</head>
+<body>
+<section class="toolbar" aria-label="Prototype controls">
+  <div class="toolbar-row">
+    <strong id="toolbarTitle">Preview</strong>
+    <div class="tools">
+      <select id="state" aria-label="Preview state"></select>
+      <button id="language" type="button"></button>
+      <button id="clean" type="button"></button>
+    </div>
+  </div>
+  <nav id="navigation"></nav>
+</section>
+<section class="phone" id="phone" aria-label="App preview">
+  <header class="appbar" id="header"></header>
+  <main id="content"></main>
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</section>
+<button class="exit-clean" id="exitClean" type="button" hidden>Show preview controls</button>
+<details class="notes" id="notes">
+  <summary>Design tokens and UX notes</summary>
+  <p><strong>Color</strong> · Canvas #F6F7FA, surface #FFFFFF, primary #331963, selected #E8F5D3, ink #211A2D, muted #554E64, ending soon #854407. Type pairs follow the purple, teal, coral and pink palette.</p>
+  <p><strong>Type and sizing</strong> · System UI with Arabic fallback, 20–21px headings, 16px card titles, 17px value badges, 13–14px body and 11–12px metadata. 8px spacing grid, 12px thumbnails and buttons, 16px cards, 44px chips and 48px actions.</p>
+  <p><strong>UX</strong> · Two rows keep offer types in view. The discount leads the card and the helper explains timing or eligibility. Bundle browsing has one sort control and a separate purchase action. Screenshot mode hides the preview controls. Tap the screen heading or press Escape to restore them.</p>
+</details>
+<script>
+'use strict';
+const icons = {
+  back:'<path d="m14 6-6 6 6 6"/>', next:'<path d="m9 6 6 6-6 6"/>',
+  check:'<path d="m4 12 5 5L20 6"/>', close:'<path d="m6 6 12 12M18 6 6 18"/>',
+  cart:'<path d="M2 4h3l2 11h12l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>',
+  buy:'<rect x="4" y="9" width="16" height="4" rx="1"/><path d="M6 13v7h12v-7M12 9v11m0-11C7 10 6 5 9 5c2 0 3 4 3 4Zm0 0c5 1 6-4 3-4-2 0-3 4-3 4Z"/>',
+  direct:'<path d="M5 19 19 5"/><circle cx="7.5" cy="7.5" r="3"/><circle cx="16.5" cy="16.5" r="3"/>',
+  spend:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18m-5 5h2M6 6V4h11"/>',
+  rewards:'<path d="m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.6-4.5 6.4-.9Z"/>',
+  tag:'<path d="M3 11 11 3h8l2 2v8l-8 8a2 2 0 0 1-3 0l-7-7a2 2 0 0 1 0-3Z"/><circle cx="16" cy="8" r="1.4"/>',
+  box:'<path d="m3 7 9-4 9 4v10l-9 4-9-4Zm0 0 9 4 9-4m-9 4v10M8 5l9 4v4"/>',
+  wifi:'<path d="M3 9a15 15 0 0 1 18 0M6 12a10 10 0 0 1 12 0m-9 3a5 5 0 0 1 6 0m-3 3h.01M3 3l18 18"/>',
+  tube:'<path d="M7 3h10l-1.5 13h-7L7 3Zm1.5 13h7v5h-7zM7.5 6h9M10 11h4"/>',
+  pump:'<path d="M10 7V3h8m-4 0v4m-5 3V7h6v3"/><rect x="6" y="10" width="12" height="11" rx="2"/><path d="M9 15h6"/>',
+  jar:'<rect x="4" y="8" width="16" height="4" rx="1"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6m-9 4h4"/>',
+  drop:'<path d="M9 6h6m-5 0V3h4v3m-6 5 2-3h4l2 3v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2Zm2 4h4"/>'
+};
+const icon = (name, cls='') => `<svg class="icon ${cls}" viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`;
+const dictionary = {
+ en:{
+  preview:'Preview', state:'Preview state', clean:'Screenshot', restore:'Show preview controls', offers:'Offers', bundles:'Bundles', catalog:'Products', cart:'Cart', back:'Back', close:'Close', all:'All offers', buy:'Buy & get', direct:'Direct discount', spend:'Spend & get', rewards:'Rewards', clear:'Clear filter', active:n=>`${n} active ${n===1?'offer':'offers'}`, bundleCount:n=>`${n} ${n===1?'bundle':'bundles'}`, items:n=>`${n} items`,
+  biggest:'Biggest savings', newest:'Newest', lowest:'Lowest price', sort:'Sort bundles', save:n=>`Save ${n}%`, add:'Add bundle to cart', added:'Bundle added to cart', default:'Default', loading:'Loading', error:'Error', empty:'Empty · Offers', filtered:'Empty · Filtered', incomplete:'Incomplete data', bundleEmpty:'Empty · Bundles',
+  noOffers:'No offers right now', noOffersText:'New deals are added regularly. Check back soon.', noFilter:t=>`No ${t} offers`, noFilterText:'Try another type or see all offers.', noBundles:'No bundles yet', noBundlesText:"Bundle deals will show up here when they're available.", browse:'Browse products', refresh:'Refresh', retry:'Try again', failedTitle:'Connection problem', failed:"Couldn't load offers. Check your connection and try again.", bundleFailed:"Couldn't load bundles. Check your connection and try again.", expired:'Expired', ending:'Ends in 3 days', until:d=>`Until ${d}`, minimum:p=>`Min. spend ${p}`, expiry:'Expiry', terms:'Terms and conditions', products:'Included products', shop:'Shop now', noCart:'Your cart is empty', remove:'Remove', total:'Subtotal', qty:'Quantity', buyFallback:'Buy 1, get 1 free', directFallback:'Save 20% on Parkville', spendFallback:'Spend 500 EGP', rewardsFallback:'Earn double points', couponFallback:'Save 15% on body care', noDescription:'See the terms and included products below.'
+ },
+ ar:{
+  preview:'المعاينة', state:'حالة المعاينة', clean:'لقطة شاشة', restore:'إظهار أدوات المعاينة', offers:'العروض', bundles:'الباقات', catalog:'المنتجات', cart:'السلة', back:'رجوع', close:'إغلاق', all:'كل العروض', buy:'اشترِ واحصل', direct:'خصم مباشر', spend:'أنفق واحصل', rewards:'المكافآت', clear:'إلغاء الفلتر', active:n=>n===1?'عرض نشط واحد':n===2?'عرضان نشطان':`${number(n)} عروض نشطة`, bundleCount:n=>n===1?'باقة واحدة':n===2?'باقتان':`${number(n)} باقات`, items:n=>`${n} منتجات`,
+  biggest:'أكبر توفير', newest:'الأحدث', lowest:'أقل سعر', sort:'ترتيب الباقات', save:n=>`وفّر ${n}٪`, add:'أضف الباقة إلى السلة', added:'تمت إضافة الباقة إلى السلة', default:'افتراضي', loading:'جارٍ التحميل', error:'خطأ', empty:'لا توجد عروض', filtered:'لا نتائج للفلتر', incomplete:'بيانات ناقصة', bundleEmpty:'لا توجد باقات',
+  noOffers:'لا توجد عروض حاليًا', noOffersText:'نضيف عروضًا جديدة باستمرار. تحقق مرة أخرى قريبًا.', noFilter:t=>`لا توجد عروض من نوع «${t}»`, noFilterText:'جرّب نوعًا آخر أو استعرض كل العروض.', noBundles:'لا توجد باقات حاليًا', noBundlesText:'ستظهر عروض الباقات هنا عند توفرها.', browse:'تصفّح المنتجات', refresh:'تحديث', retry:'حاول مرة أخرى', failedTitle:'مشكلة في الاتصال', failed:'تعذّر تحميل العروض. تحقق من اتصالك وحاول مرة أخرى.', bundleFailed:'تعذّر تحميل الباقات. تحقق من اتصالك وحاول مرة أخرى.', expired:'منتهي', ending:'ينتهي خلال 3 أيام', until:d=>`حتى ${d}`, minimum:p=>`الحد الأدنى للشراء ${p}`, expiry:'انتهاء العرض', terms:'الشروط والأحكام', products:'المنتجات المشمولة', shop:'تسوّق الآن', noCart:'سلتك فارغة', remove:'إزالة', total:'المجموع الفرعي', qty:'الكمية', buyFallback:'اشترِ 1 واحصل على 1 مجانًا', directFallback:'وفّر 20٪ على باركفيل', spendFallback:'أنفق 500 ج.م.', rewardsFallback:'اكسب ضعف النقاط', couponFallback:'وفّر 15٪ على العناية بالجسم', noDescription:'اطّلع على الشروط والمنتجات المشمولة أدناه.'
+ }
+};
+const products = [
+ ['Parkville Brightening Cleanser','غسول باركفيل للتفتيح',220,'pump'],
+ ['Parkville SPF 50+ Sunscreen','واقي شمس باركفيل SPF 50+',280,'tube'],
+ ['Eva Honey Lip Balm','مرطب شفاه إيفا بالعسل',90,'tube'],
+ ['Clary Daily Moisturizer','مرطب كلاري اليومي',240,'jar'],
+ ['Raw African Body Wash','غسول الجسم رو أفريكان',190,'pump'],
+ ['Eva Vitamin C Serum','سيروم فيتامين سي من إيفا',245,'drop'],
+ ['Clary Gentle Shampoo','شامبو كلاري اللطيف',225,'pump'],
+ ['Nefertari Hand Cream','كريم اليدين نفرتاري',120,'tube']
+];
+const offers = [
+ {type:'buy',name:['Buy 1, get 1 free','عرض غسول الوجه'],fallback:'buyFallback',secondary:['اشترِ 1 واحصل على 1 مجانًا','Buy 1, get 1 free'],value:['1+1 free','1 + 1 مجانًا'],date:[11,30],items:[0],copy:['Buy one Parkville cleanser and get a second one free.','اشترِ غسول باركفيل واحصل على عبوة ثانية مجانًا.'],terms:['Add two eligible cleansers to your cart. One free item per order.','أضف عبوتين من الغسول المشمول إلى السلة. عبوة مجانية واحدة لكل طلب.']},
+ {type:'direct',name:['parkville offer','عرض باركفيل'],fallback:'directFallback',value:['20% off','خصم 20٪'],soon:true,date:[11,22],items:[0,1],copy:['Save on selected Parkville skincare essentials.','وفّر على منتجات مختارة للعناية بالبشرة من باركفيل.'],terms:['The discount applies to the products below while stocks last.','يُطبق الخصم على المنتجات أدناه حتى نفاد الكمية.']},
+ {type:'spend',name:['Spend 500 EGP','أنفق 500 ج.م.'],fallback:'spendFallback',value:['Get 50 EGP back','استرد 50 ج.م.'],minimum:500,date:[12,30],items:[0,1,3,5],copy:['Get 50 EGP in store credit when eligible skincare totals 500 EGP.','احصل على 50 ج.م. رصيدًا عند شراء منتجات عناية مشمولة بقيمة 500 ج.م.'],terms:['The threshold excludes delivery fees. Credit is added after delivery.','الحد الأدنى للشراء لا يشمل التوصيل. يُضاف الرصيد بعد التسليم.']},
+ {type:'rewards',name:['Double points','ضعف النقاط'],fallback:'rewardsFallback',value:['2× points','ضعف نقاط الولاء'],date:[12,15],items:[2,4,6,7],copy:['Earn double loyalty points on selected daily care products.','اكسب ضعف نقاط الولاء عند شراء منتجات مختارة للعناية اليومية.'],terms:['Sign in to your loyalty account before checkout.','سجّل الدخول إلى حساب الولاء قبل إتمام الشراء.']},
+ {type:'direct',name:['Body care weekend','عروض العناية بالجسم'],fallback:'couponFallback',value:['15% off','خصم 15٪'],date:[11,15],expired:true,items:[4,7],copy:['A weekend discount on body care essentials.','خصم نهاية الأسبوع على أساسيات العناية بالجسم.'],terms:['This promotion ended on its listed expiry date.','انتهى العرض في التاريخ الموضح.']}
+];
+const bundles = [
+ {id:1,name:['Daily skincare essentials','أساسيات العناية اليومية بالبشرة'],old:1075,price:806,saving:25,newest:4,items:[0,1,2,3,5]},
+ {id:2,name:['Parkville sun & cleanse duo','ثنائي باركفيل للتنظيف والحماية'],old:500,price:350,saving:30,newest:3,items:[0,1]},
+ {id:3,name:['Shower & body routine','روتين الاستحمام والعناية بالجسم'],old:535,price:428,saving:20,newest:6,items:[4,6,7]},
+ {id:4,name:['Hydration essentials','أساسيات الترطيب'],old:330,price:297,saving:10,newest:1,items:[3,2]},
+ {id:5,name:['Glow & protect trio','ثلاثي الإشراقة والحماية'],old:745,price:596,saving:20,newest:5,items:[0,1,5]},
+ {id:6,name:['Everyday handbag duo','ثنائي العناية لحقيبتك'],old:210,price:179,saving:15,newest:2,items:[2,7]}
+];
+const stateKeys=['default','loading','error','empty','filtered','incomplete','bundleEmpty'];
+const types=['all','buy','direct','spend','rewards'];
+const stateSelect=document.querySelector('#state');
+const content=document.querySelector('#content');
+const sheet=document.querySelector('#sheet');
+const phone=document.querySelector('#phone');
+const cart=new Map();
+const tint=['#eeedfe','#e1f5ee','#fbeaf0','#faece7'];
+let lang='en', page='offers', preview='default', filter='all', sort='biggest', shopItems=null;
+let previousPage='offers', refreshTimer, toastTimer, sheetOrigin;
+const t=(key,...args)=>typeof dictionary[lang][key]==='function'?dictionary[lang][key](...args):dictionary[lang][key];
+const local=pair=>pair[lang==='ar'?1:0];
+const number=n=>new Intl.NumberFormat(lang==='ar'?'ar-EG':'en-EG').format(n);
+const money=n=>`${number(n)} ${lang==='ar'?'ج.م.':'EGP'}`;
+const dateText=([m,d])=>new Intl.DateTimeFormat(lang==='ar'?'ar-EG':'en-US',{month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(2026,m-1,d)));
+const attr=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+const btn=(label,action,cls='primary')=>`<button type="button" class="${cls}" data-action="${action}">${label}</button>`;
+const iconBtn=(label,action,shape,badge='')=>`<button type="button" class="icon-btn" aria-label="${attr(label)}" data-action="${action}">${icon(shape,shape==='next'||shape==='back'?'mirror':'')}${badge}</button>`;
+const isBusy=()=>preview==='loading'||preview==='error';
+const names=(offer)=>preview==='incomplete'?t(offer.fallback):local(offer.name);
+const thumb=type=>`<span class="thumb ${type}">${icon(type)}</span>`;
+const unitCount=()=>Array.from(cart.values()).reduce((sum,n)=>sum+n,0);
+
+function illustration(kind, small=false){
+  return `<svg class="illustration${small?' small':''}" viewBox="0 0 160 160" aria-hidden="true">
+    <circle cx="80" cy="80" r="62" fill="#EEE8FB"/><circle cx="132" cy="40" r="5" fill="#B79BD9"/><circle cx="29" cy="122" r="4" fill="#AECD79"/>
+    <path d="M34 35v16m-8-8h16M128 111v14m-7-7h14" stroke="#7653A7" stroke-width="2.5" stroke-linecap="round"/>
+    <g transform="translate(43 43) scale(3.1)" fill="white" stroke="#553188" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">${icons[kind]}</g>
+    ${small?`<g transform="translate(88 88)" stroke="#553188" stroke-width="4" stroke-linecap="round"><circle cx="13" cy="13" r="12" fill="#ddedbf"/><path d="m22 22 10 10"/></g>`:''}
+  </svg>`;
+}
+function empty(kind){
+  const data={
+    empty:['tag',t('noOffers'),t('noOffersText'),btn(t('browse'),'browse')+btn(t('refresh'),'refresh','text-btn')],
+    filtered:['tag',t('noFilter',t(filter)),t('noFilterText'),btn(t('clear'),'clear')],
+    bundleEmpty:['box',t('noBundles'),t('noBundlesText'),btn(t('browse'),'browse')],
+    error:['wifi',t('failedTitle'),t(page==='bundles'?'bundleFailed':'failed'),btn(t('retry'),'retry')],
+    cart:['cart',t('noCart'),'',btn(t('browse'),'browse')]
+  }[kind];
+  return `<section class="empty">${illustration(data[0],kind==='filtered'||kind==='error')}<h2>${data[1]}</h2>${data[2]?'<p>'+data[2]+'</p>':''}${data[3]}</section>`;
+}
+function offerCard(o){
+  const helper=o.expired?t('until',dateText(o.date)):o.soon?t('ending'):o.minimum?t('minimum',money(o.minimum)):t('until',dateText(o.date));
+  const secondary=o.secondary&&!(o.type==='buy'&&preview==='incomplete'&&lang==='ar');
+  return `<button class="tile offer ${o.type}${o.expired?' expired':''}" data-action="offer:${offers.indexOf(o)}" type="button">
+    ${thumb(o.type)}
+    <span class="offer-copy">
+      <span class="pill${o.expired?' status-tag':''}">${t(o.expired?'expired':o.type)}</span>
+      <span class="title" dir="auto">${names(o)}</span>
+      <span class="value"><bdi>${local(o.value)}</bdi></span>
+      <span class="helper${o.soon?' ending':''}">${helper}</span>
+      ${secondary?`<span class="helper secondary" lang="${lang==='en'?'ar':'en'}" dir="${lang==='en'?'rtl':'ltr'}">${local(o.secondary)}</span>`:''}
+    </span>${icon('next','chevron mirror')}
+  </button>`;
+}
+function skeleton(bundle=false){
+  const shape=(w,h)=>`<span class="skeleton-shape" style="width:${w};height:${h}px"></span>`;
+  const lines=`<span class="offer-copy">${shape('68px',13)}${shape('min(100%,155px)',18)}${shape('88px',22)}${shape('102px',12)}</span>`;
+  return `<div class="list" role="status"><span class="sr-only">${t('loading')}</span>${Array.from({length:4},()=>bundle?
+    `<div class="tile skeleton"><div class="bundle-body skeleton"><div class="bundle-core">${shape('138px',44)}${lines}</div></div><div class="bundle-action">${shape('100%',48)}</div></div>`:
+    `<div class="tile offer skeleton">${shape('80px',80)}${lines}</div>`).join('')}</div>`;
+}
+function offerList(){
+  if(preview==='empty') return empty('empty');
+  const pool=preview==='filtered'?offers.filter(o=>o.type!=='buy'&&!o.expired):preview==='incomplete'?offers:offers.filter(o=>!o.expired);
+  const matching=pool.filter(o=>filter==='all'||o.type===filter);
+  const active=matching.filter(o=>!o.expired).length;
+  const chip=key=>{
+    const count=pool.filter(o=>!o.expired&&(key==='all'||o.type===key)).length;
+    return `<button class="chip" type="button" data-action="filter:${key}" aria-pressed="${key===filter}">${key===filter?icon('check'):''}<span>${t(key)}</span><span class="count">${isBusy()?'–':number(count)}</span></button>`;
+  };
+  return `<div class="filters" aria-label="${lang==='ar'?'نوع العرض':'Offer type'}">
+      <div class="filter-row">${types.slice(0,3).map(chip).join('')}</div><div class="filter-row">${types.slice(3).map(chip).join('')}</div>
+    </div>
+    <div class="list-meta"><span aria-live="polite">${isBusy()?'':t('active',active)}</span>${filter==='all'?'':btn(t('clear'),'clear','text-btn')}</div>
+    ${preview==='loading'?skeleton():preview==='error'?empty('error'):matching.length?`<div class="list">${matching.map(offerCard).join('')}</div>`:empty('filtered')}`;
+}
+function mini(id,index=0){ return `<span class="mini" style="--tile:${tint[index%tint.length]}">${icon(products[id][3])}</span>`; }
+function thumbnails(ids){
+  return `<div class="thumbs" aria-hidden="true">${ids.slice(0,3).map(mini).join('')}${ids.length>3?`<span class="mini more"><bdi>+${number(ids.length-3)}</bdi></span>`:''}</div>`;
+}
+function bundlePrices(b){
+  return `<div class="price-row"><del><bdi>${money(b.old)}</bdi></del><strong><bdi>${money(b.price)}</bdi></strong><span class="save">${t('save',number(b.saving))}</span></div>`;
+}
+function bundleList(){
+  if(preview==='bundleEmpty') return empty('bundleEmpty');
+  if(preview==='loading') return skeleton(true);
+  if(preview==='error') return empty('error');
+  const sorted=[...bundles].sort((a,b)=>sort==='biggest'?b.saving-a.saving||b.old-b.price-(a.old-a.price):sort==='newest'?b.newest-a.newest:a.price-b.price);
+  return `<div class="list-meta sort-meta"><span>${t('bundleCount',sorted.length)}</span><select class="sort" id="sort" aria-label="${t('sort')}">${['biggest','newest','lowest'].map(key=>`<option value="${key}"${sort===key?' selected':''}>${t(key)}</option>`).join('')}</select></div>
+    <div class="list">${sorted.map(b=>`<article class="tile bundle">
+      <button type="button" class="bundle-body" data-action="bundle:${b.id}"><span class="bundle-core">${thumbnails(b.items)}<span class="title">${local(b.name)}</span><span class="helper">${t('items',number(b.items.length))}</span>${bundlePrices(b)}</span>${icon('next','chevron mirror')}</button>
+      <div class="bundle-action">${btn(icon('cart')+t('add'),'add:'+b.id)}</div>
+    </article>`).join('')}</div>`;
+}
+function productRows(ids){
+  return ids.map((id,index)=>`<div class="product">${mini(id,index)}<strong>${local(products[id])}</strong><bdi>${money(products[id][2])}</bdi></div>`).join('');
+}
+function cartPage(){
+  if(!cart.size) return empty('cart');
+  const total=Array.from(cart).reduce((sum,[id,n])=>sum+bundles.find(b=>b.id===id).price*n,0);
+  return `<div class="list">${Array.from(cart).map(([id,n])=>{
+    const b=bundles.find(item=>item.id===id);
+    return `<div class="tile bundle-action" style="padding-top:12px">${thumbnails(b.items)}<h2 class="title">${local(b.name)}</h2><p>${t('qty')} ${number(n)} · <bdi>${money(b.price*n)}</bdi></p>${btn(t('remove'),'remove:'+id,'text-btn')}</div>`;
+  }).join('')}<div class="list-meta"><strong>${t('total')}</strong><bdi>${money(total)}</bdi></div></div>`;
+}
+function render(focusAction){
+  const rtl=lang==='ar';
+  document.documentElement.lang=lang;
+  phone.dir=rtl?'rtl':'ltr';
+  document.querySelector('.toolbar').dir=phone.dir;
+  document.querySelector('#toolbarTitle').textContent=t('preview');
+  stateSelect.setAttribute('aria-label',t('state'));
+  stateSelect.innerHTML=stateKeys.map(key=>`<option value="${key}"${preview===key?' selected':''}>${t(key)}</option>`).join('');
+  const language=document.querySelector('#language');
+  language.textContent=rtl?'English':'العربية';
+  language.lang=rtl?'en':'ar';
+  document.querySelector('#clean').textContent=t('clean');
+  document.querySelector('#exitClean').textContent=t('restore');
+  document.querySelector('#navigation').innerHTML=['offers','bundles'].map(key=>`<button type="button" data-action="page:${key}"${key===page?' aria-current="page"':''}>${t(key)}</button>`).join('');
+  document.querySelector('#header').innerHTML=iconBtn(t('back'),'back','back')+`<h1 id="screenTitle">${t(page)}</h1>`+(page==='cart'?'<span></span>':iconBtn(t('cart'),'cart','cart',unitCount()?`<span class="cart-count">${number(unitCount())}</span>`:''));
+  content.setAttribute('aria-labelledby','screenTitle');
+  content.innerHTML=page==='offers'?offerList():page==='bundles'?bundleList():page==='cart'?cartPage():`<section class="list">${productRows(shopItems||products.map((_,index)=>index))}</section>`;
+  if(focusAction) document.querySelector(`[data-action="${focusAction}"]`)?.focus({preventScroll:true});
+}
+function openSheet(title,body,footer){
+  sheetOrigin=document.activeElement;
+  sheet.innerHTML=`<div class="sheet-inner"><div class="sheet-head"><h2 id="sheetTitle" dir="auto">${title}</h2>${iconBtn(t('close'),'close','close')}</div>${body}</div>${footer?`<div class="sheet-foot">${footer}</div>`:''}`;
+  sheet.showModal();
+  sheet.scrollTop=0;
+}
+function showOffer(o){
+  openSheet(names(o),`<div class="sheet-hero ${o.type}">${thumb(o.type)}<div><span class="value"><bdi>${local(o.value)}</bdi></span><p>${local(o.copy)||t('noDescription')}</p></div></div>
+    <section class="section"><h3>${t('expiry')}</h3><p class="${o.soon?'ending':''}">${o.expired?t('expired')+' · ':''}${o.soon?t('ending')+' · ':''}${dateText(o.date)}</p></section>
+    <section class="section"><h3>${t('terms')}</h3><p>${local(o.terms)}</p></section>
+    <section class="section"><h3>${t('products')}</h3>${productRows(o.items)}</section>`,
+    o.expired?'':btn(t('shop'),'shop:'+offers.indexOf(o)));
+}
+function showBundle(b){
+  openSheet(local(b.name),`<div class="sheet-hero">${thumbnails(b.items)}</div>${bundlePrices(b)}<section class="section"><h3>${t('products')}</h3>${productRows(b.items)}</section>`,btn(icon('cart')+t('add'),'add:'+b.id));
+}
+function notice(message){
+  const toast=document.querySelector('#toast');
+  clearTimeout(toastTimer);
+  toast.textContent=message;
+  toast.hidden=false;
+  toastTimer=setTimeout(()=>toast.hidden=true,2400);
+}
+function openPage(to){
+  if(sheet.open) sheet.close();
+  if(page!==to) previousPage=page;
+  page=to;
+  render();
+  content.scrollTop=0;
+}
+function setPreview(mode){
+  clearTimeout(refreshTimer);
+  preview=mode;
+  filter=mode==='filtered'?'buy':'all';
+  if(mode==='bundleEmpty') page='bundles';
+  else if(['empty','filtered','incomplete'].includes(mode)||!['offers','bundles'].includes(page)) page='offers';
+  render();
+  content.scrollTop=0;
+}
+function simulateRefresh(next){
+  clearTimeout(refreshTimer);
+  preview='loading';
+  render();
+  refreshTimer=setTimeout(()=>{preview=next;render();},650);
+}
+function screenshot(enable){
+  document.body.classList.toggle('clean',enable);
+  document.querySelector('#exitClean').hidden=!enable;
+  if(!enable) document.querySelector('#clean').focus();
+}
+document.addEventListener('click',event=>{
+  const control=event.target.closest('[data-action]');
+  if(!control) return;
+  const [action,arg]=control.dataset.action.split(':');
+  if(action==='filter'){filter=arg;render('filter:'+arg);}
+  if(action==='clear'){filter='all';render('filter:all');}
+  if(action==='page'){
+    clearTimeout(refreshTimer);
+    preview='default';filter='all';openPage(arg);
+  }
+  if(action==='offer') showOffer(offers[Number(arg)]);
+  if(action==='bundle') showBundle(bundles.find(b=>b.id===Number(arg)));
+  if(action==='close') sheet.close();
+  if(action==='browse'||action==='shop'){shopItems=action==='shop'?offers[Number(arg)].items:null;openPage('catalog');}
+  if(action==='cart') openPage('cart');
+  if(action==='back'){
+    if(page==='cart'||page==='catalog') openPage(previousPage==='cart'||previousPage==='catalog'?'offers':previousPage);
+    else{preview='default';filter='all';openPage('catalog');}
+  }
+  if(action==='add'){
+    const id=Number(arg);
+    const source=sheet.open?sheetOrigin:control;
+    cart.set(id,(cart.get(id)||0)+1);
+    if(sheet.open) sheet.close();
+    render(source?.dataset.action);
+    notice(t('added'));
+  }
+  if(action==='remove'){cart.delete(Number(arg));render();}
+  if(action==='retry') simulateRefresh('default');
+  if(action==='refresh') simulateRefresh('empty');
+});
+sheet.addEventListener('click',event=>{
+  if(event.target!==sheet) return;
+  const rect=sheet.getBoundingClientRect();
+  if(event.clientY<rect.top||event.clientX<rect.left||event.clientX>rect.right) sheet.close();
+});
+sheet.addEventListener('close',()=>{if(sheetOrigin?.isConnected) sheetOrigin.focus({preventScroll:true});});
+content.addEventListener('change',event=>{
+  if(event.target.id!=='sort') return;
+  sort=event.target.value;render();document.querySelector('#sort').focus();
+});
+stateSelect.addEventListener('change',event=>setPreview(event.target.value));
+document.querySelector('#language').addEventListener('click',()=>{lang=lang==='en'?'ar':'en';render();});
+document.querySelector('#clean').addEventListener('click',()=>screenshot(true));
+document.querySelector('#exitClean').addEventListener('click',()=>screenshot(false));
+document.querySelector('#header').addEventListener('click',event=>{
+  if(event.target.id==='screenTitle'&&document.body.classList.contains('clean')) screenshot(false);
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!sheet.open&&document.body.classList.contains('clean')) screenshot(false);
+});
+render();
+</script>
+</body>
+</html>

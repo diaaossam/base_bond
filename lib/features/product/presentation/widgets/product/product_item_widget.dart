@@ -1,3 +1,4 @@
+import '../common/product_catalog_price.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/core/extensions/app_localizations_extension.dart';
@@ -75,7 +76,6 @@ class _ProductItemWidgetState extends State<ProductItemWidget> {
 
   @override
   Widget build(BuildContext context) {
-
     return GestureDetector(
       onTap: () =>
           context.router.push(ProductDetailsRoute(product: widget.product)),
@@ -108,7 +108,8 @@ class _ProductItemWidgetState extends State<ProductItemWidget> {
                       top: Radius.circular(16.r),
                     ),
                     child:
-                        widget.product.featureImage == null || widget.product.featureImage!.isEmpty
+                        widget.product.featureImage == null ||
+                            widget.product.featureImage!.isEmpty
                         ? AppImage.asset(
                             Assets.images.logo.path,
                             fit: BoxFit.contain,
@@ -122,14 +123,25 @@ class _ProductItemWidgetState extends State<ProductItemWidget> {
                             height: double.infinity,
                           ),
                   ),
-                  if (widget.product.discountPercentage != null &&
+                  PositionedDirectional(
+                    start: 4.w,
+                    end: 4.w,
+                    bottom: 4.h,
+                    child: ProductPromotionLabels(
+                      product: widget.product,
+                      compact: true,
+                    ),
+                  ),
+                  if (widget.product.promoPrice == null &&
+                      widget.product.discountPercentage != null &&
                       widget.product.discountPercentage != 0)
                     Stack(
                       alignment: Alignment.center,
                       children: [
                         AppImage.asset(Assets.images.badgeRed.path, size: 40),
                         AppText(
-                          text: "- ${widget.product.discountPercentage.toString()} %",
+                          text:
+                              "- ${widget.product.discountPercentage.toString()} %",
                           textSize: 8,
                           align: TextAlign.center,
                           color: Colors.white,
@@ -156,59 +168,9 @@ class _ProductItemWidgetState extends State<ProductItemWidget> {
                       fontWeight: FontWeight.w500,
                     ),
                     5.verticalSpace,
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            AppText(
-                              text:
-                                  widget.product.salePrice?.toStringAsFixed(
-                                    1,
-                                  ) ??
-                                  '0',
-                              textSize: 12,
-                              fontWeight: FontWeight.w700,
-                              color: context.colorScheme.error,
-                            ),
-                            SizedBox(width: 4.w),
-                            AppText(
-                              text: context.localizations.egp,
-                              textSize: 11,
-                              fontWeight: FontWeight.w600,
-                              color: context.colorScheme.error,
-                            ),
-                          ],
-                        ),
-                        if (widget.product.oldPrice != null &&
-                            widget.product.oldPrice != 0) ...[
-                          10.horizontalSpace,
-                          Row(
-                            children: [
-                              AppText(
-                                text:
-                                    widget.product.oldPrice?.toStringAsFixed(
-                                      0,
-                                    ) ??
-                                    '0',
-                                textSize: 10,
-                                fontWeight: FontWeight.w700,
-                                color: context.colorScheme.shadow,
-                                textDecoration: TextDecoration.lineThrough,
-                              ),
-                              SizedBox(width: 2.w),
-                              AppText(
-                                text: context.localizations.egp,
-                                textSize: 10,
-                                fontWeight: FontWeight.w500,
-                                color: context.colorScheme.shadow,
-                                textDecoration: TextDecoration.lineThrough,
-                              ),
-                            ],
-                          ),
-                        ],
-                      ],
+                    ProductCatalogPrice(
+                      product: widget.product,
+                      color: context.colorScheme.error,
                     ),
                     5.verticalSpace,
                     Spacer(),
@@ -239,32 +201,38 @@ class _ProductItemWidgetState extends State<ProductItemWidget> {
                                       child: child,
                                     ),
                                 child: isInCart
-                                    ? QuantityDesign(
-                                        key: ValueKey(
-                                          'qty_${widget.product.id}',
-                                        ),
-                                        isCart: true,
-                                        isActive: (cartItem.qty ?? 0) > 0,
-                                        count: cartItem.qty?.toInt() ?? 1,
-                                        stock: cartItem.stock,
-                                        callback: (info) {
-                                          if (info['isIncrease'] == false &&
-                                              info['count'] == 0) {
+                                    ? FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: QuantityDesign(
+                                          key: ValueKey(
+                                            'qty_${widget.product.id}',
+                                          ),
+                                          isCart: true,
+                                          isActive: (cartItem.qty ?? 0) > 0,
+                                          count: cartItem.qty?.toInt() ?? 1,
+                                          stock: cartItem.stock,
+                                          callback: (info) {
+                                            if (info['isIncrease'] == false &&
+                                                info['count'] == 0) {
+                                              context
+                                                  .read<CartCubit>()
+                                                  .deleteItemFromCart(
+                                                    id: widget.product.id
+                                                        .toString(),
+                                                  );
+                                              return;
+                                            }
                                             context
                                                 .read<CartCubit>()
-                                                .deleteItemFromCart(
-                                                  id: widget.product.id
+                                                .setQuantity(
+                                                  productId: widget.product.id
                                                       .toString(),
+                                                  isIncrease:
+                                                      info['isIncrease']
+                                                          as bool,
                                                 );
-                                            return;
-                                          }
-                                          context.read<CartCubit>().setQuantity(
-                                            productId: widget.product.id
-                                                .toString(),
-                                            isIncrease:
-                                                info['isIncrease'] as bool,
-                                          );
-                                        },
+                                          },
+                                        ),
                                       )
                                     : GestureDetector(
                                         key: const ValueKey('add_to_cart'),

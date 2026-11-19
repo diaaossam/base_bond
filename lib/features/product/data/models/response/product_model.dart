@@ -1,5 +1,7 @@
 import 'package:bond/core/global_models/generic_model.dart';
 
+import 'product_promotion_model.dart';
+
 class ProductModel {
   ProductModel({
     this.id,
@@ -10,6 +12,8 @@ class ProductModel {
     this.brand,
     this.discountPercentage,
     this.salePrice,
+    this.promoPrice,
+    this.promotions = const [],
     this.division,
     this.weightKg,
     this.dimensions,
@@ -51,6 +55,13 @@ class ProductModel {
     brand = json['brand'] != null ? GenericModel.fromJson(json['brand']) : null;
     discountPercentage = json['discount_percentage'];
     salePrice = json['sale_price'];
+    promoPrice = json['promo_price'] as num?;
+    promotions = (json['promotions'] as List? ?? [])
+        .map(
+          (promotion) =>
+              ProductPromotionModel.fromJson(promotion as Map<String, dynamic>),
+        )
+        .toList();
     weightKg = json['weight_kg'];
     dimensions = json['dimensions'] != null
         ? Dimensions.fromJson(json['dimensions'])
@@ -88,6 +99,8 @@ class ProductModel {
   GenericModel? division;
   num? discountPercentage;
   num? salePrice;
+  num? promoPrice;
+  List<ProductPromotionModel> promotions = [];
   num? oldPrice;
   String? weightKg;
   Dimensions? dimensions;
@@ -103,7 +116,8 @@ class ProductModel {
   String? status;
   bool? isAddedToFavourite;
 
-  Map<String, dynamic> toJson() {
+  // Keep existing cart/order serialization unchanged until its integration phase.
+  Map<String, dynamic> toJson({bool includePromotions = false}) {
     final map = <String, dynamic>{};
     map['id'] = id;
     map['sku'] = sku;
@@ -126,6 +140,12 @@ class ProductModel {
     }
     map['discount_percentage'] = discountPercentage;
     map['sale_price'] = salePrice;
+    if (includePromotions) {
+      map['promo_price'] = promoPrice;
+      map['promotions'] = promotions
+          .map((promotion) => promotion.toJson())
+          .toList();
+    }
     map['old_price'] = oldPrice;
     map['weight_kg'] = weightKg;
     if (dimensions != null) {

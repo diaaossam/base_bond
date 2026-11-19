@@ -1,3 +1,5 @@
+import 'package:bond/core/utils/price_formatter.dart';
+import '../quote/quote_price_cart_design.dart';
 import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/core/extensions/app_localizations_extension.dart';
 import 'package:bond/core/extensions/color_extensions.dart';
@@ -8,23 +10,27 @@ import 'package:bond/widgets/main_widget/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../../../core/enum/deleivery_method.dart';
 
 class PriceCartDesign extends StatelessWidget {
   final MyAddress? myAddress;
   final DeliveryMethod deliveryMethod;
+  final bool quotePreviewEnabled;
 
-  const PriceCartDesign({super.key, this.myAddress, required this.deliveryMethod});
+  const PriceCartDesign({
+    super.key,
+    this.myAddress,
+    required this.deliveryMethod,
+    this.quotePreviewEnabled = false,
+  });
 
   @override
   Widget build(BuildContext context) {
+    if (quotePreviewEnabled) return const QuotePriceCartDesign();
     return BlocBuilder<CartCubit, BaseState<CartStateData>>(
       builder: (context, state) {
-
         final bloc = context.read<CartCubit>();
-        final formatter = NumberFormat.decimalPatternDigits();
         final colorScheme = context.colorScheme;
         return SliverToBoxAdapter(
           child: Container(
@@ -115,15 +121,17 @@ class PriceCartDesign extends StatelessWidget {
                         _PriceRow(
                           label: context.localizations.total,
                           value:
-                              "${formatter.format(bloc.amount.toInt())} ${context.localizations.iqd}",
+                              "${formatPrice(bloc.amount, useGrouping: true)} ${context.localizations.iqd}",
                         ),
 
-                        if (myAddress != null && deliveryMethod != DeliveryMethod.pharmacy_pickup ) ...[
+                        if (myAddress != null &&
+                            deliveryMethod !=
+                                DeliveryMethod.pharmacy_pickup) ...[
                           SizedBox(height: 12.h),
                           _PriceRow(
                             label: context.localizations.shippingCost,
                             value:
-                                "${formatter.format(myAddress?.city?.shippingPrice ?? 0)} ${context.localizations.iqd}",
+                                "${formatPrice(myAddress?.city?.shippingPrice, useGrouping: true)} ${context.localizations.iqd}",
                             icon: Icons.local_shipping_outlined,
                           ),
                         ],
@@ -133,7 +141,7 @@ class PriceCartDesign extends StatelessWidget {
                           _PriceRow(
                             label: context.localizations.discount,
                             value:
-                                "- ${formatter.format(bloc.couponDiscount.toInt())} ${context.localizations.iqd}",
+                                "- ${formatPrice(bloc.couponDiscount, useGrouping: true)} ${context.localizations.iqd}",
                             isDiscount: true,
                             icon: Icons.local_offer_outlined,
                           ),
@@ -144,19 +152,20 @@ class PriceCartDesign extends StatelessWidget {
                           _PriceRow(
                             label: context.localizations.discount,
                             value:
-                                "- ${formatter.format(bloc.pointDiscount.toInt())} ${context.localizations.iqd}",
+                                "- ${formatPrice(bloc.pointDiscount, useGrouping: true)} ${context.localizations.iqd}",
                             isDiscount: true,
                             icon: Icons.star_outline_rounded,
                           ),
                         ],
 
                         if (bloc.isFreeDeleivery &&
+                            deliveryMethod == DeliveryMethod.home_delivery &&
                             myAddress?.city?.shippingPrice != null) ...[
                           SizedBox(height: 12.h),
                           _PriceRow(
                             label: context.localizations.freeDeleivery,
                             value:
-                                "- ${formatter.format(myAddress?.city?.shippingPrice ?? 0)} ${context.localizations.iqd}",
+                                "- ${formatPrice(myAddress?.city?.shippingPrice, useGrouping: true)} ${context.localizations.iqd}",
                             isDiscount: true,
                             icon: Icons.celebration_outlined,
                           ),
@@ -192,7 +201,10 @@ class PriceCartDesign extends StatelessWidget {
                             isFreeDeleivery: bloc.isFreeDeleivery,
                             couponDiscount: bloc.couponDiscount,
                             pointDiscount: bloc.pointDiscount,
-                            deleivery:deliveryMethod != DeliveryMethod.pharmacy_pickup ? (myAddress?.city?.shippingPrice ?? 0) : 0,
+                            deleivery:
+                                deliveryMethod != DeliveryMethod.pharmacy_pickup
+                                ? (myAddress?.city?.shippingPrice ?? 0)
+                                : 0,
                           ),
                         ),
                       ],
@@ -215,15 +227,14 @@ class PriceCartDesign extends StatelessWidget {
     required num pointDiscount,
     required bool isFreeDeleivery,
   }) {
-    final formatter = NumberFormat.decimalPatternDigits();
     final total =
-        (amount + deleivery -
-                couponDiscount -
-                pointDiscount -
-                (isFreeDeleivery ? deleivery : 0))
-            .toStringAsFixed(2);
+        amount +
+        deleivery -
+        couponDiscount -
+        pointDiscount -
+        (isFreeDeleivery ? deleivery : 0);
 
-    return "${formatter.format(num.parse(total))} ${context.localizations.iqd}";
+    return "${formatPrice(total, useGrouping: true)} ${context.localizations.iqd}";
   }
 }
 

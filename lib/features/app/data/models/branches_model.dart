@@ -12,8 +12,8 @@ class BranchesModel {
     id = json['id'];
     title = json['title'];
     address = json['address'];
-    latitude = double.tryParse(json['lat']);
-    longitude = double.tryParse(json['lng']);
+    latitude = double.tryParse(json['lat']?.toString() ?? '');
+    longitude = double.tryParse(json['lng']?.toString() ?? '');
     status = json['status'];
   }
 
