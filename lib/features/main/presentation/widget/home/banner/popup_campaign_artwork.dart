@@ -2,119 +2,90 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-/// Contains the entire API artwork, including portrait images and baked-in copy.
 class PopupCampaignArtwork extends StatelessWidget {
   const PopupCampaignArtwork({
     super.key,
     required this.image,
-    required this.height,
+    required this.placeholderSize,
+    required this.title,
+    required this.description,
+    this.productsLabel,
   });
 
   final String image;
-  final double height;
+  final double placeholderSize;
+  final String title;
+  final String description;
+  final String? productsLabel;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final fallback = _BrandArtwork(color: scheme.secondary);
-    return Container(
-      height: height,
-      decoration: BoxDecoration(
+    final loading = SizedBox.square(
+      dimension: placeholderSize,
+      child: ColoredBox(color: scheme.surfaceContainer),
+    );
+    final fallback = SizedBox.square(
+      dimension: placeholderSize,
+      child: ColoredBox(
         color: scheme.surfaceContainer,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.3)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.16),
-            blurRadius: 24,
-            offset: const Offset(0, 12),
+        child: ExcludeSemantics(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(16, 50, 16, 16),
+            child: Column(
+              children: [
+                Image.asset('assets/images/logo.png', height: 38),
+                if (title.isNotEmpty)
+                  Text(title, style: Theme.of(context).textTheme.titleLarge),
+                if (description.isNotEmpty)
+                  Text(description, textAlign: TextAlign.center),
+                if (productsLabel case final label?)
+                  Text(
+                    label,
+                    style: TextStyle(color: scheme.primary),
+                    textAlign: TextAlign.center,
+                  ),
+              ],
+            ),
           ),
-        ],
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: image.isEmpty
-          ? fallback
-          : Uri.tryParse(image)?.path.toLowerCase().endsWith('.svg') == true
-          ? SvgPicture.network(
-              image,
-              fit: BoxFit.contain,
-              placeholderBuilder: (_) => fallback,
-              errorBuilder: (_, error, stackTrace) => fallback,
-              excludeFromSemantics: true,
-            )
-          : CachedNetworkImage(
-              imageUrl: image,
-              fit: BoxFit.contain,
-              width: double.infinity,
-              fadeInDuration: MediaQuery.disableAnimationsOf(context)
-                  ? Duration.zero
-                  : const Duration(milliseconds: 180),
-              placeholder: (_, url) => fallback,
-              errorWidget: (_, url, error) => fallback,
-            ),
-    );
-  }
-}
-
-class _BrandArtwork extends StatelessWidget {
-  const _BrandArtwork({required this.color});
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return ExcludeSemantics(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [scheme.primaryContainer, scheme.surfaceContainer],
-          ),
-        ),
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            PositionedDirectional(
-              end: -28,
-              top: -48,
-              child: _Orbit(size: 200, color: color.withValues(alpha: 0.25)),
-            ),
-            PositionedDirectional(
-              start: -42,
-              bottom: -70,
-              child: _Orbit(
-                size: 180,
-                color: scheme.primary.withValues(alpha: 0.08),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(28),
-              child: Image.asset(
-                'assets/images/logo.png',
-                width: 140,
-                fit: BoxFit.contain,
-              ),
-            ),
-          ],
         ),
       ),
     );
+
+    if (image.isEmpty) return fallback;
+    if (Uri.tryParse(image)?.path.toLowerCase().endsWith('.svg') == true) {
+      return FittedBox(
+        child: SvgPicture.network(
+          image,
+          placeholderBuilder: (_) => loading,
+          errorBuilder: (_, error, stackTrace) => fallback,
+          excludeFromSemantics: true,
+        ),
+      );
+    }
+
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    return FittedBox(
+      child: Image(
+        image: CachedNetworkImageProvider(image),
+        excludeFromSemantics: true,
+        frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
+          if (wasSynchronouslyLoaded || reduceMotion) {
+            return frame == null ? loading : child;
+          }
+          if (frame == null) return loading;
+
+          return TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: 1),
+            duration: const Duration(milliseconds: 160),
+            curve: Curves.easeOut,
+            builder: (context, opacity, child) =>
+                Opacity(opacity: opacity, child: child),
+            child: child,
+          );
+        },
+        errorBuilder: (_, error, stackTrace) => fallback,
+      ),
+    );
   }
-}
-
-class _Orbit extends StatelessWidget {
-  const _Orbit({required this.size, required this.color});
-  final double size;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: size,
-    height: size,
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      border: Border.all(color: color, width: 24),
-    ),
-  );
 }

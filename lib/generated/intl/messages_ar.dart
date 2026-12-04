@@ -491,6 +491,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "maxPrice": MessageLookupByLibrary.simpleMessage("أعلى سعر"),
     "minPrice": MessageLookupByLibrary.simpleMessage("أقل سعر"),
     "mode": MessageLookupByLibrary.simpleMessage("الوضع"),
+    "more": MessageLookupByLibrary.simpleMessage("المزيد"),
+    "more": MessageLookupByLibrary.simpleMessage("المزيد"),
     "myAddresses": MessageLookupByLibrary.simpleMessage("عناويني"),
     "myOrders": MessageLookupByLibrary.simpleMessage("طلباتي"),
     "myPoints": MessageLookupByLibrary.simpleMessage("نقاطي"),

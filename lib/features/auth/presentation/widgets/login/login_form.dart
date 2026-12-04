@@ -145,10 +145,10 @@ class LoginForm extends StatelessWidget {
                     child: const DontHaveAccountWidget(),
                   ),
                   SizedBox(height: 24.h),
-                  FadeInUp(
+             /*     FadeInUp(
                     delay: const Duration(milliseconds: 360),
                     child: const SocialButtonDesign(),
-                  ),
+                  ),*/
                 ],
               ),
             ),

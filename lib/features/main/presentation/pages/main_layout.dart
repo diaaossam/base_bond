@@ -13,6 +13,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../config/router/app_router.gr.dart';
 import '../../../../core/extensions/app_localizations_extension.dart';
 import '../../../../config/theme/color_scheme.dart';
+import '../widget/main_tab_app_bar.dart';
 
 @RoutePage()
 class MainLayoutScreen extends StatefulWidget {
@@ -48,6 +49,10 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     final routes = _buildRoutes(context);
     return AutoTabsScaffold(
       routes: routes,
+      appBarBuilder: (_, tabsRouter) =>
+          tabsRouter.current.name == HomeRoute.name
+          ? null
+          : const MainTabAppBar(),
       bottomNavigationBuilder: (context, tabsRouter) {
         if (!_initialIndexApplied) {
           _initialIndexApplied = true;

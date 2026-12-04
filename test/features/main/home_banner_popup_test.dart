@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -8,8 +9,9 @@ import 'package:bond/core/enum/language.dart';
 import 'package:bond/features/main/data/models/banners_model.dart';
 import 'package:bond/features/main/presentation/widget/home/banner/home_banner_popup_dialog.dart';
 import 'package:bond/features/main/presentation/widget/home/banner/popup_campaign_artwork.dart';
-import 'package:bond/features/main/presentation/widget/home/banner/popup_campaign_content.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:bond/generated/l10n.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -119,11 +121,6 @@ void main() {
     await tester.runAsync(() async {
       final context = tester.element(find.text('Open'));
       await precacheImage(const AssetImage('assets/images/logo.png'), context);
-      if (!context.mounted) return;
-      await precacheImage(
-        const AssetImage('assets/images/logo_white.png'),
-        context,
-      );
     });
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
@@ -136,7 +133,7 @@ void main() {
       const Size(568, 320),
     ]) {
       testWidgets(
-        'long campaign, $locale, $size, large text has accessible pinned controls',
+        'text fallback, $locale, $size, large text keeps close accessible',
         (tester) async {
           final ar = locale == 'ar';
           final description = ar
@@ -157,16 +154,13 @@ void main() {
             ),
           );
           expect(tester.takeException(), isNull);
-          final action = find.byType(PopupCampaignAction);
-          final bounds = tester.getRect(action);
+          final close = find.byType(IconButton);
+          final bounds = tester.getRect(close);
           expect(bounds.bottom, lessThanOrEqualTo(size.height - 34));
           expect(bounds.top, greaterThan(24));
+          expect(tester.getSize(close).shortestSide, greaterThanOrEqualTo(48));
           expect(
-            tester.getSize(find.byType(IconButton)).shortestSide,
-            greaterThanOrEqualTo(48),
-          );
-          expect(
-            Directionality.of(tester.element(action)),
+            Directionality.of(tester.element(close)),
             ar ? TextDirection.rtl : TextDirection.ltr,
           );
           await tester.drag(
@@ -174,18 +168,78 @@ void main() {
             const Offset(0, -500),
           );
           await tester.pumpAndSettle();
-          expect(tester.getRect(action), bounds);
+          expect(tester.getRect(close), bounds);
           expect(tester.takeException(), isNull);
         },
       );
     }
   }
 
-  testWidgets('CTA returns true and preserves product route arguments', (
+  BannersModel imageBanner({int width = 600, int height = 600}) {
+    final url = 'https://example.invalid/campaign.png';
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder);
+    final bounds = Rect.fromLTWH(0, 0, width.toDouble(), height.toDouble());
+    canvas.drawRect(bounds, Paint()..color = Colors.lightBlue.shade100);
+    canvas.drawCircle(bounds.center, 80, Paint()..color = Colors.indigo);
+    final picture = recorder.endRecording();
+    final provider = CachedNetworkImageProvider(url);
+    final cache = PaintingBinding.instance.imageCache;
+    cache.evict(provider);
+    cache.putIfAbsent(
+      provider,
+      () => OneFrameImageStreamCompleter(
+        SynchronousFuture(ImageInfo(image: picture.toImageSync(width, height))),
+      ),
+    );
+    picture.dispose();
+    addTearDown(() => cache.evict(provider));
+    return BannersModel(
+      imageUrl: url,
+      title: 'parkville',
+      description: 'discount 30%',
+      ids: [7, 12],
+    );
+  }
+
+  for (final locale in ['en', 'ar']) {
+    testWidgets('square artwork fills the dialog in $locale', (tester) async {
+      await show(tester, locale: locale, banner: imageBanner());
+
+      final artwork = tester.getRect(find.byType(PopupCampaignArtwork));
+      final image = tester.getRect(find.byType(RawImage));
+      final close = tester.getRect(find.byIcon(Icons.close_rounded));
+      expect(artwork, image);
+      expect(image.size, const Size.square(292.5));
+      expect(image.topCenter, const Offset(195, 48));
+      expect(close.center, Offset(image.right - 24, image.top + 24));
+      expect(find.text('parkville'), findsNothing);
+      expect(find.text('discount 30%'), findsNothing);
+      expect(find.text(S.current.products), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('portrait artwork keeps its aspect ratio in landscape', (
     tester,
   ) async {
-    await show(tester);
-    await tester.tap(find.byType(PopupCampaignAction));
+    await show(
+      tester,
+      size: const Size(568, 320),
+      banner: imageBanner(width: 600, height: 900),
+    );
+    final image = tester.getRect(find.byType(RawImage));
+    expect(image.height, closeTo(214, 0.01));
+    expect(image.width / image.height, closeTo(2 / 3, 0.001));
+    expect(image.top, closeTo(48, 0.01));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('tapping the artwork preserves product route arguments', (
+    tester,
+  ) async {
+    await show(tester, banner: imageBanner());
+    await tester.tap(find.byType(RawImage));
     await tester.pumpAndSettle();
     expect(result, isTrue);
     expect(destination!.initialParams.ids, [7, 12]);
@@ -221,8 +275,7 @@ void main() {
     (tester) async {
       await show(tester, banner: BannersModel(), reduceMotion: true);
       expect(find.byType(PopupCampaignArtwork), findsOneWidget);
-      expect(find.byType(PopupCampaignOffer), findsNothing);
-      expect(find.byType(PopupCampaignAction), findsNothing);
+      expect(find.text(S.current.products), findsNothing);
       expect(tester.takeException(), isNull);
       expect(
         ModalRoute.of(
@@ -236,15 +289,22 @@ void main() {
   testWidgets('failed API image retains the branded fallback and controls', (
     tester,
   ) async {
+    const url = 'https://example.invalid/missing.png';
+    final provider = CachedNetworkImageProvider(url);
+    final pendingImage = Completer<ImageInfo>();
+    final cache = PaintingBinding.instance.imageCache;
+    cache.putIfAbsent(
+      provider,
+      () => OneFrameImageStreamCompleter(pendingImage.future),
+    );
+    addTearDown(() => cache.evict(provider));
     await show(
       tester,
-      banner: BannersModel(
-        imageUrl: 'https://example.invalid/missing.png',
-        title: 'Brand',
-        ids: [1],
-      ),
+      banner: BannersModel(imageUrl: url, title: 'Brand', ids: [1]),
     );
-    expect(find.byType(PopupCampaignAction), findsOneWidget);
+    pendingImage.completeError(StateError('Artwork unavailable'));
+    await tester.pumpAndSettle();
+    expect(find.text(S.current.products), findsOneWidget);
     expect(
       find.byWidgetPredicate(
         (widget) =>
@@ -270,13 +330,7 @@ void main() {
 
   for (final locale in ['en', 'ar']) {
     testWidgets('campaign visual preview $locale', (tester) async {
-      await show(
-        tester,
-        locale: locale,
-        banner: locale == 'ar'
-            ? BannersModel(title: 'باركفيل', description: 'خصم ٣٠٪', ids: [7])
-            : null,
-      );
+      await show(tester, locale: locale, banner: imageBanner());
       if (const bool.fromEnvironment('POPUP_PREVIEW')) {
         final boundary =
             capture.currentContext!.findRenderObject()!

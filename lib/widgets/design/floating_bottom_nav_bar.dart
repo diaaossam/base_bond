@@ -89,6 +89,9 @@ class _NavItem extends StatelessWidget {
     final scheme = context.colorScheme;
     final activeColor = scheme.primary;
     final inactiveColor = scheme.onSurfaceVariant;
+    final iconColor = isActive ? activeColor : inactiveColor;
+    final iconAsset = item.iconAsset(isActive: isActive);
+    final iconKey = ValueKey('${item.name}_$isActive');
 
     Widget icon = AnimatedSwitcher(
       duration: const Duration(milliseconds: 220),
@@ -100,12 +103,14 @@ class _NavItem extends StatelessWidget {
           child: ScaleTransition(scale: animation, child: child),
         );
       },
-      child: AppImage.asset(
-        key: ValueKey('${item.name}_$isActive'),
-        isActive ? item.activeIcon : item.inActiveIcon,
-        size: 22.r,
-        color: isActive ? activeColor : inactiveColor,
-      ),
+      child: iconAsset == null
+          ? Icon(Icons.menu_rounded, key: iconKey, size: 22.r, color: iconColor)
+          : AppImage.asset(
+              iconAsset,
+              key: iconKey,
+              size: 22.r,
+              color: iconColor,
+            ),
     );
 
     if (badgeBuilder != null) {

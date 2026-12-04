@@ -1,5 +1,6 @@
 import 'package:bond/core/extensions/app_localizations_extension.dart';
 import 'package:bond/core/extensions/color_extensions.dart';
+import 'package:bond/features/product/presentation/widgets/product_details/product_brand_card.dart';
 import 'package:bond/features/product/presentation/widgets/product_details/product_description_section.dart';
 import 'package:bond/gen/assets.gen.dart';
 import 'package:bond/widgets/image_picker/app_image.dart';
@@ -15,6 +16,10 @@ class ProductHeaderSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final brand = product.brand;
+    final brandName = brand?.title?.trim() ?? '';
+    final brandLogo = product.brandLogoUrl?.trim() ?? '';
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -25,6 +30,14 @@ class ProductHeaderSection extends StatelessWidget {
           fontWeight: FontWeight.w700,
           maxLines: 2,
         ),
+        if (brandName.isNotEmpty || brandLogo.isNotEmpty) ...[
+          SizedBox(height: 12.h),
+          ProductBrandCard(
+            name: brandName,
+            logoUrl: brandLogo,
+            brandId: brand?.id,
+          ),
+        ],
 
         SizedBox(height: 12.h),
         if (product.averageRating != null || product.totalReviews != null)
@@ -92,7 +105,6 @@ class ProductHeaderSection extends StatelessWidget {
         SizedBox(height: 20.h),
 
         ProductDescriptionSection(product: product),
-
       ],
     );
   }
@@ -114,5 +126,3 @@ class ProductHeaderSection extends StatelessWidget {
     );
   }
 }
-
-

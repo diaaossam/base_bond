@@ -5,6 +5,7 @@ import 'package:bond/features/orders/data/models/request/cart_params.dart';
 import 'package:bond/features/orders/presentation/widgets/cart/common/cart_item_design.dart';
 import 'package:bond/features/orders/presentation/widgets/cart/payment/price_cart_design.dart';
 import 'dart:async';
+import 'dart:ui' as ui;
 
 import 'package:bond/core/services/network/error/failures.dart';
 import 'package:bond/core/utils/api_config.dart';
@@ -23,10 +24,13 @@ import 'package:bond/features/product/presentation/widgets/common/product_catalo
 import 'package:bond/features/product/presentation/widgets/product/product_item_widget.dart';
 import 'package:bond/features/product/presentation/widgets/product/product_item_horizontal_widget.dart';
 import 'package:bond/features/product/presentation/widgets/product/product_list_item_widget.dart';
+import 'package:bond/features/product/presentation/widgets/product_details/product_brand_card.dart';
 import 'package:bond/features/product/presentation/widgets/product_details/product_details_body.dart';
 import 'package:bond/features/product/presentation/widgets/product_details/product_price_section.dart';
 import 'package:bond/generated/l10n.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dartz/dartz.dart' hide State;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -569,4 +573,67 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('details show the refreshed brand and its logo once', (
+    tester,
+  ) async {
+    const logoUrl = 'https://example.test/brand.png';
+    final provider = CachedNetworkImageProvider(logoUrl);
+    final cache = PaintingBinding.instance.imageCache;
+    final recorder = ui.PictureRecorder();
+    Canvas(recorder).drawColor(Colors.indigo, BlendMode.src);
+    final picture = recorder.endRecording();
+    cache.putIfAbsent(
+      provider,
+      () => OneFrameImageStreamCompleter(
+        SynchronousFuture(ImageInfo(image: picture.toImageSync(40, 20))),
+      ),
+    );
+    picture.dispose();
+    addTearDown(() => cache.evict(provider));
+
+    final seed = product()
+      ..brand = const GenericModel(id: 7, title: 'Original brand');
+    final pending = details.getProductDetails(id: 1, productModel: seed);
+    await pump(tester, ProductDetailsBody(productModel: seed));
+    expect(find.text('Original brand'), findsOneWidget);
+    expect(find.byIcon(Icons.storefront_outlined), findsOneWidget);
+
+    final refreshed = ProductModel.fromJson(
+      json: {
+        ...seed.toJson(),
+        'brand': {'id': 7, 'name': 'Updated brand', 'image': logoUrl},
+      },
+      isRemote: true,
+    );
+    repository.responses.single.complete(Right(refreshed));
+    await pending;
+    await tester.pumpAndSettle();
+
+    final card = find.byType(ProductBrandCard);
+    expect(card, findsOneWidget);
+    expect(find.text('Original brand'), findsNothing);
+    expect(find.text('Updated brand'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: card,
+        matching: find.byWidgetPredicate(
+          (widget) => widget is RawImage && widget.image != null,
+        ),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      tester.getRect(card).top,
+      greaterThan(tester.getRect(find.text('Product')).top),
+    );
+    expect(
+      ProductModel.fromJson(
+        json: refreshed.toJson(),
+        isRemote: false,
+      ).brandLogoUrl,
+      logoUrl,
+    );
+    expect(tester.takeException(), isNull);
+  });
 }

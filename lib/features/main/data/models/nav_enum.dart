@@ -6,29 +6,22 @@ enum UserNavItem {
   favourite,
   orders,
   cart,
-  settings;
+  more;
 
   String get title => switch (this) {
     UserNavItem.home => S.current.home,
     UserNavItem.favourite => S.current.favorites,
     UserNavItem.orders => S.current.orders,
     UserNavItem.cart => S.current.cart,
-    UserNavItem.settings => S.current.settings,
+    UserNavItem.more => S.current.more,
   };
 
-  String get activeIcon => switch (this) {
-    UserNavItem.home => Assets.icons.homeActive,
+  String? iconAsset({required bool isActive}) => switch (this) {
+    UserNavItem.home =>
+      isActive ? Assets.icons.homeActive : Assets.icons.homeInactive,
     UserNavItem.favourite => Assets.icons.heart2,
     UserNavItem.orders => Assets.icons.myOrders,
     UserNavItem.cart => Assets.icons.shoppingCart,
-    UserNavItem.settings => Assets.icons.settings,
-  };
-
-  String get inActiveIcon => switch (this) {
-    UserNavItem.home => Assets.icons.homeInactive,
-    UserNavItem.favourite => Assets.icons.heart2,
-    UserNavItem.orders => Assets.icons.myOrders,
-    UserNavItem.cart => Assets.icons.shoppingCart,
-    UserNavItem.settings => Assets.icons.settings,
+    UserNavItem.more => null,
   };
 }

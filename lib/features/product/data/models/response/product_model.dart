@@ -10,6 +10,7 @@ class ProductModel {
     this.description,
     this.category,
     this.brand,
+    this.brandLogoUrl,
     this.discountPercentage,
     this.salePrice,
     this.promoPrice,
@@ -52,7 +53,20 @@ class ProductModel {
     activeSubstance = json['active_substance'] != null
         ? GenericModel.fromJson(json['active_substance'])
         : null;
-    brand = json['brand'] != null ? GenericModel.fromJson(json['brand']) : null;
+    if (json['brand'] case final Map<String, dynamic> brandData) {
+      brand = GenericModel.fromJson(brandData);
+      brandLogoUrl =
+          [
+                brandData['logo_url'],
+                brandData['image_url'],
+                brandData['logo'],
+                brandData['image'],
+              ]
+              .whereType<String>()
+              .map((url) => url.trim())
+              .where((url) => url.isNotEmpty)
+              .firstOrNull;
+    }
     discountPercentage = json['discount_percentage'];
     salePrice = json['sale_price'];
     promoPrice = json['promo_price'] as num?;
@@ -94,6 +108,7 @@ class ProductModel {
   String? description;
   GenericModel? category;
   GenericModel? brand;
+  String? brandLogoUrl;
   GenericModel? activeSubstance;
   GenericModel? subCategory;
   GenericModel? division;
@@ -129,8 +144,11 @@ class ProductModel {
     if (division != null) {
       map['division_category'] = division?.toMap();
     }
-    if (brand != null) {
-      map['brand'] = brand?.toMap();
+    if (brand case final productBrand?) {
+      map['brand'] = {
+        ...productBrand.toMap(),
+        if (brandLogoUrl != null) 'logo_url': brandLogoUrl,
+      };
     }
     if (subCategory != null) {
       map['sub_category'] = subCategory?.toMap();

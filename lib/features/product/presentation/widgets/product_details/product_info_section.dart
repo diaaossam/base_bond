@@ -123,23 +123,6 @@ class ProductInfoSection extends StatelessWidget {
                 SizedBox(height: 20.h),
               ],
 
-              if (product.brand != null) ...[
-                SizedBox(height: 12.h),
-                InkWell(
-                  onTap: () {
-                    context.router.push(AllProductsRoute(
-                        title: product.brand?.title ?? "",
-                        initialParams: ProductParams(brandId: product.brand?.id)));
-
-                  },
-                  child: _buildInfoRow(
-                    context,
-                    context.localizations.brand,
-                    product.brand!.title ?? '',
-                    Icons.branding_watermark_outlined,
-                  ),
-                ),
-              ],
               if (product.weightKg != null) ...[
                 _buildInfoRow(
                   context,

@@ -522,6 +522,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "maxPrice": MessageLookupByLibrary.simpleMessage("Max Price"),
     "minPrice": MessageLookupByLibrary.simpleMessage("Min Price"),
     "mode": MessageLookupByLibrary.simpleMessage("Mode"),
+    "more": MessageLookupByLibrary.simpleMessage("More"),
+    "more": MessageLookupByLibrary.simpleMessage("More"),
     "myAddresses": MessageLookupByLibrary.simpleMessage("My Addresses"),
     "myOrders": MessageLookupByLibrary.simpleMessage("My Orders"),
     "myPoints": MessageLookupByLibrary.simpleMessage("My Points"),
