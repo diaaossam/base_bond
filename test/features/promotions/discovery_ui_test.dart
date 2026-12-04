@@ -25,9 +25,9 @@ import 'package:bond/features/product/data/repositories/product_repository_impl.
 import 'package:bond/features/product/presentation/cubit/wishlist/wishlist_cubit.dart';
 import 'package:bond/features/product/presentation/widgets/common/product_catalog_price.dart';
 import 'package:bond/features/product/presentation/widgets/product/product_item_widget.dart';
-import 'package:bond/features/product/presentation/widgets/product/product_shimmer.dart';
 import 'package:bond/features/promotions/presentation/cubit/discovery_details_cubit.dart';
 import 'package:bond/features/promotions/data/models/response/promotion_model.dart';
+import 'package:bond/features/promotions/data/models/response/bundle_model.dart';
 import 'package:bond/features/promotions/presentation/cubit/discovery_list_cubit.dart';
 import 'package:bond/features/promotions/presentation/pages/all_offers_screen.dart';
 import 'package:bond/features/promotions/presentation/pages/all_bundles_screen.dart';
@@ -35,6 +35,7 @@ import 'package:bond/features/promotions/presentation/pages/promotion_details_sc
 import 'package:bond/features/promotions/presentation/pages/bundle_details_screen.dart';
 import 'package:bond/features/promotions/presentation/promotion_navigation.dart';
 import 'package:bond/features/promotions/presentation/widgets/bundle_purchase_controls.dart';
+import 'package:bond/features/promotions/presentation/widgets/discovery_widgets.dart';
 import 'package:bond/features/promotions/presentation/widgets/home_offers_entries.dart';
 import 'package:bond/generated/l10n.dart';
 import 'package:bond/widgets/main_widget/custom_button.dart';
@@ -278,14 +279,17 @@ void main() {
             language: language,
             dark: dark,
           );
-          expect(find.text('Buy 2 get 1'), findsOneWidget);
+          expect(
+            find.text(List.filled(10, 'عرض Offer').join(' ')),
+            findsOneWidget,
+          );
           expect(repository.offerCalls, hasLength(1));
           expect(tester.takeException(), isNull);
           if (language == 'en' && !dark) await screenshot(tester, 'offers');
           router!.push(const AllBundlesRoute());
           await drain(tester);
-          expect(find.text('75.25 ${S.current.egp}'), findsOneWidget);
-          expect(find.text('100 ${S.current.egp}'), findsOneWidget);
+          expect(find.textContaining('75.25 ${S.current.egp}'), findsOneWidget);
+          expect(find.textContaining('100 ${S.current.egp}'), findsOneWidget);
           expect(find.textContaining('24.75'), findsOneWidget);
           expect(tester.takeException(), isNull);
         },
@@ -299,20 +303,27 @@ void main() {
         Completer<Either<Failure, PaginatedResponse<PromotionModel>>>();
     repository.offers = (_) => pending.future;
     await pump(tester, const AllOffersScreen());
-    expect(find.byType(ProductShimmer), findsOneWidget);
+    expect(find.byType(DiscoverySkeleton), findsOneWidget);
     pending.complete(
       const Left(ServerFailure(error: 'Raw server exception', code: 400)),
     );
     await drain(tester);
-    expect(find.text(S.current.discoveryLoadFailed), findsOneWidget);
+    expect(find.text(S.current.offerListFailure), findsOneWidget);
     expect(find.text('Raw server exception'), findsNothing);
     repository.offers = (_) async =>
         Right(PaginatedResponse(data: [offer()], pageNumber: 0, totalPages: 1));
-    await tester.tap(find.text(S.current.quoteRetry));
+    await tester.tap(find.text(S.current.discoveryTryAgain));
     await drain(tester);
     await tester.tap(find.text(S.current.offerDirectDiscount));
     await drain(tester);
-    expect(repository.offerCalls.last.type, 'direct_discount');
+    expect(
+      find.text(S.current.offerFilteredTitle(S.current.offerDirectDiscount)),
+      findsOneWidget,
+    );
+    await tester.tap(find.text(S.current.offerClearFilter).first);
+    await drain(tester);
+    expect(find.text('Backend offer عرض خاص'), findsOneWidget);
+    expect(repository.offerCalls.last.type, isNull);
     final count = repository.offerCalls.length;
     await tester.pump();
     expect(repository.offerCalls, hasLength(count));
@@ -324,7 +335,7 @@ void main() {
         PaginatedResponse(data: [], pageNumber: 0, totalPages: 1),
       );
       await pump(tester, const AllBundlesScreen());
-      expect(find.text(S.current.discoveryEmpty), findsOneWidget);
+      expect(find.text(S.current.bundleNoneTitle), findsOneWidget);
       router!.push(const AllOffersRoute());
       repository.offers = (_) async => Right(
         PaginatedResponse(data: [offer()], pageNumber: 0, totalPages: 3),
@@ -343,6 +354,50 @@ void main() {
       expect(repository.offerCalls, hasLength(1));
     },
   );
+  uiTest('sorting bundles keeps cart actions separate from details', (
+    tester,
+  ) async {
+    final discoveryBundles = [
+      bundleFixture(id: 8)..title = 'Skincare kit',
+      bundleFixture(id: 9)
+        ..title = 'Travel kit'
+        ..price = 45
+        ..savingsPercentage = 10
+        ..startsAt = DateTime(2026, 11, 1),
+    ];
+    repository.bundles = (_) async => Right(
+      PaginatedResponse<BundleModel>(
+        data: discoveryBundles,
+        pageNumber: 0,
+        totalPages: 1,
+      ),
+    );
+    await pump(tester, const AllBundlesScreen());
+    expect(
+      tester.getTopLeft(find.text('Skincare kit')).dy,
+      lessThan(tester.getTopLeft(find.text('Travel kit')).dy),
+    );
+
+    await tester.tap(find.byTooltip(S.current.bundleSortLabel));
+    await drain(tester);
+    await tester.tap(find.text(S.current.bundleSortPrice));
+    await drain(tester);
+    expect(
+      tester.getTopLeft(find.text('Travel kit')).dy,
+      lessThan(tester.getTopLeft(find.text('Skincare kit')).dy),
+    );
+
+    await tester.tap(find.text(S.current.bundleAddToCart).first);
+    await drain(tester);
+    expect(cart.bundleCartList.single.promotionId, 9);
+    expect(repository.bundleDetailCalls, isEmpty);
+
+    await tester.tap(find.text('Travel kit'));
+    await drain(tester);
+    expect(repository.bundleDetailCalls, [9]);
+    expect(find.text(S.current.bundleComponents), findsOneWidget);
+  });
+
   for (final missing in [true, false]) {
     uiTest(
       'expired or missing promotion handles ${missing ? '404' : 'null data'} gracefully',

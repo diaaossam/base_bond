@@ -172,8 +172,8 @@ class DiscoveryEmpty extends StatelessWidget {
               ),
             ],
             const SizedBox(height: 16),
-            SizedBox(
-              width: 224,
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 224, minHeight: 48),
               child: CustomButton(
                 text: action,
                 press: onAction,
@@ -282,52 +282,52 @@ class DiscoverySkeleton extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
       ),
     );
+    final tile = bundles
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 4,
+            children: [
+              bar(124, 44),
+              bar(144, 19),
+              bar(72, 14),
+              bar(164, 20),
+              const SizedBox(height: 4),
+              bar(double.infinity, 48),
+            ],
+          )
+        : Row(
+            children: [
+              bar(80, 80),
+              const SizedBox(width: 12),
+              Flexible(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 4,
+                  children: [
+                    bar(64, 14),
+                    bar(144, 16),
+                    bar(80, 20),
+                    bar(96, 12),
+                  ],
+                ),
+              ),
+            ],
+          );
     return ExcludeSemantics(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Shimmer.fromColors(
-          enabled: !MediaQuery.disableAnimationsOf(context),
-          baseColor: colors.surfaceContainerHighest,
-          highlightColor: colors.surfaceContainer,
-          child: Column(
-            children: List.generate(
-              4,
-              (_) => Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: DiscoveryTile(
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: bundles
-                        ? Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            spacing: 8,
-                            children: [
-                              bar(124, 44),
-                              bar(144, 16),
-                              bar(72, 12),
-                              bar(164, 18),
-                              bar(double.infinity, 48),
-                            ],
-                          )
-                        : Row(
-                            children: [
-                              bar(80, 80),
-                              const SizedBox(width: 12),
-                              Flexible(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  spacing: 4,
-                                  children: [
-                                    bar(64, 14),
-                                    bar(144, 16),
-                                    bar(80, 20),
-                                    bar(96, 12),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                  ),
+        child: Column(
+          spacing: 8,
+          children: List.generate(
+            4,
+            (_) => DiscoveryTile(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Shimmer.fromColors(
+                  enabled: !MediaQuery.disableAnimationsOf(context),
+                  baseColor: colors.surfaceContainerHighest,
+                  highlightColor: colors.surfaceContainer,
+                  child: tile,
                 ),
               ),
             ),
@@ -422,7 +422,7 @@ class BundlePrices extends StatelessWidget {
         if (price != null)
           AppText(
             text: discoveryMoney(context, price),
-            textSize: 17,
+            textSize: 12,
             fontWeight: FontWeight.w800,
             color: colors.primary,
           ),
@@ -524,7 +524,7 @@ class BundleCard extends StatelessWidget {
                           text: bundle.title?.trim().isNotEmpty == true
                               ? bundle.title!
                               : context.localizations.bundle,
-                          textSize: 16,
+                          textSize: 14,
                           maxLines: 1,
                           fontWeight: FontWeight.w700,
                         ),

@@ -60,13 +60,13 @@ main{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;paddin
 .pill,.value{display:inline-block;max-width:100%;border-radius:8px;background:var(--tint);color:var(--tone);font-size:11px;font-weight:800;padding:2px 7px;line-height:1.2}
 .value{background:var(--tone);color:white;padding:4px 8px;font-size:17px;line-height:1.15}
 .title,.helper{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.title{font-size:16px;line-height:1.25;font-weight:750;letter-spacing:-.015em}
+.title{font-size:14px;line-height:1.25;font-weight:750;letter-spacing:-.015em}
 .helper{font-size:12px;color:var(--muted)}
 .secondary{font-size:13px;text-align:start;width:auto;max-width:100%}
 .ending{color:var(--amber);font-weight:700}
 .chevron{color:#655578;width:16px;height:16px}
 .expired{--tint:#efedf1;--tone:#47444d}
-.expired .thumb,.expired .value{opacity:.55;filter:grayscale(1)}
+.expired .thumb{opacity:.55;filter:grayscale(1)}
 .expired .title,.expired .helper{color:#5c5764}
 .status-tag{background:#efedf1;color:#47444d}
 .bundle{overflow:hidden}
@@ -76,11 +76,11 @@ main{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;paddin
 .thumbs{display:flex;align-items:center;padding-inline-start:0}
 .mini{width:44px;height:44px;display:grid;place-items:center;border:2px solid white;border-radius:12px;background:var(--tile,#f3eeff);color:#4e3975;position:relative}
 .mini+.mini{margin-inline-start:-8px}
-.mini .icon{width:23px;height:23px}
+.mini .pack{width:36px;height:36px}
 .mini.more{width:36px;background:#f0ebf9;font-size:12px;font-weight:800}
 .price-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .price-row del{color:var(--muted);font-size:12px}
-.price-row strong{font-size:17px}
+.price-row strong{font-size:12px}
 .save{background:var(--green);color:var(--green-ink);border-radius:8px;padding:3px 7px;font-size:11px;font-weight:800}
 .bundle-action{padding:4px 12px 12px}
 .primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:8px 14px;border:0;border-radius:12px;background:var(--purple);color:white;font-weight:750}
@@ -96,7 +96,7 @@ main{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;paddin
 .skeleton.bundle-body{min-height:115px}
 .skeleton-shape{border-radius:8px;background:linear-gradient(105deg,#ece8f1 30%,#faf7fc 49%,#ece8f1 68%);background-size:250% 100%;animation:shimmer 1.7s linear infinite}
 @keyframes shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
-.sheet{position:absolute;inset:auto 0 0;margin:0;width:100%;max-width:none;max-height:88%;border:0;padding:0;border-radius:24px 24px 0 0;color:var(--ink);background:white;box-shadow:0 -12px 40px #271b4033;overscroll-behavior:contain}
+.sheet{position:fixed;inset:auto 0 var(--sheet-bottom,0px);margin:0 auto;width:min(100%,390px);max-width:none;max-height:var(--sheet-height,88dvh);border:0;padding:0;border-radius:24px 24px 0 0;color:var(--ink);background:white;box-shadow:0 -12px 40px #271b4033;overscroll-behavior:contain}
 .sheet::backdrop{background:#24163280}
 .sheet-inner{padding:16px;display:grid;gap:16px}
 .sheet-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--purple)}
@@ -105,7 +105,7 @@ main{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;paddin
 .sheet-hero p{margin-top:8px;color:var(--muted)}
 .section{display:grid;gap:8px}
 .section h3{font-size:15px;color:var(--purple)}
-.section p,.section li{color:var(--muted);font-size:13px}
+.section p,.section li{color:var(--muted);font-size:13px}.section .ending{color:var(--amber)}
 .section ul{margin:0;padding-inline-start:20px}
 .product{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:12px}
 .product strong{flex:1}
@@ -145,7 +145,7 @@ body.clean .notes{display:none}
 <details class="notes" id="notes">
   <summary>Design tokens and UX notes</summary>
   <p><strong>Color</strong> · Canvas #F6F7FA, surface #FFFFFF, primary #331963, selected #E8F5D3, ink #211A2D, muted #554E64, ending soon #854407. Type pairs follow the purple, teal, coral and pink palette.</p>
-  <p><strong>Type and sizing</strong> · System UI with Arabic fallback, 20–21px headings, 16px card titles, 17px value badges, 13–14px body and 11–12px metadata. 8px spacing grid, 12px thumbnails and buttons, 16px cards, 44px chips and 48px actions.</p>
+  <p><strong>Type and sizing</strong> · System UI with Arabic fallback, 20–21px headings, 14px card titles, 12px bundle prices, 17px offer value badges, 13–14px body and 11–12px metadata. 8px spacing grid, 12px thumbnails and buttons, 16px cards, 44px chips and 48px actions.</p>
   <p><strong>UX</strong> · Two rows keep offer types in view. The discount leads the card and the helper explains timing or eligibility. Bundle browsing has one sort control and a separate purchase action. Screenshot mode hides the preview controls. Tap the screen heading or press Escape to restore them.</p>
 </details>
 <script>
@@ -174,9 +174,9 @@ const dictionary = {
   noOffers:'No offers right now', noOffersText:'New deals are added regularly. Check back soon.', noFilter:t=>`No ${t} offers`, noFilterText:'Try another type or see all offers.', noBundles:'No bundles yet', noBundlesText:"Bundle deals will show up here when they're available.", browse:'Browse products', refresh:'Refresh', retry:'Try again', failedTitle:'Connection problem', failed:"Couldn't load offers. Check your connection and try again.", bundleFailed:"Couldn't load bundles. Check your connection and try again.", expired:'Expired', ending:'Ends in 3 days', until:d=>`Until ${d}`, minimum:p=>`Min. spend ${p}`, expiry:'Expiry', terms:'Terms and conditions', products:'Included products', shop:'Shop now', noCart:'Your cart is empty', remove:'Remove', total:'Subtotal', qty:'Quantity', buyFallback:'Buy 1, get 1 free', directFallback:'Save 20% on Parkville', spendFallback:'Spend 500 EGP', rewardsFallback:'Earn double points', couponFallback:'Save 15% on body care', noDescription:'See the terms and included products below.'
  },
  ar:{
-  preview:'المعاينة', state:'حالة المعاينة', clean:'لقطة شاشة', restore:'إظهار أدوات المعاينة', offers:'العروض', bundles:'الباقات', catalog:'المنتجات', cart:'السلة', back:'رجوع', close:'إغلاق', all:'كل العروض', buy:'اشترِ واحصل', direct:'خصم مباشر', spend:'أنفق واحصل', rewards:'المكافآت', clear:'إلغاء الفلتر', active:n=>n===1?'عرض نشط واحد':n===2?'عرضان نشطان':`${number(n)} عروض نشطة`, bundleCount:n=>n===1?'باقة واحدة':n===2?'باقتان':`${number(n)} باقات`, items:n=>`${n} منتجات`,
+  preview:'المعاينة', state:'حالة المعاينة', clean:'لقطة شاشة', restore:'إظهار أدوات المعاينة', offers:'العروض', bundles:'الباقات', catalog:'المنتجات', cart:'السلة', back:'رجوع', close:'إغلاق', all:'كل العروض', buy:'اشترِ واحصل', direct:'خصم مباشر', spend:'أنفق واحصل', rewards:'المكافآت', clear:'إلغاء الفلتر', active:n=>n===1?'عرض نشط واحد':n===2?'عرضان نشطان':`${number(n)} عروض نشطة`, bundleCount:n=>n===1?'باقة واحدة':n===2?'باقتان':`${number(n)} باقات`, items:n=>n===1?'منتج واحد':n===2?'منتجان':`${number(n)} منتجات`,
   biggest:'أكبر توفير', newest:'الأحدث', lowest:'أقل سعر', sort:'ترتيب الباقات', save:n=>`وفّر ${n}٪`, add:'أضف الباقة إلى السلة', added:'تمت إضافة الباقة إلى السلة', default:'افتراضي', loading:'جارٍ التحميل', error:'خطأ', empty:'لا توجد عروض', filtered:'لا نتائج للفلتر', incomplete:'بيانات ناقصة', bundleEmpty:'لا توجد باقات',
-  noOffers:'لا توجد عروض حاليًا', noOffersText:'نضيف عروضًا جديدة باستمرار. تحقق مرة أخرى قريبًا.', noFilter:t=>`لا توجد عروض من نوع «${t}»`, noFilterText:'جرّب نوعًا آخر أو استعرض كل العروض.', noBundles:'لا توجد باقات حاليًا', noBundlesText:'ستظهر عروض الباقات هنا عند توفرها.', browse:'تصفّح المنتجات', refresh:'تحديث', retry:'حاول مرة أخرى', failedTitle:'مشكلة في الاتصال', failed:'تعذّر تحميل العروض. تحقق من اتصالك وحاول مرة أخرى.', bundleFailed:'تعذّر تحميل الباقات. تحقق من اتصالك وحاول مرة أخرى.', expired:'منتهي', ending:'ينتهي خلال 3 أيام', until:d=>`حتى ${d}`, minimum:p=>`الحد الأدنى للشراء ${p}`, expiry:'انتهاء العرض', terms:'الشروط والأحكام', products:'المنتجات المشمولة', shop:'تسوّق الآن', noCart:'سلتك فارغة', remove:'إزالة', total:'المجموع الفرعي', qty:'الكمية', buyFallback:'اشترِ 1 واحصل على 1 مجانًا', directFallback:'وفّر 20٪ على باركفيل', spendFallback:'أنفق 500 ج.م.', rewardsFallback:'اكسب ضعف النقاط', couponFallback:'وفّر 15٪ على العناية بالجسم', noDescription:'اطّلع على الشروط والمنتجات المشمولة أدناه.'
+  noOffers:'لا توجد عروض حاليًا', noOffersText:'نضيف عروضًا جديدة باستمرار. تحقق مرة أخرى قريبًا.', noFilter:t=>`لا توجد عروض من نوع «${t}»`, noFilterText:'جرّب نوعًا آخر أو استعرض كل العروض.', noBundles:'لا توجد باقات حاليًا', noBundlesText:'ستظهر عروض الباقات هنا عند توفرها.', browse:'تصفّح المنتجات', refresh:'تحديث', retry:'حاول مرة أخرى', failedTitle:'مشكلة في الاتصال', failed:'تعذّر تحميل العروض. تحقق من اتصالك وحاول مرة أخرى.', bundleFailed:'تعذّر تحميل الباقات. تحقق من اتصالك وحاول مرة أخرى.', expired:'منتهي', ending:'ينتهي خلال ٣ أيام', until:d=>`حتى ${d}`, minimum:p=>`الحد الأدنى للشراء ${p}`, expiry:'انتهاء العرض', terms:'الشروط والأحكام', products:'المنتجات المشمولة', shop:'تسوّق الآن', noCart:'سلتك فارغة', remove:'إزالة', total:'المجموع الفرعي', qty:'الكمية', buyFallback:'اشترِ 1 واحصل على 1 مجانًا', directFallback:'وفّر 20٪ على باركفيل', spendFallback:'أنفق 500 ج.م.', rewardsFallback:'اكسب ضعف النقاط', couponFallback:'وفّر 15٪ على العناية بالجسم', noDescription:'اطّلع على الشروط والمنتجات المشمولة أدناه.'
  }
 };
 const products = [
@@ -197,7 +197,7 @@ const offers = [
  {type:'direct',name:['Body care weekend','عروض العناية بالجسم'],fallback:'couponFallback',value:['15% off','خصم 15٪'],date:[11,15],expired:true,items:[4,7],copy:['A weekend discount on body care essentials.','خصم نهاية الأسبوع على أساسيات العناية بالجسم.'],terms:['This promotion ended on its listed expiry date.','انتهى العرض في التاريخ الموضح.']}
 ];
 const bundles = [
- {id:1,name:['Daily skincare essentials','أساسيات العناية اليومية بالبشرة'],old:1075,price:806,saving:25,newest:4,items:[0,1,2,3,5]},
+ {id:1,name:['Daily skincare essentials','أساسيات العناية اليومية بالبشرة'],old:1075,price:806.25,saving:25,newest:4,items:[0,1,2,3,5]},
  {id:2,name:['Parkville sun & cleanse duo','ثنائي باركفيل للتنظيف والحماية'],old:500,price:350,saving:30,newest:3,items:[0,1]},
  {id:3,name:['Shower & body routine','روتين الاستحمام والعناية بالجسم'],old:535,price:428,saving:20,newest:6,items:[4,6,7]},
  {id:4,name:['Hydration essentials','أساسيات الترطيب'],old:330,price:297,saving:10,newest:1,items:[3,2]},
@@ -219,11 +219,23 @@ const local=pair=>pair[lang==='ar'?1:0];
 const number=n=>new Intl.NumberFormat(lang==='ar'?'ar-EG':'en-EG').format(n);
 const money=n=>`${number(n)} ${lang==='ar'?'ج.م.':'EGP'}`;
 const dateText=([m,d])=>new Intl.DateTimeFormat(lang==='ar'?'ar-EG':'en-US',{month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(2026,m-1,d)));
+const rtlDigits=s=>lang==='ar'?s.replace(/[0-9]+/g,n=>number(Number(n))):s;
 const attr=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 const btn=(label,action,cls='primary')=>`<button type="button" class="${cls}" data-action="${action}">${label}</button>`;
 const iconBtn=(label,action,shape,badge='')=>`<button type="button" class="icon-btn" aria-label="${attr(label)}" data-action="${action}">${icon(shape,shape==='next'||shape==='back'?'mirror':'')}${badge}</button>`;
 const isBusy=()=>preview==='loading'||preview==='error';
-const names=(offer)=>preview==='incomplete'?t(offer.fallback):local(offer.name);
+function offerCopy(offer){
+  const incomplete=preview==='incomplete';
+  const rawTitle=incomplete ? (offer.type==='buy'?'New':'') : local(offer.name);
+  const rawDescription=incomplete ? (offer.type==='buy'?'New':'') : local(offer.copy);
+  const title=rawTitle.trim();
+  const description=rawDescription.trim();
+  const duplicate=title.toLocaleLowerCase()===description.toLocaleLowerCase();
+  return {
+    title:!title||!description||duplicate?t(offer.fallback):title,
+    description:duplicate?'':description
+  };
+}
 const thumb=type=>`<span class="thumb ${type}">${icon(type)}</span>`;
 const unitCount=()=>Array.from(cart.values()).reduce((sum,n)=>sum+n,0);
 
@@ -252,8 +264,8 @@ function offerCard(o){
     ${thumb(o.type)}
     <span class="offer-copy">
       <span class="pill${o.expired?' status-tag':''}">${t(o.expired?'expired':o.type)}</span>
-      <span class="title" dir="auto">${names(o)}</span>
-      <span class="value"><bdi>${local(o.value)}</bdi></span>
+      <span class="title" dir="auto">${rtlDigits(offerCopy(o).title)}</span>
+      <span class="value"><bdi>${rtlDigits(local(o.value))}</bdi></span>
       <span class="helper${o.soon?' ending':''}">${helper}</span>
       ${secondary?`<span class="helper secondary" lang="${lang==='en'?'ar':'en'}" dir="${lang==='en'?'rtl':'ltr'}">${local(o.secondary)}</span>`:''}
     </span>${icon('next','chevron mirror')}
@@ -281,12 +293,21 @@ function offerList(){
     <div class="list-meta"><span aria-live="polite">${isBusy()?'':t('active',active)}</span>${filter==='all'?'':btn(t('clear'),'clear','text-btn')}</div>
     ${preview==='loading'?skeleton():preview==='error'?empty('error'):matching.length?`<div class="list">${matching.map(offerCard).join('')}</div>`:empty('filtered')}`;
 }
-function mini(id,index=0){ return `<span class="mini" style="--tile:${tint[index%tint.length]}">${icon(products[id][3])}</span>`; }
+const packageColors=['#687bab','#d78043','#b06994','#418d86','#a49858','#a5655a','#6e9881','#af7f64'];
+const packages={
+  pump:'<path d="M15 9V4h13v3h-8v2" fill="#3a344d"/><rect x="12" y="8" width="11" height="5" rx="1" fill="#efedfa"/><rect x="9" y="12" width="17" height="21" rx="4" fill="#fff"/><rect x="9" y="18" width="17" height="11" rx="1" fill="currentColor"/><path d="M13 22h9m-7 3h5" stroke="white"/>',
+  tube:'<path d="M9 4h17l-2 24H11Z" fill="#fff"/><path d="M10 9h15l-1 15H11Z" fill="currentColor"/><path d="M13 14h9m-8 3h7" stroke="white"/><rect x="11" y="27" width="13" height="5" rx="1" fill="#474057"/>',
+  jar:'<rect x="5" y="15" width="25" height="16" rx="5" fill="#fff"/><rect x="7" y="18" width="21" height="9" rx="2" fill="currentColor"/><path d="M11 21h13m-10 3h7" stroke="white"/><rect x="4" y="12" width="27" height="6" rx="2" fill="#e3dce9"/>',
+  drop:'<rect x="14" y="3" width="7" height="8" rx="3" fill="#474057"/><rect x="11" y="9" width="13" height="6" rx="1" fill="#e3dce9"/><rect x="10" y="14" width="15" height="19" rx="4" fill="currentColor"/><rect x="10" y="20" width="15" height="8" fill="#fff"/><path d="M13 23h9m-7 2h5" stroke="currentColor"/>'
+};
+function mini(id){
+  return `<span class="mini" style="--tile:${tint[id%tint.length]};color:${packageColors[id]}"><svg class="pack" viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="33" rx="11" ry="2" fill="#34214922"/>${packages[products[id][3]]}</svg></span>`;
+}
 function thumbnails(ids){
-  return `<div class="thumbs" aria-hidden="true">${ids.slice(0,3).map(mini).join('')}${ids.length>3?`<span class="mini more"><bdi>+${number(ids.length-3)}</bdi></span>`:''}</div>`;
+  return `<span class="thumbs" aria-hidden="true">${ids.slice(0,3).map(mini).join('')}${ids.length>3?`<span class="mini more"><bdi>+${number(ids.length-3)}</bdi></span>`:''}</span>`;
 }
 function bundlePrices(b){
-  return `<div class="price-row"><del><bdi>${money(b.old)}</bdi></del><strong><bdi>${money(b.price)}</bdi></strong><span class="save">${t('save',number(b.saving))}</span></div>`;
+  return `<span class="price-row"><del><bdi>${money(b.old)}</bdi></del><strong><bdi>${money(b.price)}</bdi></strong><span class="save">${t('save',number(b.saving))}</span></span>`;
 }
 function bundleList(){
   if(preview==='bundleEmpty') return empty('bundleEmpty');
@@ -295,12 +316,12 @@ function bundleList(){
   const sorted=[...bundles].sort((a,b)=>sort==='biggest'?b.saving-a.saving||b.old-b.price-(a.old-a.price):sort==='newest'?b.newest-a.newest:a.price-b.price);
   return `<div class="list-meta sort-meta"><span>${t('bundleCount',sorted.length)}</span><select class="sort" id="sort" aria-label="${t('sort')}">${['biggest','newest','lowest'].map(key=>`<option value="${key}"${sort===key?' selected':''}>${t(key)}</option>`).join('')}</select></div>
     <div class="list">${sorted.map(b=>`<article class="tile bundle">
-      <button type="button" class="bundle-body" data-action="bundle:${b.id}"><span class="bundle-core">${thumbnails(b.items)}<span class="title">${local(b.name)}</span><span class="helper">${t('items',number(b.items.length))}</span>${bundlePrices(b)}</span>${icon('next','chevron mirror')}</button>
+      <button type="button" class="bundle-body" data-action="bundle:${b.id}"><span class="bundle-core">${thumbnails(b.items)}<span class="title">${local(b.name)}</span><span class="helper">${t('items',b.items.length)}</span>${bundlePrices(b)}</span>${icon('next','chevron mirror')}</button>
       <div class="bundle-action">${btn(icon('cart')+t('add'),'add:'+b.id)}</div>
     </article>`).join('')}</div>`;
 }
 function productRows(ids){
-  return ids.map((id,index)=>`<div class="product">${mini(id,index)}<strong>${local(products[id])}</strong><bdi>${money(products[id][2])}</bdi></div>`).join('');
+  return ids.map(id=>`<div class="product">${mini(id)}<strong>${local(products[id])}</strong><bdi>${money(products[id][2])}</bdi></div>`).join('');
 }
 function cartPage(){
   if(!cart.size) return empty('cart');
@@ -332,11 +353,19 @@ function render(focusAction){
 function openSheet(title,body,footer){
   sheetOrigin=document.activeElement;
   sheet.innerHTML=`<div class="sheet-inner"><div class="sheet-head"><h2 id="sheetTitle" dir="auto">${title}</h2>${iconBtn(t('close'),'close','close')}</div>${body}</div>${footer?`<div class="sheet-foot">${footer}</div>`:''}`;
+  positionSheet();
   sheet.showModal();
   sheet.scrollTop=0;
 }
+function positionSheet(){
+  const frame=phone.getBoundingClientRect();
+  sheet.style.setProperty('--sheet-bottom',Math.max(0,innerHeight-frame.bottom)+'px');
+  sheet.style.setProperty('--sheet-height',Math.floor(Math.min(frame.height,innerHeight)*.88)+'px');
+}
+addEventListener('resize',()=>{if(sheet.open) positionSheet();});
+addEventListener('scroll',()=>{if(sheet.open) positionSheet();});
 function showOffer(o){
-  openSheet(names(o),`<div class="sheet-hero ${o.type}">${thumb(o.type)}<div><span class="value"><bdi>${local(o.value)}</bdi></span><p>${local(o.copy)||t('noDescription')}</p></div></div>
+  openSheet(rtlDigits(offerCopy(o).title),`<div class="sheet-hero ${o.type}">${thumb(o.type)}<div><span class="value"><bdi>${rtlDigits(local(o.value))}</bdi></span><p>${offerCopy(o).description||t('noDescription')}</p></div></div>
     <section class="section"><h3>${t('expiry')}</h3><p class="${o.soon?'ending':''}">${o.expired?t('expired')+' · ':''}${o.soon?t('ending')+' · ':''}${dateText(o.date)}</p></section>
     <section class="section"><h3>${t('terms')}</h3><p>${local(o.terms)}</p></section>
     <section class="section"><h3>${t('products')}</h3>${productRows(o.items)}</section>`,
@@ -413,7 +442,7 @@ document.addEventListener('click',event=>{
 sheet.addEventListener('click',event=>{
   if(event.target!==sheet) return;
   const rect=sheet.getBoundingClientRect();
-  if(event.clientY<rect.top||event.clientX<rect.left||event.clientX>rect.right) sheet.close();
+  if(event.clientY<rect.top||event.clientY>rect.bottom||event.clientX<rect.left||event.clientX>rect.right) sheet.close();
 });
 sheet.addEventListener('close',()=>{if(sheetOrigin?.isConnected) sheetOrigin.focus({preventScroll:true});});
 content.addEventListener('change',event=>{

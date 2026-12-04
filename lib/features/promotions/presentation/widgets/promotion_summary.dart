@@ -121,24 +121,30 @@ class PromotionSummary extends StatelessWidget {
         : !same(rule, value) && !same(rule, name)
         ? rule
         : null;
-    final title = name == null || description == null || same(name, description)
+    final title =
+        name == null ||
+            description == null ||
+            same(name, description) ||
+            same(name, value)
         ? fallback ?? name ?? value ?? tag
         : name;
     final distinctValue = same(value, title) ? null : value;
-    final secondary = [description, if (details) rule]
-        .where(
-          (line) =>
-              line != null &&
-              !same(line, title) &&
-              !same(line, distinctValue) &&
-              !(same(description, name) && same(line, description)),
-        )
-        .firstOrNull;
+    final seen = {
+      title.toLowerCase(),
+      distinctValue?.toLowerCase(),
+      tag.toLowerCase(),
+    };
+    final secondary = [
+      if (!same(name, description)) description,
+      if (details) rule,
+    ].whereType<String>().where((line) => seen.add(line.toLowerCase()));
     final expiry = p.endsAt;
     final starts = p.startsAt;
     final days = expiry == null
         ? 0
-        : (expiry.difference(now).inHours / 24).ceil().clamp(1, 365);
+        : (expiry.difference(now).inMilliseconds / Duration.millisecondsPerDay)
+              .ceil()
+              .clamp(1, 365);
     final upcoming = starts?.isAfter(now) == true && !isExpired;
     final soon =
         expiry != null &&
@@ -193,7 +199,7 @@ class PromotionSummary extends StatelessWidget {
                 ),
               AppText(
                 text: title,
-                textSize: details ? 22 : 16,
+                textSize: details ? 22 : 14,
                 fontWeight: FontWeight.w700,
                 maxLines: details ? 3 : 1,
               ),
@@ -216,14 +222,14 @@ class PromotionSummary extends StatelessWidget {
                   fontWeight: soon ? FontWeight.w700 : FontWeight.w500,
                 ),
               ],
-              if (secondary != null) ...[
+              for (final line in secondary) ...[
                 const SizedBox(height: 3),
                 Directionality(
-                  textDirection: bidi.hasMatch(secondary)
+                  textDirection: bidi.hasMatch(line)
                       ? TextDirection.rtl
                       : TextDirection.ltr,
                   child: AppText(
-                    text: secondary,
+                    text: line,
                     textSize: 13,
                     maxLines: details ? null : 1,
                     color: colors.onSurface.withValues(alpha: 0.75),

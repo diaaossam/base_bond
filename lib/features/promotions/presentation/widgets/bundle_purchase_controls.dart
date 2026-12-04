@@ -83,7 +83,12 @@ class _BundlePurchaseControlsState extends State<BundlePurchaseControls> {
           height: 52,
           press: () => _change(true),
         );
-        if (widget.compact) return button;
+        if (widget.compact) {
+          return ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: button,
+          );
+        }
         return Column(
           children: [
             Row(

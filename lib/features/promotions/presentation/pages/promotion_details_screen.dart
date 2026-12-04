@@ -5,6 +5,7 @@ import '../../../../config/dependencies/injectable_dependencies.dart';
 import '../../../../core/bloc/helper/base_state.dart';
 import '../../../../core/extensions/app_localizations_extension.dart';
 import '../../../../widgets/app_bar/custom_app_bar.dart';
+import '../../../../widgets/main_widget/app_text.dart';
 import '../../../../widgets/main_widget/custom_button.dart';
 import '../../../product/presentation/widgets/product/product_shimmer.dart';
 import '../../data/models/response/promotion_model.dart';
@@ -117,7 +118,17 @@ class _PromotionDetailsBodyState extends State<_PromotionDetailsBody> {
                     ),
                   ),
                 ),
-                SliverToBoxAdapter(child: SizedBox(key: _products)),
+                SliverToBoxAdapter(
+                  child: Padding(
+                    key: _products,
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                    child: AppText(
+                      text: context.localizations.offerIncludedProducts,
+                      textSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
                 PromotionProductsSection(
                   key: ValueKey(p.id),
                   promotion: p,
@@ -131,20 +142,23 @@ class _PromotionDetailsBodyState extends State<_PromotionDetailsBody> {
           SafeArea(
             top: false,
             minimum: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            child: CustomButton(
-              text: context.localizations.offerShopNow,
-              textSize: 14,
-              height: 52,
-              radius: 12,
-              press: () {
-                final anchor = _products.currentContext;
-                if (anchor != null) {
-                  Scrollable.ensureVisible(
-                    anchor,
-                    duration: const Duration(milliseconds: 250),
-                  );
-                }
-              },
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: CustomButton(
+                text: context.localizations.offerShopNow,
+                textSize: 14,
+                height: 52,
+                radius: 12,
+                press: () {
+                  final anchor = _products.currentContext;
+                  if (anchor != null) {
+                    Scrollable.ensureVisible(
+                      anchor,
+                      duration: const Duration(milliseconds: 250),
+                    );
+                  }
+                },
+              ),
             ),
           ),
       ],

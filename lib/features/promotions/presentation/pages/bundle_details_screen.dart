@@ -64,6 +64,16 @@ class BundleDetailsScreen extends StatelessWidget {
                       child: AppText(text: bundle.description!, textSize: 14),
                     ),
                   BundlePrices(bundle: bundle),
+                  const SizedBox(height: 8),
+                  AppText.body(
+                    text: switch (bundle.availableUnits) {
+                      null => context.localizations.bundleAvailabilityUnknown,
+                      0 => context.localizations.bundleUnavailable,
+                      final units =>
+                        '${context.localizations.bundleAvailableUnits} ${discoveryNumber(context, units)}',
+                    },
+                    textSize: 12,
+                  ),
                   const SizedBox(height: 20),
                   AppText(
                     text: context.localizations.bundleComponents,

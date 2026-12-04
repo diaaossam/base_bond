@@ -92,13 +92,16 @@ class _BundlesListState extends State<_BundlesList> {
                     : Padding(
                         padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                         child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          spacing: 8,
                           children: [
-                            AppText.body(
-                              text: l.bundleResultCount(
-                                data.totalDataCount ?? bundles.length,
+                            Expanded(
+                              child: AppText.body(
+                                text: l.bundleResultCount(
+                                  data.totalDataCount ?? bundles.length,
+                                ),
+                                textSize: 13,
+                                maxLines: 1,
                               ),
-                              textSize: 13,
                             ),
                             PopupMenuButton<_BundleSort>(
                               tooltip: l.bundleSortLabel,

@@ -173,16 +173,17 @@ class _OffersListState extends State<_OffersList> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  if (state.isSuccess)
-                                    Semantics(
-                                      liveRegion: true,
-                                      child: AppText.body(
-                                        text: l.offerActiveCount(count),
-                                        textSize: 13,
-                                      ),
-                                    )
-                                  else
-                                    const SizedBox.shrink(),
+                                  Expanded(
+                                    child: state.isSuccess
+                                        ? Semantics(
+                                            liveRegion: true,
+                                            child: AppText.body(
+                                              text: l.offerActiveCount(count),
+                                              textSize: 13,
+                                            ),
+                                          )
+                                        : const SizedBox.shrink(),
+                                  ),
                                   if (_filter != null)
                                     TextButton(
                                       onPressed: () =>
@@ -190,7 +191,12 @@ class _OffersListState extends State<_OffersList> {
                                       style: TextButton.styleFrom(
                                         minimumSize: const Size(48, 48),
                                       ),
-                                      child: Text(l.offerClearFilter),
+                                      child: AppText(
+                                        text: l.offerClearFilter,
+                                        textSize: 13,
+                                        fontWeight: FontWeight.w700,
+                                        color: colors.primary,
+                                      ),
                                     ),
                                 ],
                               ),
