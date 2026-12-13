@@ -46,11 +46,11 @@ class Orders {
     addressData = json['address_data'] != null
         ? MyAddress.fromJson(json['address_data'])
         : null;
-    deliveryWay = json['delivery_way'];
+    final way = json['delivery_way'];
+    deliveryWay = way is String ? way : null;
     pharmacyBranchId = json['pharmacy_branch_id'];
-    pharmacyBranch = json['pharmacy_branch'] != null
-        ? BranchesModel.fromJson(json['pharmacy_branch'])
-        : null;
+    final branch = json['pharmacy_branch'];
+    pharmacyBranch = branch is Map ? BranchesModel.fromJson(branch) : null;
     couponCode = json['coupon_code'];
     subtotal = json['subtotal'];
     discountAmount = json['discount_amount'];
@@ -100,26 +100,55 @@ class Orders {
   num? pharmacyBranchId;
 
   DeliveryMethod? get deliveryMethod {
-    for (final method in DeliveryMethod.values) {
-      if (method.name == deliveryWay) return method;
+    final way = deliveryWay?.trim();
+    if (way != null && way.isNotEmpty) {
+      for (final method in DeliveryMethod.values) {
+        if (method.name == way) return method;
+      }
+      return null;
     }
     // Older responses may omit delivery_way. Prefer branch identity over an
     // unrelated saved address, and leave missing delivery data unknown.
-    if (pharmacyBranch != null || pharmacyBranchId != null) {
-      return DeliveryMethod.pharmacy_pickup;
-    }
-    if (addressData != null || address?.trim().isNotEmpty == true) {
-      return DeliveryMethod.home_delivery;
-    }
+    if (_hasPickupBranch) return DeliveryMethod.pharmacy_pickup;
+    if (customerAddress != null) return DeliveryMethod.home_delivery;
     return null;
   }
 
-  String? get deliveryAddress =>
-      deliveryMethod == DeliveryMethod.pharmacy_pickup
-      ? pharmacyBranch?.address
-      : address?.trim().isNotEmpty == true
-      ? address
-      : addressData?.address ?? addressData?.streetAddress;
+  bool get _hasPickupBranch {
+    final branch = pharmacyBranch;
+    return pharmacyBranchId != null ||
+        branch?.id != null ||
+        branch?.title?.trim().isNotEmpty == true ||
+        branch?.address?.trim().isNotEmpty == true;
+  }
+
+  String? get customerAddress {
+    final direct = address?.trim();
+    if (direct != null && direct.isNotEmpty) return direct;
+    final saved = addressData?.address?.trim();
+    if (saved != null && saved.isNotEmpty) return saved;
+    final street = addressData?.streetAddress?.trim();
+    if (street != null && street.isNotEmpty) return street;
+    return null;
+  }
+
+  String? get branchName {
+    final title = pharmacyBranch?.title?.trim();
+    if (title == null || title.isEmpty) return null;
+    return title;
+  }
+
+  String? get branchAddress {
+    final value = pharmacyBranch?.address?.trim();
+    if (value == null || value.isEmpty) return null;
+    return value;
+  }
+
+  String? get deliveryAddress => switch (deliveryMethod) {
+    DeliveryMethod.pharmacy_pickup => branchAddress,
+    DeliveryMethod.home_delivery => customerAddress,
+    null => null,
+  };
   String? couponCode;
   String? checkoutUrl;
   num? subtotal;

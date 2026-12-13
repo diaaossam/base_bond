@@ -1,4 +1,3 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/core/extensions/color_extensions.dart';
 import 'package:bond/features/main/data/models/banners_model.dart';
@@ -8,10 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../../../core/utils/app_size.dart';
-import '../../../../../../config/router/app_router.gr.dart';
-import '../../../../../../core/extensions/app_localizations_extension.dart';
-import '../../../../../product/data/models/request/product_params.dart';
 import '../../../cubit/banner/banners_cubit.dart';
+import 'banner_navigation.dart';
 import 'banner_indicator_design.dart';
 import 'banner_shimmer.dart';
 
@@ -73,7 +70,7 @@ class _HomeBannersImageState extends State<HomeBannersImage>
   }
 
   List<BannersModel> _orderedBanners(List<BannersModel> data) {
-    final banners = data.where((banner) => banner.isBanner).toList()
+    final banners = data.where((banner) => banner.isCarouselItem).toList()
       ..sort(_compareByDisplayOrder);
 
     if (_currentIndex >= banners.length && banners.isNotEmpty) {
@@ -128,17 +125,9 @@ class _HomeBannersImageState extends State<HomeBannersImage>
   Widget _buildBannerItem(BannersModel banner, int index) {
     final isActive = index == _currentIndex;
     return GestureDetector(
-      onTap: () {
-        if (banner.ids != null && banner.ids!.isNotEmpty) {
-          context.router.push(
-            AllProductsRoute(
-              title: context.localizations.products,
-              initialParams: ProductParams(page: 1, ids: banner.ids),
-              fromHome: true,
-            ),
-          );
-        }
-      },
+      onTap: BannerLink.resolve(banner) == null
+          ? null
+          : () => openBannerLink(context, banner),
       child: AnimatedBuilder(
         animation: _animationController,
         builder: (context, child) {

@@ -2,6 +2,10 @@ import '../../features/promotions/presentation/promotion_navigation.dart';
 import 'package:auto_route/auto_route.dart';
 import 'app_router.gr.dart';
 
+class AppRouterHost {
+  static AppRouter? current;
+}
+
 @AutoRouterConfig()
 class AppRouter extends RootStackRouter {
   @override
@@ -33,8 +37,10 @@ class AppRouter extends RootStackRouter {
       guards: [PromotionsPreviewGuard()],
     ),
     AutoRoute(page: AllProductsRoute.page),
+    AutoRoute(page: HomeSectionItemsRoute.page),
     AutoRoute(page: AllActiveSubstancesRoute.page),
     AutoRoute(page: ProductDetailsRoute.page),
+    AutoRoute(page: ProductComparisonRoute.page),
     AutoRoute(page: PickLocationRoute.page),
     AutoRoute(page: AddAddressRoute.page),
     AutoRoute(page: PrivacyRoute.page),

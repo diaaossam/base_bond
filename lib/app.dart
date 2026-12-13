@@ -1,4 +1,8 @@
+import 'package:bond/config/dependencies/injectable_dependencies.dart';
 import 'package:bond/core/services/keyboard_dismis.dart';
+import 'package:bond/core/services/notification_service/ticket_notifications.dart';
+import 'package:bond/core/services/realtime/realtime_session.dart';
+import 'package:bond/features/product/presentation/widgets/compare/compare_selection_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -49,6 +53,7 @@ class MyApp extends StatelessWidget {
           return BlocBuilder<GlobalCubit, void>(
             builder: (context, state) {
               final bloc = context.read<GlobalCubit>();
+              AppRouterHost.current = _appRouter;
               return ScreenUtilInit(
                 designSize: const Size(360, 850),
                 minTextAdapt: true,
@@ -63,7 +68,14 @@ class MyApp extends StatelessWidget {
                       left: false,
                       right: false,
                       top: false,
-                      child: DismissKeyboard(child: child ?? Center()),
+                      child: DismissKeyboard(
+                        child: CompareSelectionOverlay(
+                          router: _appRouter,
+                          child: _RealtimeLifecycle(
+                            child: child ?? const SizedBox.shrink(),
+                          ),
+                        ),
+                      ),
                     );
                   },
                   debugShowCheckedModeBanner: false,
@@ -86,4 +98,42 @@ class MyApp extends StatelessWidget {
       ),
     );
   }
+}
+
+class _RealtimeLifecycle extends StatefulWidget {
+  const _RealtimeLifecycle({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_RealtimeLifecycle> createState() => _RealtimeLifecycleState();
+}
+
+class _RealtimeLifecycleState extends State<_RealtimeLifecycle>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      TicketNotifications.flush();
+    });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      sl<RealtimeSession>().onResume();
+      TicketNotifications.flush();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

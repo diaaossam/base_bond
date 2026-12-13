@@ -1,4 +1,5 @@
 import 'package:bond/core/bloc/global_cubit/global_cubit.dart';
+import 'package:bond/core/services/language/language_sync.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -98,7 +99,7 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     prefs = await SharedPreferences.getInstance();
-    global = GlobalCubit(prefs);
+    global = GlobalCubit(prefs, LanguageSync.idle(prefs));
     ApiConfig.isGuest = true;
     ApiConfig.userToken = null;
     ApiConfig.language = Language.english;

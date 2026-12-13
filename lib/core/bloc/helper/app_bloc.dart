@@ -1,5 +1,6 @@
 import 'package:bond/features/app/presentation/cubit/app_cubit.dart';
 import 'package:bond/features/orders/presentation/cubit/cart/cart_cubit.dart';
+import 'package:bond/features/product/presentation/cubit/compare/compare_selection_cubit.dart';
 import 'package:bond/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -14,5 +15,6 @@ class AppBloc {
     BlocProvider(create: (context) => sl<SettingsCubit>()),
     BlocProvider(create: (context) => sl<AppCubit>()),
     BlocProvider(create: (context) => sl<CartCubit>()),
+    BlocProvider(create: (context) => CompareSelectionCubit()),
   ];
 }

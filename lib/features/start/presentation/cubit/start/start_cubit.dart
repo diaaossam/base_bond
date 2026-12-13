@@ -14,9 +14,11 @@ class StartCubit extends Cubit<BaseState<PageRouteInfo>> {
   }
 
   Future<void> initApp() async {
-    emit(state.loading());
+    if (isClosed || state.isLoading) return;
+    emit(BaseState.loading());
 
     final response = await initRepo.initApp();
+    if (isClosed) return;
     response.fold(
       (failure) => emit(state.failure(failure)),
       (data) => emit(state.success(data: data)),

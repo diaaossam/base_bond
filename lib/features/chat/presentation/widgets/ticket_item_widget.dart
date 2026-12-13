@@ -1,10 +1,10 @@
 import 'package:bond/core/extensions/app_localizations_extension.dart';
 import 'package:bond/core/extensions/color_extensions.dart';
 import 'package:bond/features/chat/data/models/response/ticket_model.dart';
+import 'package:bond/features/chat/presentation/widgets/ticket_format.dart';
 import 'package:bond/widgets/main_widget/app_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
 
 class TicketItemWidget extends StatefulWidget {
   final TicketModel ticket;
@@ -25,8 +25,14 @@ class TicketItemWidget extends StatefulWidget {
 class _TicketItemWidgetState extends State<TicketItemWidget> {
   @override
   Widget build(BuildContext context) {
-    final statusColor = _getStatusColor(context, widget.ticket.status);
-    final statusText = _getStatusText(context, widget.ticket.status);
+    final statusColor = ticketStatusColor(
+      widget.ticket.status,
+      context.colorScheme.primary,
+    );
+    final statusText = ticketStatusLabel(
+      context.localizations,
+      widget.ticket.status,
+    );
     return GestureDetector(
       onTap: widget.onTap,
       child: Container(
@@ -104,7 +110,7 @@ class _TicketItemWidgetState extends State<TicketItemWidget> {
                     ),
                     SizedBox(width: 4.w),
                     AppText.hint(
-                      text: _formatDate(widget.ticket.createdAt),
+                      text: _formatDate(context, widget.ticket.updatedAt ?? widget.ticket.createdAt),
                       textSize: 11,
                     ),
                   ],
@@ -118,7 +124,9 @@ class _TicketItemWidgetState extends State<TicketItemWidget> {
                     ),
                     SizedBox(width: 4.w),
                     Icon(
-                      Icons.arrow_forward_ios_rounded,
+                      Directionality.of(context) == TextDirection.rtl
+                          ? Icons.arrow_back_ios_rounded
+                          : Icons.arrow_forward_ios_rounded,
                       size: 12.sp,
                       color: context.colorScheme.primary,
                     ),
@@ -189,56 +197,14 @@ class _TicketItemWidgetState extends State<TicketItemWidget> {
     );
   }
 
-  Color _getStatusColor(BuildContext context, String? status) {
-    switch (status?.toLowerCase()) {
-      case 'open':
-        return const Color(0xFF22C55E);
-      case 'pending':
-        return const Color(0xFFF59E0B);
-      case 'closed':
-        return const Color(0xFF6B7280);
-      case 'in_progress':
-        return const Color(0xFF3B82F6);
-      default:
-        return context.colorScheme.primary;
-    }
-  }
-
-  String _getStatusText(BuildContext context, String? status) {
-    switch (status?.toLowerCase()) {
-      case 'open':
-        return context.localizations.ticketOpen;
-      case 'pending':
-        return context.localizations.ticketPending;
-      case 'closed':
-        return context.localizations.ticketClosed;
-      case 'in_progress':
-        return context.localizations.ticketInProgress;
-      default:
-        return status ?? '';
-    }
-  }
-
-  String _formatDate(String? dateString) {
-    if (dateString == null) return '';
-    try {
-      final date = DateTime.parse(dateString);
-      final now = DateTime.now();
-      final difference = now.difference(date);
-
-      if (difference.inDays == 0) {
-        if (difference.inHours == 0) {
-          return '${difference.inMinutes}m ago';
-        }
-        return '${difference.inHours}h ago';
-      } else if (difference.inDays < 7) {
-        return '${difference.inDays}d ago';
-      } else {
-        return DateFormat('MMM dd, yyyy').format(date);
-      }
-    } catch (e) {
-      return dateString;
-    }
+  String _formatDate(BuildContext context, String? dateString) {
+    final time = parseTicketTime(dateString);
+    if (time == null) return dateString ?? '';
+    final locale = ticketLocale(context);
+    final day = formatTicketDay(time, locale, context.localizations);
+    final clock = formatTicketClock(time, locale);
+    if (clock.isEmpty) return day;
+    return '$day · $clock';
   }
 }
 

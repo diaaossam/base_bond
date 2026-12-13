@@ -26,6 +26,11 @@ import '../../core/bloc/network/network_cubit.dart' as _i730;
 import '../../core/services/api/app_interceptors.dart' as _i50;
 import '../../core/services/api/dio_client.dart' as _i763;
 import '../../core/services/api/dio_consumer.dart' as _i384;
+import '../../core/services/language/language_sync.dart' as _i4413;
+import '../../core/services/realtime/realtime_session.dart' as _i4412;
+import '../../core/services/realtime/realtime_token_provider_impl.dart'
+    as _i4411;
+import '../../core/services/socket.dart' as _i4410;
 import '../../core/services/location/global_location_service.dart' as _i815;
 import '../../core/services/network/error/api_error_handler.dart' as _i665;
 import '../../core/services/network/internet_checker/netwok_info.dart'
@@ -181,8 +186,17 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i845.GoogleAccountLoginService(),
     );
     gh.factory<_i1035.NetworkInfo>(() => _i1035.NetworkInfoImpl());
+    gh.lazySingleton<_i4413.LanguageSync>(
+      () => _i4413.LanguageSync(
+        gh<_i384.DioConsumer>(),
+        gh<_i460.SharedPreferences>(),
+      ),
+    );
     gh.factory<_i913.GlobalCubit>(
-      () => _i913.GlobalCubit(gh<_i460.SharedPreferences>()),
+      () => _i913.GlobalCubit(
+        gh<_i460.SharedPreferences>(),
+        gh<_i4413.LanguageSync>(),
+      ),
     );
     gh.lazySingleton<_i946.AppleAccountLoginService>(
       () =>
@@ -211,6 +225,15 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i384.DioConsumer>(
       () => _i384.DioConsumer(client: gh<_i763.DioClient>()),
+    );
+    gh.lazySingleton<_i4410.RealtimeTokenProvider>(
+      () => _i4411.RealtimeTokenProviderImpl(gh<_i384.DioConsumer>()),
+    );
+    gh.lazySingleton<_i4410.SocketService>(
+      () => _i4410.SocketService(gh<_i4410.RealtimeTokenProvider>()),
+    );
+    gh.lazySingleton<_i4412.RealtimeSession>(
+      () => _i4412.RealtimeSession(gh<_i4410.SocketService>()),
     );
     gh.factory<_i951.NotificationRemoteDataSource>(
       () => _i951.NotificationRemoteDataSourceImpl(
@@ -393,10 +416,18 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i388.ProductCubit(gh<_i1040.ProductRepositoryImpl>()),
     );
     gh.factory<_i143.MessageCubit>(
-      () => _i143.MessageCubit(gh<_i504.ChatRepositoryImpl>()),
+      () => _i143.MessageCubit(
+        gh<_i504.ChatRepositoryImpl>(),
+        gh<_i4410.SocketService>(),
+        gh<_i4412.RealtimeSession>(),
+      ),
     );
     gh.factory<_i546.TicketCubit>(
-      () => _i546.TicketCubit(gh<_i504.ChatRepositoryImpl>()),
+      () => _i546.TicketCubit(
+        gh<_i504.ChatRepositoryImpl>(),
+        gh<_i4410.SocketService>(),
+        gh<_i4412.RealtimeSession>(),
+      ),
     );
     gh.lazySingleton<_i550.InsuranceProfileRepository>(
       () => _i550.InsuranceProfileRepository(

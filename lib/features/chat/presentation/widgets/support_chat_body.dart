@@ -22,19 +22,48 @@ class SupportChatBody extends StatefulWidget {
 }
 
 class _SupportChatBodyState extends State<SupportChatBody>
-    with TickerProviderStateMixin {
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    context.read<TicketCubit>().watchRealtime();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final cubit = context.read<TicketCubit>();
+    if (state == AppLifecycleState.resumed) {
+      cubit.onForeground();
+    } else if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      cubit.onBackground();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<TicketCubit, BaseState<List<TicketModel>>>(
       builder: (context, state) {
-        if (state.isLoading && state.identifier == "getTickets" ||
-            state.isInitial) {
+        if (state.data == null && (state.isLoading || state.isInitial)) {
           return LoadingWidget();
+        }
+        if (state.data == null && state.isFailure) {
+          return Center(
+            child: TextButton(
+              onPressed: () => context.read<TicketCubit>().getAllTickets(),
+              child: AppText(
+                text: context.localizations.tryAgain,
+                color: context.colorScheme.primary,
+              ),
+            ),
+          );
         }
         final tickets = state.data ?? [];
         if (tickets.isEmpty) {

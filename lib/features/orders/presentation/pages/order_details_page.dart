@@ -36,11 +36,13 @@ class _OrderDetailsPageState extends State<OrderDetailsPage>
     with TickerProviderStateMixin {
   late AnimationController _headerController;
   late ScrollController _scrollController;
+  late final OrderDetailsCubit _cubit;
   double _headerOpacity = 1.0;
 
   @override
   void initState() {
     super.initState();
+    _cubit = sl<OrderDetailsCubit>()..open(widget.order);
     _headerController = AnimationController(
       duration: const Duration(milliseconds: 800),
       vsync: this,
@@ -59,156 +61,191 @@ class _OrderDetailsPageState extends State<OrderDetailsPage>
   }
 
   @override
+  void didUpdateWidget(covariant OrderDetailsPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.order.id != widget.order.id) {
+      _cubit.open(widget.order);
+    }
+  }
+
+  @override
   void dispose() {
     _headerController.dispose();
     _scrollController.dispose();
+    _cubit.close();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => sl<OrderDetailsCubit>(),
+    return BlocProvider.value(
+      value: _cubit,
       child: Scaffold(
-        body: Stack(
-          children: [
-            OrderDetailsBackground(),
-            CustomScrollView(
-              controller: _scrollController,
-              physics: const BouncingScrollPhysics(),
-              slivers: [
-                OrderDetailsAppBar(orders: widget.order),
-                SliverToBoxAdapter(
-                  child: FadeInUp(
-                    duration: const Duration(milliseconds: 500),
-                    delay: const Duration(milliseconds: 200),
-                    from: 30,
-                    child: OrderDetailsInfo(orders: widget.order),
-                  ),
-                ),
-                SliverToBoxAdapter(
-                  child: FadeInUp(
-                    duration: const Duration(milliseconds: 500),
-                    delay: const Duration(milliseconds: 300),
-                    from: 30,
-                    child: Container(
-                      margin: EdgeInsets.symmetric(horizontal: 6.w),
-                      padding: EdgeInsets.all(10.w),
-                      decoration: BoxDecoration(
-                        color: context.colorScheme.surface,
-                        borderRadius: BorderRadius.circular(24.r),
-                        boxShadow: [
-                          BoxShadow(
-                            color: context.colorScheme.primary.withValues(
-                              alpha: 0.08,
-                            ),
-                            blurRadius: 30,
-                            spreadRadius: 0,
-                            offset: const Offset(0, 10),
-                          ),
-                        ],
-                      ),
-                      child: OrderStatusTimeline(
-                        currentStatus: widget.order.status ?? OrderType.pending,
-                      ),
+        body: BlocBuilder<OrderDetailsCubit, BaseState<String>>(
+          buildWhen: (previous, current) =>
+              current.identifier == OrderDetailsCubit.detailsRequest ||
+              previous.identifier == OrderDetailsCubit.detailsRequest,
+          builder: (context, state) {
+            final cubit = context.read<OrderDetailsCubit>();
+            final order = cubit.order ?? widget.order;
+            return Stack(
+              children: [
+                OrderDetailsBackground(),
+                RefreshIndicator(
+                  onRefresh: () =>
+                      cubit.load(id: order.id?.toInt() ?? 0, force: true),
+                  child: CustomScrollView(
+                    controller: _scrollController,
+                    physics: const AlwaysScrollableScrollPhysics(
+                      parent: BouncingScrollPhysics(),
                     ),
-                  ),
-                ),
-                SliverToBoxAdapter(
-                  child: FadeInUp(
-                    duration: const Duration(milliseconds: 500),
-                    delay: const Duration(milliseconds: 400),
-                    from: 20,
-                    child: Padding(
-                      padding: EdgeInsets.fromLTRB(20.w, 24.h, 20.w, 16.h),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 4.w,
-                            height: 20.h,
-                            decoration: BoxDecoration(
-                              color: context.colorScheme.primary,
-                              borderRadius: BorderRadius.circular(2.r),
-                            ),
-                          ),
-                          12.horizontalSpace,
-                          AppText.title(
-                            text: context.localizations.products,
-                            textSize: 14,
-                            fontWeight: FontWeight.w700,
-                          ),
-                          const Spacer(),
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 12.w,
-                              vertical: 6.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: context.colorScheme.primary.withValues(
-                                alpha: 0.1,
-                              ),
-                              borderRadius: BorderRadius.circular(20.r),
-                            ),
-                            child: AppText(
-                              text: '${widget.order.items?.length ?? 0}',
-                              textSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: context.colorScheme.primary,
-                            ),
-                          ),
-                        ],
+                    slivers: [
+                      OrderDetailsAppBar(orders: order),
+                      SliverToBoxAdapter(
+                        child: _OrderDetailsSourceBanner(state: state),
                       ),
-                    ),
-                  ),
-                ),
-                OrderProductList(
-                  items: widget.order.items ?? [],
-                  orderId: widget.order.id ?? 0,
-                  orderStatus: widget.order.status,
-                ),
-                SliverToBoxAdapter(child: _buildOrderSummary(context)),
-                SliverToBoxAdapter(child: SizedBox(height: 20.h)),
-                if (widget.order.status == OrderType.pending)
-                  BlocConsumer<OrderDetailsCubit, BaseState<String>>(
-                    listener: (context, state) {
-                      if (state.isSuccess) {
-                        AppConstant.showCustomSnakeBar(
-                          context,
-                          state.data,
-                          true,
-                        );
-                      }
-                    },
-                    builder: (context, state) {
-                      return SliverPadding(
-                        padding: screenPadding(),
-                        sliver: SliverToBoxAdapter(
-                          child: CustomButton(
-                            backgroundColor: context.colorScheme.error,
-                            text: context.localizations.cancelOrder,
-                            press: () => ConfirmCancelOrderDialog.show(
-                              context,
-                              onConfirm: () {
-                                context.read<OrderDetailsCubit>().cancelOrder(
-                                  id: widget.order.id ?? 0,
-                                );
-                              },
+                      SliverToBoxAdapter(
+                        child: FadeInUp(
+                          duration: const Duration(milliseconds: 500),
+                          delay: const Duration(milliseconds: 200),
+                          from: 30,
+                          child: OrderDetailsInfo(orders: order),
+                        ),
+                      ),
+                      SliverToBoxAdapter(
+                        child: FadeInUp(
+                          duration: const Duration(milliseconds: 500),
+                          delay: const Duration(milliseconds: 300),
+                          from: 30,
+                          child: Container(
+                            margin: EdgeInsets.symmetric(horizontal: 6.w),
+                            padding: EdgeInsets.all(10.w),
+                            decoration: BoxDecoration(
+                              color: context.colorScheme.surface,
+                              borderRadius: BorderRadius.circular(24.r),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: context.colorScheme.primary.withValues(
+                                    alpha: 0.08,
+                                  ),
+                                  blurRadius: 30,
+                                  spreadRadius: 0,
+                                  offset: const Offset(0, 10),
+                                ),
+                              ],
+                            ),
+                            child: OrderStatusTimeline(
+                              currentStatus: order.status ?? OrderType.pending,
                             ),
                           ),
                         ),
-                      );
-                    },
+                      ),
+                      SliverToBoxAdapter(
+                        child: FadeInUp(
+                          duration: const Duration(milliseconds: 500),
+                          delay: const Duration(milliseconds: 400),
+                          from: 20,
+                          child: Padding(
+                            padding: EdgeInsets.fromLTRB(
+                              20.w,
+                              24.h,
+                              20.w,
+                              16.h,
+                            ),
+                            child: Row(
+                              children: [
+                                Container(
+                                  width: 4.w,
+                                  height: 20.h,
+                                  decoration: BoxDecoration(
+                                    color: context.colorScheme.primary,
+                                    borderRadius: BorderRadius.circular(2.r),
+                                  ),
+                                ),
+                                12.horizontalSpace,
+                                AppText.title(
+                                  text: context.localizations.products,
+                                  textSize: 14,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                                const Spacer(),
+                                Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 12.w,
+                                    vertical: 6.h,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: context.colorScheme.primary
+                                        .withValues(alpha: 0.1),
+                                    borderRadius: BorderRadius.circular(20.r),
+                                  ),
+                                  child: AppText(
+                                    text: '${order.items?.length ?? 0}',
+                                    textSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                    color: context.colorScheme.primary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      OrderProductList(
+                        items: order.items ?? [],
+                        orderId: order.id ?? 0,
+                        orderStatus: order.status,
+                      ),
+                      SliverToBoxAdapter(
+                        child: _buildOrderSummary(context, order),
+                      ),
+                      SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+                      if (order.status == OrderType.pending)
+                        BlocConsumer<OrderDetailsCubit, BaseState<String>>(
+                          listenWhen: (previous, current) =>
+                              current.identifier == 'request',
+                          listener: (context, state) {
+                            if (state.isSuccess) {
+                              AppConstant.showCustomSnakeBar(
+                                context,
+                                state.data,
+                                true,
+                              );
+                            }
+                          },
+                          builder: (context, state) {
+                            return SliverPadding(
+                              padding: screenPadding(),
+                              sliver: SliverToBoxAdapter(
+                                child: CustomButton(
+                                  backgroundColor: context.colorScheme.error,
+                                  text: context.localizations.cancelOrder,
+                                  press: () => ConfirmCancelOrderDialog.show(
+                                    context,
+                                    onConfirm: () {
+                                      context
+                                          .read<OrderDetailsCubit>()
+                                          .cancelOrder(id: order.id ?? 0);
+                                    },
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      SliverToBoxAdapter(child: SizedBox(height: 40.h)),
+                    ],
                   ),
-                SliverToBoxAdapter(child: SizedBox(height: 40.h)),
+                ),
               ],
-            ),
-          ],
+            );
+          },
         ),
       ),
     );
   }
 
-  Widget _buildOrderSummary(BuildContext context) {
+  Widget _buildOrderSummary(BuildContext context, Orders order) {
     return FadeInUp(
       duration: const Duration(milliseconds: 500),
       delay: const Duration(milliseconds: 600),
@@ -261,15 +298,15 @@ class _OrderDetailsPageState extends State<OrderDetailsPage>
               context,
               title: context.localizations.total,
               value:
-                  '${formatPrice(widget.order.subtotal)} ${context.localizations.egp}',
+                  '${formatPrice(order.subtotal)} ${context.localizations.egp}',
             ),
             12.verticalSpace,
-            if ((widget.order.discountAmount ?? 0) > 0) ...[
+            if ((order.discountAmount ?? 0) > 0) ...[
               _buildSummaryRow(
                 context,
                 title: context.localizations.discount,
                 value:
-                    '-${formatPrice(widget.order.discountAmount)} ${context.localizations.egp}',
+                    '-${formatPrice(order.discountAmount)} ${context.localizations.egp}',
                 valueColor: context.colorScheme.tertiary,
               ),
               12.verticalSpace,
@@ -277,10 +314,8 @@ class _OrderDetailsPageState extends State<OrderDetailsPage>
             _buildSummaryRow(
               context,
               title: context.localizations.shippingCost,
-              value:
-                  widget.order.shippingPrice != null &&
-                      widget.order.shippingPrice != 0
-                  ? '${formatPrice(widget.order.shippingPrice)} ${context.localizations.egp}'
+              value: order.shippingPrice != null && order.shippingPrice != 0
+                  ? '${formatPrice(order.shippingPrice)} ${context.localizations.egp}'
                   : context.localizations.freeDeleivery,
               valueColor: context.colorScheme.tertiary,
             ),
@@ -311,7 +346,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage>
                 Row(
                   children: [
                     AppText(
-                      text: formatPrice(widget.order.total),
+                      text: formatPrice(order.total),
                       textSize: 16,
                       fontWeight: FontWeight.w800,
                       color: context.colorScheme.primary,
@@ -354,6 +389,58 @@ class _OrderDetailsPageState extends State<OrderDetailsPage>
           color: valueColor ?? context.colorScheme.onSurface,
         ),
       ],
+    );
+  }
+}
+
+class _OrderDetailsSourceBanner extends StatelessWidget {
+  final BaseState<String> state;
+
+  const _OrderDetailsSourceBanner({required this.state});
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<OrderDetailsCubit>();
+    final details = state.identifier == OrderDetailsCubit.detailsRequest;
+    final failed = details && state.isFailure;
+    final loading = details && state.isLoading;
+    final message = state.error?.toString();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            cubit.refreshed
+                ? context.localizations.orderDetailsLatest
+                : context.localizations.orderDetailsSaved,
+            key: ValueKey(
+              cubit.refreshed ? 'order-details-latest' : 'order-details-saved',
+            ),
+          ),
+          if (loading)
+            SizedBox(
+              key: const ValueKey('order-details-loading'),
+              height: 2,
+              width: double.infinity,
+              child: ColoredBox(color: Theme.of(context).colorScheme.primary),
+            ),
+          if (failed) ...[
+            const SizedBox(height: 6),
+            Text(
+              message == null || message.isEmpty
+                  ? context.localizations.somethingWentWrong
+                  : message,
+            ),
+            TextButton(
+              key: const ValueKey('order-details-retry'),
+              onPressed: () =>
+                  cubit.load(id: cubit.order?.id?.toInt() ?? 0, force: true),
+              child: Text(context.localizations.discoveryTryAgain),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

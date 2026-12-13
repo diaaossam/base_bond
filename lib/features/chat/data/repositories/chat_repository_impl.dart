@@ -4,6 +4,7 @@ import 'package:injectable/injectable.dart';
 import '../../../../core/services/api/api_handler_mixin.dart';
 import '../datasources/chat_remote_data_source.dart';
 import '../models/response/message_model.dart';
+import '../models/response/ticket_messages_page.dart';
 import '../models/response/ticket_model.dart';
 
 @LazySingleton()
@@ -25,12 +26,19 @@ class ChatRepositoryImpl with ApiHandlerMixin {
     );
   }
 
-  Future<Either<Failure, List<MessageModel>>> getTicketDetails({
+  Future<Either<Failure, TicketMessagesPage>> getMessages({
     required int ticketId,
-  }) async {
-
+    int? afterId,
+    int? beforeId,
+    int limit = 50,
+  }) {
     return handleApi(
-      () => chatRemoteDataSource.getTicketDetails(ticketId: ticketId),
+      () => chatRemoteDataSource.getMessages(
+        ticketId: ticketId,
+        afterId: afterId,
+        beforeId: beforeId,
+        limit: limit,
+      ),
     );
   }
 

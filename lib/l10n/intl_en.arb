@@ -597,5 +597,46 @@
         "type": "String"
       }
     }
-  }
+  },
+  "compare": "Compare",
+  "compareProducts": "Compare products",
+  "compareSelectedCount": "{count} of {max}",
+  "@compareSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "compareClear": "Clear all",
+  "compareLimit": "You can compare up to 4 products",
+  "compareDifferencesOnly": "Show differences only",
+  "compareNotInterchangeable": "This comparison lists product details side by side. It does not mean these products can replace each other.",
+  "compareSelectMore": "Select at least 2 products to compare",
+  "compareRemove": "Remove",
+  "compareNoDifferences": "No differences in the listed details",
+  "similarProducts": "Similar products",
+  "similarProductsNote": "Listed for browsing only. This does not mean these products can replace each other.",
+  "orderDetailsSaved": "Saved order details",
+  "orderDetailsLatest": "Latest order details",
+  "realtimeLive": "Live updates",
+  "realtimeConnecting": "Reconnecting",
+  "realtimeDelayed": "Updates may be delayed",
+  "ticketClosedReply": "This ticket is closed",
+  "ticketToday": "Today",
+  "ticketYesterday": "Yesterday",
+  "loadOlderMessages": "Older messages",
+  "newTicketMessages": "New messages ({count})",
+  "@newTicketMessages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "messagesLoadFailed": "Couldn't load messages",
+  "tryAgain": "Try again"
 }

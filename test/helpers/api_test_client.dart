@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -32,6 +33,7 @@ class ApiTestClient implements HttpClientAdapter {
   int status = 200;
   Object? body = {'data': null};
   DioExceptionType? exceptionType;
+  Completer<void>? hold;
   final List<RequestOptions> requests = [];
 
   ApiTestClient() {
@@ -55,6 +57,8 @@ class ApiTestClient implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     requests.add(options);
+    final gate = hold;
+    if (gate != null) await gate.future;
     if (exceptionType != null) {
       throw DioException(requestOptions: options, type: exceptionType!);
     }

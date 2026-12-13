@@ -471,5 +471,46 @@
   "offerShopNow": "تسوّق الآن",
   "discoveryTryAgain": "حاول مرة أخرى",
   "offerIncludedProducts": "المنتجات المشمولة",
-  "offerSaveValue": "وفّر {value}"
+  "offerSaveValue": "وفّر {value}",
+  "compare": "مقارنة",
+  "compareProducts": "مقارنة المنتجات",
+  "compareSelectedCount": "{count} من {max}",
+  "@compareSelectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "compareClear": "مسح الكل",
+  "compareLimit": "يمكنك مقارنة 4 منتجات كحد أقصى",
+  "compareDifferencesOnly": "إظهار الاختلافات فقط",
+  "compareNotInterchangeable": "تعرض هذه المقارنة تفاصيل المنتجات جنبًا إلى جنب، ولا تعني أنه يمكن استبدال أحدها بالآخر.",
+  "compareSelectMore": "اختر منتجين على الأقل للمقارنة",
+  "compareRemove": "إزالة",
+  "compareNoDifferences": "لا توجد اختلافات في التفاصيل المعروضة",
+  "similarProducts": "منتجات مشابهة",
+  "similarProductsNote": "للتصفح فقط، ولا يعني عرضها أنه يمكن استبدال أحدها بالآخر.",
+  "orderDetailsSaved": "تفاصيل الطلب المحفوظة",
+  "orderDetailsLatest": "أحدث تفاصيل الطلب",
+  "realtimeLive": "تحديثات مباشرة",
+  "realtimeConnecting": "جارٍ إعادة الاتصال",
+  "realtimeDelayed": "قد تتأخر التحديثات",
+  "ticketClosedReply": "هذه التذكرة مغلقة",
+  "ticketToday": "اليوم",
+  "ticketYesterday": "أمس",
+  "loadOlderMessages": "رسائل أقدم",
+  "newTicketMessages": "رسائل جديدة ({count})",
+  "@newTicketMessages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "messagesLoadFailed": "تعذر تحميل الرسائل",
+  "tryAgain": "إعادة المحاولة"
 }

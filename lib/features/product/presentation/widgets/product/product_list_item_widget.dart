@@ -8,6 +8,7 @@ import '../../../../../core/extensions/color_extensions.dart';
 import '../../../../../widgets/image_picker/app_image.dart';
 import '../../../../../widgets/main_widget/app_text.dart';
 import '../../../data/models/response/product_model.dart';
+import '../compare/compare_product_button.dart';
 import 'like_button.dart';
 
 class ProductListItemWidget extends StatefulWidget {
@@ -185,6 +186,7 @@ class _ProductListItemWidgetState extends State<ProductListItemWidget>
                                   maxLines: 2,
                                 ),
                               ),
+                              CompareProductButton(product: widget.product),
                               if (widget.product.discountPercentage != null &&
                                   widget.product.discountPercentage != 0)
                                 Padding(

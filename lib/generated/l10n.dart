@@ -4177,6 +4177,221 @@ class S {
       args: [value],
     );
   }
+
+  /// `Compare`
+  String get compare {
+    return Intl.message('Compare', name: 'compare', desc: '', args: []);
+  }
+
+  /// `Compare products`
+  String get compareProducts {
+    return Intl.message(
+      'Compare products',
+      name: 'compareProducts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count} of {max}`
+  String compareSelectedCount(int count, int max) {
+    return Intl.message(
+      '$count of $max',
+      name: 'compareSelectedCount',
+      desc: '',
+      args: [count, max],
+    );
+  }
+
+  /// `Clear all`
+  String get compareClear {
+    return Intl.message('Clear all', name: 'compareClear', desc: '', args: []);
+  }
+
+  /// `You can compare up to 4 products`
+  String get compareLimit {
+    return Intl.message(
+      'You can compare up to 4 products',
+      name: 'compareLimit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show differences only`
+  String get compareDifferencesOnly {
+    return Intl.message(
+      'Show differences only',
+      name: 'compareDifferencesOnly',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This comparison lists product details side by side. It does not mean these products can replace each other.`
+  String get compareNotInterchangeable {
+    return Intl.message(
+      'This comparison lists product details side by side. It does not mean these products can replace each other.',
+      name: 'compareNotInterchangeable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select at least 2 products to compare`
+  String get compareSelectMore {
+    return Intl.message(
+      'Select at least 2 products to compare',
+      name: 'compareSelectMore',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remove`
+  String get compareRemove {
+    return Intl.message('Remove', name: 'compareRemove', desc: '', args: []);
+  }
+
+  /// `No differences in the listed details`
+  String get compareNoDifferences {
+    return Intl.message(
+      'No differences in the listed details',
+      name: 'compareNoDifferences',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Similar products`
+  String get similarProducts {
+    return Intl.message(
+      'Similar products',
+      name: 'similarProducts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Listed for browsing only. This does not mean these products can replace each other.`
+  String get similarProductsNote {
+    return Intl.message(
+      'Listed for browsing only. This does not mean these products can replace each other.',
+      name: 'similarProductsNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Saved order details`
+  String get orderDetailsSaved {
+    return Intl.message(
+      'Saved order details',
+      name: 'orderDetailsSaved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Latest order details`
+  String get orderDetailsLatest {
+    return Intl.message(
+      'Latest order details',
+      name: 'orderDetailsLatest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Live updates`
+  String get realtimeLive {
+    return Intl.message(
+      'Live updates',
+      name: 'realtimeLive',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reconnecting`
+  String get realtimeConnecting {
+    return Intl.message(
+      'Reconnecting',
+      name: 'realtimeConnecting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Updates may be delayed`
+  String get realtimeDelayed {
+    return Intl.message(
+      'Updates may be delayed',
+      name: 'realtimeDelayed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This ticket is closed`
+  String get ticketClosedReply {
+    return Intl.message(
+      'This ticket is closed',
+      name: 'ticketClosedReply',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Today`
+  String get ticketToday {
+    return Intl.message('Today', name: 'ticketToday', desc: '', args: []);
+  }
+
+  /// `Yesterday`
+  String get ticketYesterday {
+    return Intl.message(
+      'Yesterday',
+      name: 'ticketYesterday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Older messages`
+  String get loadOlderMessages {
+    return Intl.message(
+      'Older messages',
+      name: 'loadOlderMessages',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New messages ({count})`
+  String newTicketMessages(int count) {
+    return Intl.message(
+      'New messages ($count)',
+      name: 'newTicketMessages',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Couldn't load messages`
+  String get messagesLoadFailed {
+    return Intl.message(
+      'Couldn\'t load messages',
+      name: 'messagesLoadFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Try again`
+  String get tryAgain {
+    return Intl.message('Try again', name: 'tryAgain', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

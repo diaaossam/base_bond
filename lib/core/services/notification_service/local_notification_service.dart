@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:bond/core/services/notification_service/ticket_notifications.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 class LocalNotificationService {
@@ -8,7 +9,7 @@ class LocalNotificationService {
 
   Future<void> initializeNotification() async {
     const AndroidInitializationSettings androidInitializationSettings =
-        AndroidInitializationSettings('ic_launcher');
+        AndroidInitializationSettings('ic_notification');
     _localNotificationService
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
@@ -38,10 +39,10 @@ class LocalNotificationService {
     NotificationResponse notificationResponse,
   ) async {
     final payload = notificationResponse.payload;
-    if (payload != null) {
-      // ignore: unused_local_variable
-      final data = jsonDecode(payload.toString());
-      // TODO: Handle notification tap with data
+    if (payload == null || payload.isEmpty) return;
+    final decoded = jsonDecode(payload);
+    if (decoded is Map) {
+      TicketNotifications.openFromData(decoded);
     }
   }
 

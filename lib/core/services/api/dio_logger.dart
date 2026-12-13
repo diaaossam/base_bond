@@ -6,6 +6,26 @@ import 'package:logger/logger.dart';
 
 extension OptionsExtension on RequestOptions {}
 
+dynamic _redact(dynamic value) {
+  if (value is Map) {
+    return value.map((key, item) {
+      final name = key.toString().toLowerCase();
+      final secret =
+          name == 'token' ||
+          name == 'authorization' ||
+          name.contains('password') ||
+          name.contains('secret');
+      return MapEntry(key, secret ? '[redacted]' : _redact(item));
+    });
+  }
+  if (value is List) return value.map(_redact).toList();
+  final text = value?.toString() ?? '';
+  return text.replaceAll(
+    RegExp(r'Bearer\s+\S+', caseSensitive: false),
+    'Bearer [redacted]',
+  );
+}
+
 enum _StatusType { succeed, failed }
 
 class DioLogInterceptor extends Interceptor {
@@ -17,8 +37,8 @@ class DioLogInterceptor extends Interceptor {
     if (kDebugMode) {
       logger.i("***|| ${options.method} ${options.uri} ||***"
           "\n param : ${options.queryParameters}"
-          "\n token : ${options.headers['Authorization']}"
-          "\n data : ${options.data}");
+          "\n token : ${_redact(options.headers['Authorization'])}"
+          "\n data : ${_redact(options.data)}");
     }
 
     handler.next(options);
@@ -48,7 +68,7 @@ class DioLogInterceptor extends Interceptor {
         "***|| INFO Response Request ${response.requestOptions.uri.path} ${statusType == _StatusType.succeed ? '✊' : ''} ||***"
         "\n Status code: ${response.statusCode}"
         "\n Status message: ${response.statusMessage}"
-        "\n Data: ${encoder.convert(decodedData)}",
+        "\n Data: ${encoder.convert(_redact(decodedData))}",
       );
     }
 

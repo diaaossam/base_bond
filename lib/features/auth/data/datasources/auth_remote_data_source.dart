@@ -8,6 +8,7 @@ import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../config/helper/device_helper.dart';
 import '../../../../core/enum/social_enum.dart';
+import '../../../../core/services/api/api_language_headers.dart';
 import '../../../../core/services/api/dio_consumer.dart';
 import '../../../../core/services/api/end_points.dart';
 import '../../../../core/services/social_login_service/apple_account_login.dart';
@@ -73,6 +74,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
               : EndPoints.verifyRegister,
           data: data,
         )
+        .headers(ApiLanguageHeaders.arabicOrEnglish())
         .factory((json) => UserModel.fromJson(json['data']['user']))
         .cacheToken()
         .execute();
@@ -130,9 +132,9 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     if (socialEnum == SocialEnum.apple) {
       socialModel = await appleAccountLoginService.signIn();
     }
-    print(socialModel?.uid);
     final response = await dioConsumer
         .post(EndPoints.socialLogin)
+        .headers(ApiLanguageHeaders.arabicOrEnglish())
         .body({"uid": socialModel?.uid})
         .factory((json) => UserModel.fromJson(json['data']['user']))
         .cacheToken()

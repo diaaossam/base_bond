@@ -53,20 +53,7 @@ class ProductModel {
     activeSubstance = json['active_substance'] != null
         ? GenericModel.fromJson(json['active_substance'])
         : null;
-    if (json['brand'] case final Map<String, dynamic> brandData) {
-      brand = GenericModel.fromJson(brandData);
-      brandLogoUrl =
-          [
-                brandData['logo_url'],
-                brandData['image_url'],
-                brandData['logo'],
-                brandData['image'],
-              ]
-              .whereType<String>()
-              .map((url) => url.trim())
-              .where((url) => url.isNotEmpty)
-              .firstOrNull;
-    }
+    _applyBrand(json['brand']);
     discountPercentage = json['discount_percentage'];
     salePrice = json['sale_price'];
     promoPrice = json['promo_price'] as num?;
@@ -147,6 +134,7 @@ class ProductModel {
     if (brand case final productBrand?) {
       map['brand'] = {
         ...productBrand.toMap(),
+        if (brandLogoUrl != null) 'image': brandLogoUrl,
         if (brandLogoUrl != null) 'logo_url': brandLogoUrl,
       };
     }
@@ -194,6 +182,38 @@ class ProductModel {
         )
         .toList();
   }
+
+  void _applyBrand(dynamic rawBrand) {
+    if (rawBrand is! Map) return;
+    final brandData = Map<String, dynamic>.from(rawBrand);
+    final title = brandData['title'] ?? brandData['name'];
+    brand = GenericModel(
+      id: _asInt(brandData['id']),
+      title: title is String ? title : null,
+    );
+    brandLogoUrl = _firstUrl([
+      brandData['image'],
+      brandData['logo_url'],
+      brandData['image_url'],
+      brandData['logo'],
+    ]);
+  }
+}
+
+int? _asInt(dynamic value) {
+  if (value is int) return value;
+  if (value is num && value == value.toInt()) return value.toInt();
+  if (value is String) return int.tryParse(value.trim());
+  return null;
+}
+
+String? _firstUrl(List<dynamic> values) {
+  for (final value in values) {
+    if (value is! String) continue;
+    final url = value.trim();
+    if (url.isNotEmpty) return url;
+  }
+  return null;
 }
 
 class Dimensions {

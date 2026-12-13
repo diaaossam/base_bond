@@ -131,6 +131,14 @@ class OrderHelper {
     required double lat,
     required double lon,
   }) async {
+    if (!lat.isFinite ||
+        !lon.isFinite ||
+        lat < -90 ||
+        lat > 90 ||
+        lon < -180 ||
+        lon > 180) {
+      return;
+    }
     final Uri url = Uri.parse(
       'https://www.google.com/maps/search/?api=1&query=$lat,$lon',
     );

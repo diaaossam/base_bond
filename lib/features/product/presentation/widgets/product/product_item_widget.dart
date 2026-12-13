@@ -18,6 +18,7 @@ import '../../../../../core/extensions/color_extensions.dart';
 import '../../../../../widgets/image_picker/app_image.dart';
 import '../../../../../widgets/main_widget/app_text.dart';
 import '../../../data/models/response/product_model.dart';
+import '../compare/compare_product_button.dart';
 import '../product_details/quantity_design.dart';
 import 'like_button.dart';
 
@@ -122,6 +123,11 @@ class _ProductItemWidgetState extends State<ProductItemWidget> {
                             width: double.infinity,
                             height: double.infinity,
                           ),
+                  ),
+                  PositionedDirectional(
+                    top: 6.h,
+                    end: 6.w,
+                    child: CompareProductButton(product: widget.product),
                   ),
                   PositionedDirectional(
                     start: 4.w,

@@ -45,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     final popups = banners.where((banner) {
-      return banner.isPopup && !_shownPopupKeys.contains(_popupKey(banner));
+      return banner.isOverlay && !_shownPopupKeys.contains(_popupKey(banner));
     }).toList()..sort(_compareByDisplayOrder);
 
     if (popups.isEmpty) {

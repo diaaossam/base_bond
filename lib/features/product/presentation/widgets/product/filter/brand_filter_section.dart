@@ -1,6 +1,6 @@
 import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/core/extensions/app_localizations_extension.dart';
-import 'package:bond/core/global_models/generic_model.dart';
+import 'package:bond/features/product/data/models/response/brand_model.dart';
 import 'package:bond/features/product/presentation/cubit/brand/brand_cubit.dart';
 import 'package:bond/features/product/presentation/widgets/product/filter/filter_chip_widget.dart';
 import 'package:bond/features/product/presentation/widgets/product/filter/filter_section_title.dart';
@@ -28,7 +28,7 @@ class BrandFilterSection extends StatelessWidget {
         FilterSectionTitle(title: context.localizations.brand),
         BlocProvider(
           create: (context) => sl<BrandCubit>()..getBrands(),
-          child: BlocBuilder<BrandCubit, BaseState<List<GenericModel>>>(
+          child: BlocBuilder<BrandCubit, BaseState<List<BrandModel>>>(
             builder: (context, state) {
               if (state.isLoading) {
                 return SubstanceLoadingShimmer();
@@ -61,4 +61,3 @@ class BrandFilterSection extends StatelessWidget {
     );
   }
 }
-

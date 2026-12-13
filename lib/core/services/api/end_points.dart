@@ -1,6 +1,8 @@
 class EndPoints {
   ////////////////////// Public ///////////////////
   static const String sliders = "banners";
+  static const String homeSections = "home-sections";
+  static String homeSectionItems(num id) => "home-sections/$id/items";
   static const String categories = "categories";
   static const String activeSubstances = "active-substances";
   static const String brands = "brands";
@@ -19,7 +21,6 @@ class EndPoints {
 
   static const String prescriptionOrders = "prescription-orders";
   static const String insuranceOrder = "insurance-orders";
-
 
   ///////// Auth ////////////////////////
   static const String register = "auth/register";
@@ -49,7 +50,8 @@ class EndPoints {
   static const String language = "profile/language";
   static String pages(String id) => "pages/$id";
 
-  //////////////////// Chats & Support Tickets ///////////////////////
+  //////////////////// Support Tickets ///////////////////////
+  static const String realtimeToken = "realtime/token";
   static const String tickets = "tickets";
   static String ticketMessages(int ticketId) => "tickets/$ticketId/messages";
   static String ticketDetails(int ticketId) => "tickets/$ticketId";
@@ -62,6 +64,8 @@ class EndPoints {
   static const String orderQuote = "orders/quote";
 
   static const String products = "products";
+  static String similarProducts(num id) => "$products/$id/similar";
+  static const String productCompare = "products/compare";
   static const String validateCoupon = "coupons/validate";
   static const String orders = "orders";
   static const String favourites = "wishlist";

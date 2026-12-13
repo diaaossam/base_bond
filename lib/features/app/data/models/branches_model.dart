@@ -24,6 +24,18 @@ class BranchesModel {
   double? longitude;
   String? status;
 
+  bool get hasValidCoordinates {
+    final lat = latitude;
+    final lng = longitude;
+    if (lat == null || lng == null) return false;
+    return lat.isFinite &&
+        lng.isFinite &&
+        lat >= -90 &&
+        lat <= 90 &&
+        lng >= -180 &&
+        lng <= 180;
+  }
+
   static List<BranchesModel> fromJsonList(Map<String, dynamic> response) {
     final List<dynamic> dataList = response['data'] as List<dynamic>;
     return dataList

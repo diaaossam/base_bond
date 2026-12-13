@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'config/dependencies/injectable_dependencies.dart';
 import 'config/environment/environment_helper.dart';
 import 'core/bloc/helper/bloc_observer.dart';
 import 'core/services/firebase/firebase_helper.dart';
-import 'core/services/notification_service/notification_service.dart';
+import 'core/services/realtime/realtime_session.dart';
 import 'core/utils/api_config.dart';
 
 Future<void> initializeApp() async {
@@ -17,8 +17,8 @@ Future<void> initializeApp() async {
     DeviceOrientation.portraitDown,
   ]);
   await dotenv.load(fileName: Environment.fileName);
-  configureDependencies();
+  await configureDependencies();
   await ApiConfig().init();
+  sl<RealtimeSession>().attach();
   await FirebaseHelper().initFirebaseServices();
-  await NotificationService().initNotification();
 }

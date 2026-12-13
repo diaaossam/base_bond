@@ -7,6 +7,8 @@ import '../../../../core/global_models/generic_model.dart';
 import '../../../../core/services/network/error/failures.dart';
 import '../../../main/data/models/category_model.dart';
 import '../datasources/product_remote_data_source.dart';
+import '../models/response/brand_model.dart';
+import '../models/response/product_comparison_model.dart';
 
 @LazySingleton()
 class ProductRepositoryImpl with ApiHandlerMixin {
@@ -21,6 +23,10 @@ class ProductRepositoryImpl with ApiHandlerMixin {
       () => productRemoteDataSource.getProducts(params),
     );
     return response;
+  }
+
+  Future<Either<Failure, List<ProductModel>>> getSimilarProducts(num id) {
+    return handleApi(() => productRemoteDataSource.getSimilarProducts(id));
   }
 
   Future<Either<Failure, ProductModel>> getProductDetails(num id) async {
@@ -66,8 +72,16 @@ class ProductRepositoryImpl with ApiHandlerMixin {
     return response;
   }
 
-  Future<Either<Failure, List<GenericModel>>> getBrands() async {
-    final response = await handleApi(() => productRemoteDataSource.getBrands());
+  Future<Either<Failure, List<BrandModel>>> getBrands({
+    bool? featured,
+    bool? hasProducts,
+  }) async {
+    final response = await handleApi(
+      () => productRemoteDataSource.getBrands(
+        featured: featured,
+        hasProducts: hasProducts,
+      ),
+    );
     return response;
   }
 
@@ -83,6 +97,12 @@ class ProductRepositoryImpl with ApiHandlerMixin {
       () => productRemoteDataSource.getWishList(),
     );
     return response;
+  }
+
+  Future<Either<Failure, ProductComparison>> compareProducts(
+    List<num> ids,
+  ) async {
+    return handleApi(() => productRemoteDataSource.compareProducts(ids));
   }
 
   Future<Either<Failure, Unit>> notifyWhenAvailable(num productId) async {

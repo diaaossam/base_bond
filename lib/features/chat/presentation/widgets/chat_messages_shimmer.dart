@@ -22,18 +22,20 @@ class ChatMessagesShimmer extends StatelessWidget {
           final width = 0.4 + (random.nextDouble() * 0.35);
 
           return Align(
-            alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
+            alignment: isMe
+                ? AlignmentDirectional.centerEnd
+                : AlignmentDirectional.centerStart,
             child: Container(
               margin: EdgeInsets.only(bottom: 16.h),
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
               width: MediaQuery.of(context).size.width * width,
               decoration: BoxDecoration(
                 color: context.colorScheme.outline.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(20.r),
-                  topRight: Radius.circular(20.r),
-                  bottomLeft: isMe ? Radius.circular(20.r) : Radius.circular(4.r),
-                  bottomRight: isMe ? Radius.circular(4.r) : Radius.circular(20.r),
+                borderRadius: BorderRadiusDirectional.only(
+                  topStart: Radius.circular(20.r),
+                  topEnd: Radius.circular(20.r),
+                  bottomStart: isMe ? Radius.circular(20.r) : Radius.circular(4.r),
+                  bottomEnd: isMe ? Radius.circular(4.r) : Radius.circular(20.r),
                 ),
               ),
               child: Column(

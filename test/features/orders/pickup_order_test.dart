@@ -22,6 +22,7 @@ import 'package:bond/features/orders/data/repositories/order_repository_impl.dar
 import 'package:bond/features/orders/presentation/cubit/cart/cart_cubit.dart';
 import 'package:bond/features/orders/presentation/cubit/order_details_cubit.dart';
 import 'package:bond/features/orders/presentation/pages/order_details_page.dart';
+import 'package:bond/features/orders/presentation/widgets/order_details/order_details_info.dart';
 import 'package:bond/features/orders/presentation/widgets/cart/common/cart_body.dart';
 import 'package:bond/features/orders/presentation/widgets/cart/delivery/cart_location_design.dart';
 import 'package:bond/features/orders/presentation/widgets/cart/delivery/deleivery_option.dart';
@@ -74,6 +75,10 @@ class _Remote implements OrderRemoteDataSource {
     requests.add(placeOrderModel);
     return response.future;
   }
+
+  @override
+  Future<Orders> getOrderDetails({required int id}) async =>
+      Orders.fromJson(orderJson());
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -251,6 +256,58 @@ void main() {
     },
   );
 
+  test(
+    'order details keep branch coordinates and reject unsafe delivery data',
+    () {
+      final pickup = Orders.fromJson(orderJson());
+      expect(pickup.pharmacyBranch?.latitude, 30.1);
+      expect(pickup.pharmacyBranch?.longitude, 31.2);
+      expect(pickup.pharmacyBranch?.hasValidCoordinates, isTrue);
+      expect(pickup.deliveryAddress, 'Branch street');
+      expect(pickup.customerAddress, 'Saved home address');
+
+      final home = Orders.fromJson(orderJson(method: 'home_delivery'));
+      expect(home.pharmacyBranch, isNull);
+      expect(home.deliveryAddress, 'Saved home address');
+
+      final missingBranch = Orders.fromJson({
+        ...orderJson(),
+        'pharmacy_branch': null,
+        'pharmacy_branch_id': null,
+      });
+      expect(missingBranch.deliveryMethod, DeliveryMethod.pharmacy_pickup);
+      expect(missingBranch.branchName, isNull);
+      expect(missingBranch.deliveryAddress, isNull);
+
+      final invalid = Orders.fromJson({
+        ...orderJson(),
+        'pharmacy_branch': {
+          'id': 7,
+          'title': 'Pickup branch',
+          'address': 'Branch street',
+          'lat': 'north',
+          'lng': 200,
+        },
+      });
+      expect(invalid.pharmacyBranch?.latitude, isNull);
+      expect(invalid.pharmacyBranch?.hasValidCoordinates, isFalse);
+
+      final unknown = Orders.fromJson(orderJson(method: 'courier'));
+      expect(unknown.deliveryMethod, isNull);
+      expect(unknown.deliveryAddress, isNull);
+
+      final malformed = Orders.fromJson({
+        'id': 1,
+        'delivery_way': 'pharmacy_pickup',
+        'pharmacy_branch': 'x',
+        'address': 'Saved home address',
+      });
+      expect(malformed.pharmacyBranch, isNull);
+      expect(malformed.deliveryMethod, DeliveryMethod.pharmacy_pickup);
+      expect(malformed.deliveryAddress, isNull);
+    },
+  );
+
   testWidgets(
     'pickup survives loading and places the selected branch without shipping address',
     (tester) async {
@@ -389,6 +446,109 @@ void main() {
         expect(find.text('61 ${S.current.egp}'), findsOneWidget);
         expect(find.text('Saved home address'), findsOneWidget);
         expect(find.text('Pickup branch'), findsNothing);
+        expect(tester.takeException(), isNull);
+      },
+    );
+    testWidgets('home delivery details keep the customer address in $locale', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        OrderDetailsInfo(
+          orders: Orders.fromJson(orderJson(method: 'home_delivery')),
+        ),
+        locale: locale,
+      );
+      expect(find.text(S.current.homeDelivery), findsOneWidget);
+      expect(find.text(S.current.address), findsOneWidget);
+      expect(find.text('Saved home address'), findsOneWidget);
+      expect(find.text('Pickup branch'), findsNothing);
+      expect(
+        find.byKey(const ValueKey('order-branch-directions')),
+        findsNothing,
+      );
+      if (locale == 'ar') {
+        expect(
+          Directionality.of(tester.element(find.byType(OrderDetailsInfo))),
+          TextDirection.rtl,
+        );
+      }
+      expect(tester.takeException(), isNull);
+    });
+    testWidgets('pickup details show the branch and directions in $locale', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        OrderDetailsInfo(orders: Orders.fromJson(orderJson())),
+        locale: locale,
+      );
+      expect(find.text(S.current.pharmacyPickup), findsWidgets);
+      expect(find.text(S.current.pharmacyAddress), findsOneWidget);
+      expect(find.text('Pickup branch'), findsOneWidget);
+      expect(find.text('Branch street'), findsOneWidget);
+      expect(find.text(S.current.homeDelivery), findsNothing);
+      expect(find.text('Saved home address'), findsNothing);
+      expect(find.text(S.current.trackOnMap), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('order-branch-directions')),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    });
+    testWidgets(
+      'missing branch data and invalid coordinates stay hidden in $locale',
+      (tester) async {
+        await pump(
+          tester,
+          OrderDetailsInfo(
+            orders: Orders.fromJson({
+              ...orderJson(),
+              'pharmacy_branch': null,
+              'pharmacy_branch_id': null,
+            }),
+          ),
+          locale: locale,
+        );
+        expect(find.text(S.current.pharmacyPickup), findsOneWidget);
+        expect(find.text('Saved home address'), findsNothing);
+        expect(
+          find.byKey(const ValueKey('order-branch-directions')),
+          findsNothing,
+        );
+        await pump(
+          tester,
+          OrderDetailsInfo(
+            orders: Orders.fromJson({
+              ...orderJson(),
+              'pharmacy_branch': {
+                'id': 7,
+                'title': 'Pickup branch',
+                'address': 'Branch street',
+                'lat': 91,
+                'lng': 31.2,
+              },
+            }),
+          ),
+          locale: locale,
+        );
+        expect(find.text('Pickup branch'), findsOneWidget);
+        expect(find.text('Branch street'), findsOneWidget);
+        expect(find.text('Saved home address'), findsNothing);
+        expect(
+          find.byKey(const ValueKey('order-branch-directions')),
+          findsNothing,
+        );
+        await pump(
+          tester,
+          OrderDetailsInfo(
+            orders: Orders.fromJson(orderJson(method: 'courier')),
+          ),
+          locale: locale,
+        );
+        expect(find.text(S.current.homeDelivery), findsNothing);
+        expect(find.text(S.current.pharmacyPickup), findsNothing);
+        expect(find.text('Saved home address'), findsNothing);
         expect(tester.takeException(), isNull);
       },
     );

@@ -1,11 +1,13 @@
 import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/core/extensions/app_localizations_extension.dart';
 import 'package:bond/features/orders/data/models/request/cart_params.dart';
+import 'package:bond/features/product/presentation/cubit/compare/compare_selection_cubit.dart';
 import 'package:bond/features/product/presentation/cubit/details/product_details_cubit.dart';
 import 'package:bond/widgets/main_widget/app_text.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:bond/features/product/data/models/response/product_model.dart';
 import 'package:bond/features/product/presentation/widgets/product_details/product_header_section.dart';
+import 'package:bond/features/product/presentation/widgets/product_details/similar_products_section.dart';
 import 'package:bond/features/product/presentation/widgets/product_details/product_image_gallery.dart';
 import 'package:bond/features/product/presentation/widgets/product_details/product_info_section.dart';
 import 'package:bond/features/product/presentation/widgets/product_details/product_price_section.dart';
@@ -79,8 +81,31 @@ class ProductDetailsBody extends StatelessWidget {
                           ProductPriceSection(product: product),
                           SizedBox(height: 24.h),
                           ProductInfoSection(product: product),
-                          SizedBox(height: 40.h), // Space// r bottom buttons
                         ]),
+                      ),
+                    ),
+                    SliverToBoxAdapter(
+                      child: SimilarProductsSection(productId: product.id ?? 0),
+                    ),
+                    SliverToBoxAdapter(
+                      child: Builder(
+                        builder: (context) {
+                          final selection = lookupCompareSelection(context);
+                          if (selection == null) {
+                            return SizedBox(height: 40.h);
+                          }
+                          return BlocBuilder<
+                            CompareSelectionCubit,
+                            CompareSelectionState
+                          >(
+                            bloc: selection,
+                            builder: (context, state) {
+                              return SizedBox(
+                                height: state.products.isEmpty ? 40.h : 128.h,
+                              );
+                            },
+                          );
+                        },
                       ),
                     ),
                   ],

@@ -1,5 +1,7 @@
 import 'package:bond/core/services/api/converters_helper.dart';
 import 'package:bond/core/services/api/end_points.dart';
+import 'package:bond/features/chat/data/models/response/ticket_messages_page.dart';
+import 'package:bond/features/chat/data/ticket_message_query.dart';
 import 'package:injectable/injectable.dart';
 import '../../../../core/services/api/dio_consumer.dart';
 import '../models/response/ticket_model.dart';
@@ -13,7 +15,12 @@ abstract class ChatRemoteDataSource {
     required String message,
   });
 
-  Future<List<MessageModel>> getTicketDetails({required int ticketId});
+  Future<TicketMessagesPage> getMessages({
+    required int ticketId,
+    int? afterId,
+    int? beforeId,
+    int limit = 50,
+  });
 
   Future<MessageModel> sendMessage({
     required int ticketId,
@@ -58,13 +65,24 @@ class ChatRemoteDataSourceImpl implements ChatRemoteDataSource {
   }
 
   @override
-  Future<List<MessageModel>> getTicketDetails({required int ticketId}) async {
-    return await dioConsumer
-        .get<List<MessageModel>>(EndPoints.ticketDetails(ticketId))
-        .factory(
-          (json) => ConvertersHelper.fromJsonList(json, MessageModel.fromJson),
+  Future<TicketMessagesPage> getMessages({
+    required int ticketId,
+    int? afterId,
+    int? beforeId,
+    int limit = 50,
+  }) async {
+    final response = await dioConsumer
+        .get<TicketMessagesPage>(
+          EndPoints.ticketMessages(ticketId),
+          params: ticketMessageQuery(
+            afterId: afterId,
+            beforeId: beforeId,
+            limit: limit,
+          ),
         )
+        .factory(TicketMessagesPage.fromResponse)
         .execute();
+    return response as TicketMessagesPage;
   }
 
   @override

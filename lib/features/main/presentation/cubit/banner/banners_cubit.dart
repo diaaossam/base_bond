@@ -12,9 +12,12 @@ class BannersCubit extends Cubit<BaseState<List<BannersModel>>> {
     getBanners();
   }
 
-  Future<void> getBanners() async {
+  Future<void> getBanners({List<String>? types, String? position}) async {
     emit(state.copyWith(status: BaseStatus.loading));
-    final response = await mainRepositoryImpl.getAllBanners();
+    final response = await mainRepositoryImpl.getAllBanners(
+      types: types ?? BannersModel.supportedTypes,
+      position: position,
+    );
     response.fold(
       (failure) => emit(
         state.copyWith(status: BaseStatus.failure, error: failure.message),

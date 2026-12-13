@@ -5,7 +5,10 @@ import 'package:bond/core/extensions/app_localizations_extension.dart';
 import 'package:bond/core/extensions/color_extensions.dart';
 import 'package:bond/features/orders/presentation/cubit/cart/cart_cubit.dart';
 import 'package:bond/features/product/data/models/response/product_model.dart';
+import 'package:bond/features/product/data/repositories/product_repository_impl.dart';
 import 'package:bond/features/product/presentation/cubit/details/product_details_cubit.dart';
+import 'package:bond/features/product/presentation/cubit/similar/similar_products_cubit.dart';
+import 'package:bond/features/product/presentation/cubit/wishlist/wishlist_cubit.dart';
 import 'package:bond/features/product/presentation/widgets/product_details/product_details_body.dart';
 import 'package:bond/widgets/app_bar/custom_app_bar.dart';
 import 'package:bond/widgets/main_widget/app_text.dart';
@@ -27,10 +30,19 @@ class ProductDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) =>
-          sl<ProductDetailsCubit>()
-            ..getProductDetails(id: product.id ?? 0, productModel: product),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) =>
+              sl<ProductDetailsCubit>()
+                ..getProductDetails(id: product.id ?? 0, productModel: product),
+        ),
+        BlocProvider(
+          create: (context) =>
+              SimilarProductsCubit(sl<ProductRepositoryImpl>()),
+        ),
+        BlocProvider(create: (context) => sl<WishlistCubit>()),
+      ],
       child: Scaffold(
         backgroundColor: context.colorScheme.surface,
         appBar: CustomAppBar(

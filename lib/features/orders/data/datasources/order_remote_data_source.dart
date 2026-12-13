@@ -109,9 +109,13 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
   }
 
   @override
-  Future<Orders> getOrderDetails({required int id}) {
-    // TODO: implement getOrderDetails
-    throw UnimplementedError();
+  Future<Orders> getOrderDetails({required int id}) async {
+    final data = await dioConsumer
+        .get<Orders>('${EndPoints.orders}/$id')
+        .headers(ApiLanguageHeaders.arabicOrEnglish())
+        .factory((json) => Orders.fromJson(json['data']))
+        .execute();
+    return data;
   }
 
   @override

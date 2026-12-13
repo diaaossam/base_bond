@@ -19,6 +19,7 @@ import '../../../../../core/extensions/color_extensions.dart';
 import '../../../../../widgets/image_picker/app_image.dart';
 import '../../../../../widgets/main_widget/app_text.dart';
 import '../../../data/models/response/product_model.dart';
+import '../compare/compare_product_button.dart';
 import '../product_details/quantity_design.dart';
 import 'like_button.dart';
 
@@ -139,6 +140,16 @@ class _ProductItemHorizontalWidgetState
                       product: widget.product,
                       compact: true,
                     ),
+                  ),
+                  PositionedDirectional(
+                    top:
+                        widget.product.promoPrice == null &&
+                            widget.product.discountPercentage != null &&
+                            widget.product.discountPercentage != 0
+                        ? 42.h
+                        : 6.h,
+                    start: 6.w,
+                    child: CompareProductButton(product: widget.product),
                   ),
                   PositionedDirectional(
                     top: 6.h,

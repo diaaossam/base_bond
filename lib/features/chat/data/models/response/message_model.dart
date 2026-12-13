@@ -1,3 +1,5 @@
+import 'package:bond/core/services/realtime/realtime_ids.dart';
+
 class MessageModel {
   MessageModel({
       this.id, 
@@ -8,12 +10,12 @@ class MessageModel {
       this.createdAt,});
 
   MessageModel.fromJson(dynamic json) {
-    id = json['id'];
-    message = json['message'];
-    user = json['user'] != null ? User.fromJson(json['user']) : null;
+    id = realtimeId(json['id']);
+    message = json['message']?.toString();
+    user = json['user'] is Map ? User.fromJson(json['user']) : null;
     admin = json['admin'];
-    isAdmin = json['is_admin'];
-    createdAt = json['created_at'];
+    isAdmin = _asBool(json['is_admin']);
+    createdAt = json['created_at']?.toString();
   }
   num? id;
   String? message;
@@ -55,8 +57,8 @@ class User {
       this.name,});
 
   User.fromJson(dynamic json) {
-    id = json['id'];
-    name = json['name'];
+    id = realtimeId(json['id']);
+    name = json['name']?.toString();
   }
   num? id;
   String? name;
@@ -72,4 +74,15 @@ User copyWith({  num? id,
     return map;
   }
 
+}
+
+bool? _asBool(dynamic value) {
+  if (value is bool) return value;
+  if (value is num) return value != 0;
+  if (value is String) {
+    final text = value.trim().toLowerCase();
+    if (text == 'true' || text == '1') return true;
+    if (text == 'false' || text == '0') return false;
+  }
+  return null;
 }

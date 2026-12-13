@@ -6,6 +6,7 @@ import 'package:bond/gen/assets.gen.dart';
 import 'package:bond/widgets/image_picker/app_image.dart';
 import 'package:bond/widgets/main_widget/app_text.dart';
 import 'package:bond/features/product/data/models/response/product_model.dart';
+import 'package:bond/features/product/presentation/widgets/compare/compare_product_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -30,6 +31,7 @@ class ProductHeaderSection extends StatelessWidget {
           fontWeight: FontWeight.w700,
           maxLines: 2,
         ),
+        CompareProductButton(product: product, labeled: true),
         if (brandName.isNotEmpty || brandLogo.isNotEmpty) ...[
           SizedBox(height: 12.h),
           ProductBrandCard(

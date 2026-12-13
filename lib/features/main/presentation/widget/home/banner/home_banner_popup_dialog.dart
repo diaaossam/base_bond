@@ -1,12 +1,10 @@
 import 'dart:math' as math;
 
-import 'package:auto_route/auto_route.dart';
-import 'package:bond/config/router/app_router.gr.dart';
 import 'package:bond/core/extensions/app_localizations_extension.dart';
 import 'package:bond/features/main/data/models/banners_model.dart';
-import 'package:bond/features/product/data/models/request/product_params.dart';
 import 'package:flutter/material.dart';
 
+import 'banner_navigation.dart';
 import 'popup_campaign_artwork.dart';
 
 class HomeBannerPopupDialog extends StatelessWidget {
@@ -56,7 +54,8 @@ class HomeBannerPopupDialog extends StatelessWidget {
     final image = banner.imageUrl?.trim().isNotEmpty == true
         ? banner.imageUrl!.trim()
         : banner.image?.trim() ?? '';
-    final hasProducts = banner.ids?.isNotEmpty == true;
+    final showProductsAction =
+        BannerLink.resolve(banner)?.opensProductList == true;
     final productsLabel = context.localizations.products;
 
     return SafeArea(
@@ -81,18 +80,20 @@ class HomeBannerPopupDialog extends StatelessWidget {
                         label: [
                           if (title.isNotEmpty) title,
                           if (description.isNotEmpty) description,
-                          if (hasProducts) productsLabel,
+                          if (showProductsAction) productsLabel,
                         ].join('\n'),
                         child: InkWell(
-                          onTap: hasProducts
-                              ? () => _openProducts(context)
-                              : null,
+                          onTap: BannerLink.resolve(banner) == null
+                              ? null
+                              : () => _openLinkedContent(context),
                           child: PopupCampaignArtwork(
                             image: image,
                             placeholderSize: placeholderSize,
                             title: title,
                             description: description,
-                            productsLabel: hasProducts ? productsLabel : null,
+                            productsLabel: showProductsAction
+                                ? productsLabel
+                                : null,
                           ),
                         ),
                       ),
@@ -130,18 +131,13 @@ class HomeBannerPopupDialog extends StatelessWidget {
     );
   }
 
-  void _openProducts(BuildContext context) {
+  void _openLinkedContent(BuildContext context) {
     final route = ModalRoute.of(context);
     if (route?.isCurrent != true) return;
+    if (BannerLink.resolve(banner) == null) return;
 
     Navigator.of(context).pop(true);
     if (!parentContext.mounted) return;
-    parentContext.router.push(
-      AllProductsRoute(
-        title: parentContext.localizations.products,
-        initialParams: ProductParams(page: 1, ids: banner.ids),
-        fromHome: true,
-      ),
-    );
+    openBannerLink(parentContext, banner);
   }
 }

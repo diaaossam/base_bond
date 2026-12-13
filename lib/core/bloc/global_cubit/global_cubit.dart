@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui';
 
 import 'package:bond/core/bloc/helper/base_state.dart';
@@ -7,14 +8,16 @@ import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../enum/language.dart';
+import '../../services/language/language_sync.dart';
 import '../../utils/api_config.dart';
 import '../../utils/app_strings.dart';
 
 @Injectable()
 class GlobalCubit extends Cubit<BaseState<void>> {
   final SharedPreferences sharedPreferences;
+  final LanguageSync languageSync;
 
-  GlobalCubit(this.sharedPreferences) : super(BaseState());
+  GlobalCubit(this.sharedPreferences, this.languageSync) : super(BaseState());
 
   Future<void> getAppSettings() async {
     try {
@@ -40,6 +43,7 @@ class GlobalCubit extends Cubit<BaseState<void>> {
           : ThemeMode.light;
 
       emit(state.copyWith(status: BaseStatus.success));
+      unawaited(languageSync.retryPending());
     } catch (error) {
       emit(state.copyWith(status: BaseStatus.failure));
     }
@@ -58,6 +62,7 @@ class GlobalCubit extends Cubit<BaseState<void>> {
     language = lang;
     await ApiConfig().init();
     emit(state.success());
+    await languageSync.remember(lang.name);
   }
 
   //////////////////// Theme ///////////////////////

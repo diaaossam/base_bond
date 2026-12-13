@@ -47,6 +47,8 @@ import 'package:bond/features/main/presentation/pages/categories_details_screen.
 import 'package:bond/features/main/presentation/pages/categories_screen.dart'
     as _i9;
 import 'package:bond/features/main/presentation/pages/home_screen.dart' as _i14;
+import 'package:bond/features/main/presentation/pages/home_section_items_screen.dart'
+    as _i49;
 import 'package:bond/features/main/presentation/pages/main_layout.dart' as _i19;
 import 'package:bond/features/main/presentation/pages/our_branches.dart'
     as _i24;
@@ -81,6 +83,8 @@ import 'package:bond/features/product/presentation/pages/image_preivew_screen.da
     as _i15;
 import 'package:bond/features/product/presentation/pages/product_details_screen.dart'
     as _i30;
+import 'package:bond/features/product/presentation/pages/product_comparison_screen.dart'
+    as _i50;
 import 'package:bond/features/promotions/presentation/pages/all_bundles_screen.dart'
     as _i3;
 import 'package:bond/features/promotions/presentation/pages/all_offers_screen.dart'
@@ -1321,6 +1325,95 @@ class SupportChatRoute extends _i38.PageRouteInfo<void> {
     name,
     builder: (data) {
       return const _i36.SupportChatScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [_i49.HomeSectionItemsScreen]
+class HomeSectionItemsRoute
+    extends _i38.PageRouteInfo<HomeSectionItemsRouteArgs> {
+  HomeSectionItemsRoute({
+    _i39.Key? key,
+    required num sectionId,
+    required String title,
+    required String itemType,
+    List<_i38.PageRouteInfo>? children,
+  }) : super(
+         HomeSectionItemsRoute.name,
+         args: HomeSectionItemsRouteArgs(
+           key: key,
+           sectionId: sectionId,
+           title: title,
+           itemType: itemType,
+         ),
+         initialChildren: children,
+       );
+
+  static const String name = 'HomeSectionItemsRoute';
+
+  static _i38.PageInfo page = _i38.PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<HomeSectionItemsRouteArgs>();
+      return _i49.HomeSectionItemsScreen(
+        key: args.key,
+        sectionId: args.sectionId,
+        title: args.title,
+        itemType: args.itemType,
+      );
+    },
+  );
+}
+
+class HomeSectionItemsRouteArgs {
+  const HomeSectionItemsRouteArgs({
+    this.key,
+    required this.sectionId,
+    required this.title,
+    required this.itemType,
+  });
+
+  final _i39.Key? key;
+
+  final num sectionId;
+
+  final String title;
+
+  final String itemType;
+
+  @override
+  String toString() {
+    return 'HomeSectionItemsRouteArgs{key: $key, sectionId: $sectionId, title: $title, itemType: $itemType}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! HomeSectionItemsRouteArgs) return false;
+    return key == other.key &&
+        sectionId == other.sectionId &&
+        title == other.title &&
+        itemType == other.itemType;
+  }
+
+  @override
+  int get hashCode =>
+      key.hashCode ^ sectionId.hashCode ^ title.hashCode ^ itemType.hashCode;
+}
+
+/// generated route for
+/// [_i50.ProductComparisonScreen]
+class ProductComparisonRoute extends _i38.PageRouteInfo<void> {
+  const ProductComparisonRoute({List<_i38.PageRouteInfo>? children})
+    : super(ProductComparisonRoute.name, initialChildren: children);
+
+  static const String name = 'ProductComparisonRoute';
+
+  static _i38.PageInfo page = _i38.PageInfo(
+    name,
+    builder: (data) {
+      return const _i50.ProductComparisonScreen();
     },
   );
 }

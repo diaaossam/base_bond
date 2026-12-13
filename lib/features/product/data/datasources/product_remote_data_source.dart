@@ -7,11 +7,16 @@ import '../../../../core/global_models/generic_model.dart';
 import '../../../../core/services/api/dio_consumer.dart';
 import '../../../../core/services/api/end_points.dart';
 import '../../../main/data/models/category_model.dart';
+import '../models/request/compare_products_params.dart';
+import '../models/response/brand_model.dart';
+import '../models/response/product_comparison_model.dart';
 
 abstract class ProductRemoteDataSource {
   Future<List<ProductModel>> getProducts(ProductParams params);
 
   Future<ProductModel> getProductDetails(num id);
+
+  Future<List<ProductModel>> getSimilarProducts(num id);
 
   Future<List<CategoryModel>> getCategories();
 
@@ -22,7 +27,7 @@ abstract class ProductRemoteDataSource {
     required num categoryId,
   });
 
-  Future<List<GenericModel>> getBrands();
+  Future<List<BrandModel>> getBrands({bool? featured, bool? hasProducts});
 
   Future<List<GenericModel>> getActiveSubstances();
 
@@ -31,6 +36,15 @@ abstract class ProductRemoteDataSource {
   Future<List<ProductModel>> getWishList();
 
   Future<Unit> notifyWhenAvailable(num productId);
+
+  Future<ProductComparison> compareProducts(List<num> ids);
+}
+
+const int similarProductsLimit = 10;
+
+List<ProductModel> parseSimilarProducts(Map<String, dynamic> json) {
+  if (json['data'] is! List) return const [];
+  return ProductModel.fromJsonList(json);
 }
 
 @Injectable(as: ProductRemoteDataSource)
@@ -59,10 +73,16 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
   }
 
   @override
-  Future<List<GenericModel>> getBrands() async {
+  Future<List<BrandModel>> getBrands({
+    bool? featured,
+    bool? hasProducts,
+  }) async {
     return await dioConsumer
         .get(EndPoints.brands)
-        .factory(GenericModel.fromJsonList)
+        .params(
+          BrandParams(featured: featured, hasProducts: hasProducts).toJson(),
+        )
+        .factory(BrandModel.fromJsonList)
         .execute();
   }
 
@@ -80,6 +100,17 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
           ),
         )
         .execute();
+  }
+
+  @override
+  Future<List<ProductModel>> getSimilarProducts(num id) async {
+    final data = await dioConsumer
+        .get<List<ProductModel>>(EndPoints.similarProducts(id))
+        .headers(ApiLanguageHeaders.arabicOrEnglish())
+        .params(const {'limit': similarProductsLimit})
+        .factory(parseSimilarProducts)
+        .execute();
+    return data;
   }
 
   @override
@@ -133,6 +164,17 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
         .factory(GenericModel.fromJsonList)
         .execute();
 
+    return data;
+  }
+
+  @override
+  Future<ProductComparison> compareProducts(List<num> ids) async {
+    final data = await dioConsumer
+        .get<ProductComparison>(EndPoints.productCompare)
+        .headers(ApiLanguageHeaders.arabicOrEnglish())
+        .params(CompareProductsParams(ids).toJson())
+        .factory(ProductComparison.fromJson)
+        .execute();
     return data;
   }
 

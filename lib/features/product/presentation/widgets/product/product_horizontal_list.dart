@@ -11,12 +11,13 @@ import 'product_item_horizontal_widget.dart';
 class ProductHorizontalList extends StatefulWidget {
   final List<ProductModel> products;
   final int maxItems;
-  final double ? height;
+  final double? height;
 
-  const   ProductHorizontalList({
+  const ProductHorizontalList({
     super.key,
     required this.products,
-    this.maxItems = 6, this.height,
+    this.maxItems = 6,
+    this.height,
   });
 
   @override
@@ -45,7 +46,7 @@ class _ProductHorizontalListState extends State<ProductHorizontalList>
           parent: _controller,
           curve: Interval(
             index * 0.1,
-            0.3 + (index * 0.1),
+            (0.3 + (index * 0.1)).clamp(index * 0.1, 1).toDouble(),
             curve: Curves.easeOut,
           ),
         ),
@@ -59,7 +60,7 @@ class _ProductHorizontalListState extends State<ProductHorizontalList>
           parent: _controller,
           curve: Interval(
             index * 0.1,
-            0.3 + (index * 0.1),
+            (0.3 + (index * 0.1)).clamp(index * 0.1, 1).toDouble(),
             curve: Curves.easeOutCubic,
           ),
         ),
