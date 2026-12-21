@@ -11,12 +11,14 @@ class NotificationItemWidget extends StatefulWidget {
   final NotificationModel notification;
   final int index;
   final VoidCallback onDelete;
+  final VoidCallback onTap;
 
   const NotificationItemWidget({
     super.key,
     required this.notification,
     required this.index,
     required this.onDelete,
+    required this.onTap,
   });
 
   @override
@@ -69,6 +71,17 @@ class _NotificationItemWidgetState extends State<NotificationItemWidget>
   }
 
   @override
+  void didUpdateWidget(covariant NotificationItemWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.notification.isRead == widget.notification.isRead) return;
+    if (widget.notification.isRead == true) {
+      _pulseController.stop();
+    } else {
+      _pulseController.repeat(reverse: true);
+    }
+  }
+
+  @override
   void dispose() {
     _pulseController.dispose();
     _deleteController.dispose();
@@ -97,9 +110,7 @@ class _NotificationItemWidgetState extends State<NotificationItemWidget>
         onDismissed: (_) => widget.onDelete(),
         background: _buildDismissBackground(context),
         child: GestureDetector(
-          onTap: () {
-            // Handle notification tap
-          },
+          onTap: widget.onTap,
           child: AnimatedBuilder(
             animation: _pulseAnimation,
             builder: (context, child) {
@@ -113,7 +124,9 @@ class _NotificationItemWidgetState extends State<NotificationItemWidget>
                               alpha: 0.15 + (_pulseAnimation.value * 0.1),
                             )
                           : colorScheme.shadow.withValues(alpha: 0.08),
-                      blurRadius: isUnread ? 20 + (_pulseAnimation.value * 10) : 15,
+                      blurRadius: isUnread
+                          ? 20 + (_pulseAnimation.value * 10)
+                          : 15,
                       spreadRadius: isUnread ? _pulseAnimation.value * 2 : 0,
                       offset: const Offset(0, 4),
                     ),
@@ -389,4 +402,3 @@ class _NotificationItemWidgetState extends State<NotificationItemWidget>
     );
   }
 }
-

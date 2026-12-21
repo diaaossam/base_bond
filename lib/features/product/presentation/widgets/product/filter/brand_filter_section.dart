@@ -12,7 +12,7 @@ import '../../active_substance/substance_loading_shimmer.dart';
 
 class BrandFilterSection extends StatelessWidget {
   final int? selectedBrandId;
-  final Function(int?) onBrandSelected;
+  final ValueChanged<int?>? onBrandSelected;
 
   const BrandFilterSection({
     super.key,
@@ -33,6 +33,12 @@ class BrandFilterSection extends StatelessWidget {
               if (state.isLoading) {
                 return SubstanceLoadingShimmer();
               }
+              if (state.isFailure) {
+                return TextButton(
+                  onPressed: () => context.read<BrandCubit>().getBrands(),
+                  child: Text(context.localizations.discoveryTryAgain),
+                );
+              }
               final brands = state.data ?? [];
               return Wrap(
                 spacing: 8.w,
@@ -41,7 +47,9 @@ class BrandFilterSection extends StatelessWidget {
                   FilterChipWidget(
                     label: context.localizations.all,
                     isSelected: selectedBrandId == null,
-                    onTap: () => onBrandSelected(null),
+                    onTap: onBrandSelected == null
+                        ? null
+                        : () => onBrandSelected!(null),
                   ),
                   ...brands.map((brand) {
                     final id = brand.id;
@@ -49,7 +57,9 @@ class BrandFilterSection extends StatelessWidget {
                     return FilterChipWidget(
                       label: brand.title ?? '',
                       isSelected: isSelected,
-                      onTap: () => onBrandSelected(isSelected ? null : id),
+                      onTap: onBrandSelected == null
+                          ? null
+                          : () => onBrandSelected!(isSelected ? null : id),
                     );
                   }),
                 ],

@@ -194,6 +194,7 @@ class _ProductListItemWidgetState extends State<ProductListItemWidget>
                                     start: 8.w,
                                   ),
                                   child: LikeButtonDesign(
+                          productId: widget.product.id,
                                     onTapped: widget.onFavTapped,
                                     isLiked: widget.isLiked,
                                   ),

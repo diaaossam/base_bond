@@ -211,7 +211,7 @@ void main() {
       final close = tester.getRect(find.byIcon(Icons.close_rounded));
       expect(artwork, image);
       expect(image.size, const Size.square(292.5));
-      expect(image.topCenter, const Offset(195, 48));
+      expect(image.center, const Offset(195, 417));
       expect(close.center, Offset(image.right - 24, image.top + 24));
       expect(find.text('parkville'), findsNothing);
       expect(find.text('discount 30%'), findsNothing);
@@ -231,7 +231,8 @@ void main() {
     final image = tester.getRect(find.byType(RawImage));
     expect(image.height, closeTo(214, 0.01));
     expect(image.width / image.height, closeTo(2 / 3, 0.001));
-    expect(image.top, closeTo(48, 0.01));
+    expect(image.center.dx, closeTo(284, 0.01));
+    expect(image.center.dy, closeTo(155, 0.01));
     expect(tester.takeException(), isNull);
   });
 

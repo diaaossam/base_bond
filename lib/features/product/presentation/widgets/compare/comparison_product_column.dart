@@ -127,6 +127,7 @@ class ComparisonProductColumn extends StatelessWidget {
               Expanded(child: _CartAction(product: product)),
               SizedBox(width: 4.w),
               LikeButtonDesign(
+                productId: product.id,
                 isLiked: product.isAddedToFavourite == true,
                 size: 26,
                 padding: 2,
@@ -145,7 +146,7 @@ class ComparisonProductColumn extends StatelessWidget {
       return;
     }
     product.isAddedToFavourite = liked;
-    context.read<WishlistCubit>().toggleWishList(productId: product.id ?? 0);
+    context.read<WishlistCubit>().toggleWishList(productId: product.id ?? 0, liked: liked);
   }
 }
 

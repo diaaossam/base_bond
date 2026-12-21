@@ -95,7 +95,7 @@ class ProductInfoSection extends StatelessWidget {
                   onTap: () {
                     context.router.push(AllProductsRoute(
                         title: product.subCategory?.title ?? "",
-                        initialParams: ProductParams(subCategoryId: product.subCategory?.id)));
+                        initialParams: ProductParams(categoryId: product.category?.id, subCategoryId: product.subCategory?.id)));
                   },
                   child: _buildInfoRow(
                     context,
@@ -111,7 +111,7 @@ class ProductInfoSection extends StatelessWidget {
                   onTap: () {
                     context.router.push(AllProductsRoute(
                         title: product.division?.title ?? "",
-                        initialParams: ProductParams(subCategoryId: product.division?.id)));
+                        initialParams: ProductParams(categoryId: product.category?.id, subCategoryId: product.subCategory?.id, divisionId: product.division?.id)));
                   },
                   child: _buildInfoRow(
                     context,

@@ -1,7 +1,8 @@
 import 'package:bond/config/dependencies/injectable_dependencies.dart';
 import 'package:bond/core/services/keyboard_dismis.dart';
-import 'package:bond/core/services/notification_service/ticket_notifications.dart';
+import 'package:bond/core/services/notification_service/notification_navigation.dart';
 import 'package:bond/core/services/realtime/realtime_session.dart';
+import 'package:bond/core/utils/api_config.dart';
 import 'package:bond/features/product/presentation/widgets/compare/compare_selection_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -72,6 +73,7 @@ class MyApp extends StatelessWidget {
                         child: CompareSelectionOverlay(
                           router: _appRouter,
                           child: _RealtimeLifecycle(
+                            router: _appRouter,
                             child: child ?? const SizedBox.shrink(),
                           ),
                         ),
@@ -101,7 +103,9 @@ class MyApp extends StatelessWidget {
 }
 
 class _RealtimeLifecycle extends StatefulWidget {
-  const _RealtimeLifecycle({required this.child});
+  const _RealtimeLifecycle({required this.router, required this.child});
+
+  final AppRouter router;
 
   final Widget child;
 
@@ -115,14 +119,16 @@ class _RealtimeLifecycleState extends State<_RealtimeLifecycle>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      TicketNotifications.flush();
-    });
+    widget.router.addListener(_onNavigationReady);
+    ApiConfig.changes.addListener(_onNavigationReady);
+    _onNavigationReady();
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    widget.router.removeListener(_onNavigationReady);
+    ApiConfig.changes.removeListener(_onNavigationReady);
     super.dispose();
   }
 
@@ -130,9 +136,11 @@ class _RealtimeLifecycleState extends State<_RealtimeLifecycle>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       sl<RealtimeSession>().onResume();
-      TicketNotifications.flush();
+      _onNavigationReady();
     }
   }
+
+  void _onNavigationReady() => NotificationNavigation.instance.scheduleFlush();
 
   @override
   Widget build(BuildContext context) => widget.child;

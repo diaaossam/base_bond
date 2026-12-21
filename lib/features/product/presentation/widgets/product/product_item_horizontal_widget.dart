@@ -155,6 +155,7 @@ class _ProductItemHorizontalWidgetState
                     top: 6.h,
                     end: 6.w,
                     child: LikeButtonDesign(
+                          productId: widget.product.id,
                       onTapped: widget.onFavTapped,
                       isLiked: widget.isLiked,
                       size: 28,

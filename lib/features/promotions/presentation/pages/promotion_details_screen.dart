@@ -138,29 +138,7 @@ class _PromotionDetailsBodyState extends State<_PromotionDetailsBody> {
             ),
           ),
         ),
-        if (PromotionSummary.active(p, now))
-          SafeArea(
-            top: false,
-            minimum: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 48),
-              child: CustomButton(
-                text: context.localizations.offerShopNow,
-                textSize: 14,
-                height: 52,
-                radius: 12,
-                press: () {
-                  final anchor = _products.currentContext;
-                  if (anchor != null) {
-                    Scrollable.ensureVisible(
-                      anchor,
-                      duration: const Duration(milliseconds: 250),
-                    );
-                  }
-                },
-              ),
-            ),
-          ),
+
       ],
     );
   }

@@ -113,6 +113,20 @@ void main() {
     expect(productsRoute.args?.initialParams.ids, isNull);
     expect(productsRoute.args?.fromHome, isTrue);
 
+    for (final redirect in [
+      {'redirect_type': 'product_list'},
+      {'redirect_path': '/products'},
+      <String, dynamic>{},
+    ]) {
+      final custom = linkOf({
+        ...redirect,
+        'products': [{'id': 10}, {'id': 11}],
+      });
+      final route = custom.route(productsTitle: 'Products', brandTitle: 'Brand')
+          as AllProductsRoute;
+      expect(route.args?.initialParams.ids, [10, 11]);
+    }
+
     final external = linkOf({
       'redirect_type': 'external',
       'redirect_url': ' https://example.com/offer ',

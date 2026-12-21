@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/core/extensions/app_localizations_extension.dart';
-import 'package:bond/core/services/notification_service/ticket_notifications.dart';
 import 'package:bond/core/utils/app_size.dart';
 import 'package:bond/features/settings/data/models/app_settings.dart';
 import 'package:bond/features/settings/presentation/cubit/settings_cubit.dart';
@@ -110,6 +109,5 @@ class SplashBody extends StatelessWidget {
     await Future<void>.delayed(const Duration(seconds: 2));
     if (!context.mounted) return;
     await context.router.replaceAll([route]);
-    TicketNotifications.flush();
   }
 }

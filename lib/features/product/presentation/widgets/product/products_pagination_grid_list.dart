@@ -1,3 +1,4 @@
+import 'package:bond/core/extensions/app_localizations_extension.dart';
 import 'package:bond/features/product/presentation/widgets/product/product_item_widget.dart';
 import 'package:bond/features/product/presentation/widgets/product/product_list_item_widget.dart';
 import 'package:bond/widgets/loading/loading_widget.dart';
@@ -8,15 +9,18 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import '../../../../../core/utils/app_size.dart';
 import '../../../data/models/response/product_model.dart';
 import 'empty_product_widget.dart';
+import 'product_shimmer.dart';
 
 class ProductsPaginationGridList extends StatelessWidget {
-  final PagingController<int, ProductModel> pagingController;
+  final PagingState<int, ProductModel> paging;
+  final VoidCallback fetchNextPage;
   final Function(bool, ProductModel) onFavTapped;
   final bool isGridView;
 
   const ProductsPaginationGridList({
     super.key,
-    required this.pagingController,
+    required this.paging,
+    required this.fetchNextPage,
     required this.onFavTapped,
     required this.isGridView,
   });
@@ -25,18 +29,51 @@ class ProductsPaginationGridList extends StatelessWidget {
   Widget build(BuildContext context) {
     return SliverPadding(
       padding: screenPadding(),
-      sliver: PagingListener<int, ProductModel>(
-        key: ValueKey(isGridView),
-        controller: pagingController,
-        builder: (context, state, fetchNextPage) => isGridView
-            ? PagedSliverGrid(
-                state: state,
-                fetchNextPage: fetchNextPage,
-                builderDelegate: PagedChildBuilderDelegate<ProductModel>(
-                  firstPageProgressIndicatorBuilder: (context) => LoadingWidget(),
-                  itemBuilder: (context, item, index) => _AnimatedItemWrapper(
-                    key: ValueKey('grid_${item.id}'),
-                    child: ProductItemWidget(
+      sliver: isGridView
+          ? PagedSliverGrid(
+              state: paging,
+              fetchNextPage: fetchNextPage,
+              builderDelegate: PagedChildBuilderDelegate<ProductModel>(
+                firstPageErrorIndicatorBuilder: _retry,
+                newPageErrorIndicatorBuilder: _retry,
+                firstPageProgressIndicatorBuilder: (context) =>
+                    const ProductShimmer(),
+                itemBuilder: (context, item, index) => _AnimatedItemWrapper(
+                  key: ValueKey(('grid', item.id ?? index)),
+                  child: ProductItemWidget(
+                    onFavTapped: (data) {
+                      onFavTapped(data, item);
+                    },
+                    key: ValueKey(item.id.toString()),
+                    product: item,
+                    index: index,
+                    isLiked: item.isAddedToFavourite ?? false,
+                  ),
+                ),
+                noItemsFoundIndicatorBuilder: (context) =>
+                    EmptyProductsWidget(),
+                newPageProgressIndicatorBuilder: (context) => LoadingWidget(),
+              ),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                childAspectRatio: 0.8,
+                mainAxisSpacing: 5.h,
+                crossAxisSpacing: 5.h,
+              ),
+            )
+          : PagedSliverList(
+              state: paging,
+              fetchNextPage: fetchNextPage,
+              builderDelegate: PagedChildBuilderDelegate<ProductModel>(
+                firstPageErrorIndicatorBuilder: _retry,
+                newPageErrorIndicatorBuilder: _retry,
+                firstPageProgressIndicatorBuilder: (context) =>
+                    const ProductShimmer(),
+                itemBuilder: (context, item, index) => _AnimatedItemWrapper(
+                  key: ValueKey(('list', item.id ?? index)),
+                  child: Padding(
+                    padding: EdgeInsets.only(bottom: 12.h),
+                    child: ProductListItemWidget(
                       onFavTapped: (data) {
                         onFavTapped(data, item);
                       },
@@ -46,46 +83,21 @@ class ProductsPaginationGridList extends StatelessWidget {
                       isLiked: item.isAddedToFavourite ?? false,
                     ),
                   ),
-                  noItemsFoundIndicatorBuilder: (context) =>
-                      EmptyProductsWidget(),
-                  newPageProgressIndicatorBuilder: (context) => LoadingWidget(),
                 ),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  childAspectRatio: 0.8,
-                  mainAxisSpacing: 5.h,
-                  crossAxisSpacing: 5.h,
-                ),
-              )
-            : PagedSliverList(
-                state: state,
-                fetchNextPage: fetchNextPage,
-                builderDelegate: PagedChildBuilderDelegate<ProductModel>(
-                  firstPageProgressIndicatorBuilder: (context) =>
-                      LoadingWidget(),
-                  itemBuilder: (context, item, index) => _AnimatedItemWrapper(
-                    key: ValueKey('list_${item.id}'),
-                    child: Padding(
-                      padding: EdgeInsets.only(bottom: 12.h),
-                      child: ProductListItemWidget(
-                        onFavTapped: (data) {
-                          onFavTapped(data, item);
-                        },
-                        key: ValueKey(item.id.toString()),
-                        product: item,
-                        index: index,
-                        isLiked: item.isAddedToFavourite ?? false,
-                      ),
-                    ),
-                  ),
-                  noItemsFoundIndicatorBuilder: (context) =>
-                      EmptyProductsWidget(),
-                  newPageProgressIndicatorBuilder: (context) => LoadingWidget(),
-                ),
+                noItemsFoundIndicatorBuilder: (context) =>
+                    EmptyProductsWidget(),
+                newPageProgressIndicatorBuilder: (context) => LoadingWidget(),
               ),
-      ),
+            ),
     );
   }
+
+  Widget _retry(BuildContext context) => Center(
+    child: TextButton(
+      onPressed: fetchNextPage,
+      child: Text(context.localizations.discoveryTryAgain),
+    ),
+  );
 }
 
 class _AnimatedItemWrapper extends StatefulWidget {

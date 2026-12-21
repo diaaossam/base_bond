@@ -1,7 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-
 import 'intl/messages_all.dart';
 
 // **************************************************************************
@@ -53,6 +52,31 @@ class S {
 
   static S? maybeOf(BuildContext context) {
     return Localizations.of<S>(context, S);
+  }
+
+  /// `Best Deals`
+  String get bestDeals {
+    return Intl.message('Best Deals', name: 'bestDeals', desc: '', args: []);
+  }
+
+  /// `Default order`
+  String get defaultProductSort {
+    return Intl.message(
+      'Default order',
+      name: 'defaultProductSort',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter nonnegative prices with the minimum at or below the maximum.`
+  String get invalidProductPriceRange {
+    return Intl.message(
+      'Enter nonnegative prices with the minimum at or below the maximum.',
+      name: 'invalidProductPriceRange',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Arabic`
@@ -570,6 +594,11 @@ class S {
     return Intl.message('See All', name: 'seeAll', desc: '', args: []);
   }
 
+  /// `See More`
+  String get seeMore {
+    return Intl.message('See More', name: 'seeMore', desc: '', args: []);
+  }
+
   /// `Best Sellers`
   String get bestSellers {
     return Intl.message(
@@ -633,6 +662,11 @@ class S {
   /// `Brand`
   String get brand {
     return Intl.message('Brand', name: 'brand', desc: '', args: []);
+  }
+
+  /// `Brands`
+  String get brands {
+    return Intl.message('Brands', name: 'brands', desc: '', args: []);
   }
 
   /// `Price Range`

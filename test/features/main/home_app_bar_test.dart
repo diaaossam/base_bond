@@ -4,12 +4,14 @@ import 'package:bond/config/theme/app_theme.dart';
 import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/core/enum/language.dart';
 import 'package:bond/core/utils/api_config.dart';
+import 'package:bond/core/utils/app_size.dart';
 import 'package:bond/features/main/data/models/nav_enum.dart';
 import 'package:bond/features/main/presentation/pages/main_layout.dart';
 import 'package:bond/features/main/presentation/widget/main_tab_app_bar.dart';
 import 'package:bond/features/orders/presentation/cubit/cart/cart_cubit.dart';
 import 'package:bond/features/orders/presentation/cubit/cart/cart_state_data.dart';
 import 'package:bond/generated/l10n.dart';
+import 'package:bond/widgets/design/floating_bottom_nav_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -164,15 +166,19 @@ void main() {
     },
   );
 
-  testWidgets('main layout shows one branded header on every tab', (
-    tester,
-  ) async {
+  Future<RootStackRouter> showMain(
+    WidgetTester tester, {
+    Language language = Language.english,
+    Size size = const Size(390, 844),
+    FakeViewPadding padding = const FakeViewPadding(top: 32),
+  }) async {
     tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(390, 844);
-    tester.view.padding = const FakeViewPadding(top: 32);
+    tester.view.physicalSize = size;
+    tester.view.padding = padding;
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetPadding);
+    addTearDown(tester.view.resetViewInsets);
     ApiConfig.isGuest = false;
     addTearDown(() => ApiConfig.isGuest = null);
     final cart = _TabsCartCubit();
@@ -184,7 +190,10 @@ void main() {
           name: MainLayoutRoute.name,
           path: '/',
           initial: true,
-          builder: (_, _) => const MainLayoutScreen(),
+          builder: (context, _) {
+            SizeConfig().init(context);
+            return const MainLayoutScreen();
+          },
           children: [
             NamedRouteDef(
               name: HomeRoute.name,
@@ -208,6 +217,11 @@ void main() {
           ],
         ),
         NamedRouteDef(
+          name: SupportChatRoute.name,
+          path: '/support',
+          builder: (_, _) => const Scaffold(body: Text('Support destination')),
+        ),
+        NamedRouteDef(
           name: AllProductsRoute.name,
           path: '/products',
           builder: (_, _) => const Scaffold(body: Text('Search destination')),
@@ -229,8 +243,8 @@ void main() {
           value: cart,
           child: MaterialApp.router(
             routerConfig: router.config(),
-            theme: ThemeManger.appTheme(language: Language.english),
-            locale: const Locale('en'),
+            theme: ThemeManger.appTheme(language: language),
+            locale: Locale(language == Language.arabic ? 'ar' : 'en'),
             supportedLocales: S.delegate.supportedLocales,
             localizationsDelegates: const [
               S.delegate,
@@ -243,6 +257,13 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    return router;
+  }
+
+  testWidgets('main layout shows one branded header on every tab', (
+    tester,
+  ) async {
+    final router = await showMain(tester);
 
     expect(find.byType(MainTabSliverAppBar), findsOneWidget);
     expect(find.byType(MainTabAppBar), findsNothing);
@@ -280,4 +301,79 @@ void main() {
     expect(find.byType(MainTabAppBar), findsNothing);
     expect(tester.takeException(), isNull);
   });
+
+  for (final language in [Language.english, Language.arabic]) {
+    testWidgets(
+      'support shortcut respects the main shell in ${language.name}',
+      (tester) async {
+        final rtl = language == Language.arabic;
+        final size = rtl ? const Size(610, 380) : const Size(320, 600);
+        const padding = FakeViewPadding(
+          top: 24,
+          left: 18,
+          right: 12,
+          bottom: 16,
+        );
+        final router = await showMain(
+          tester,
+          language: language,
+          size: size,
+          padding: padding,
+        );
+        final support = find.bySemanticsLabel(S.current.customerSupport);
+        final navBar = find.byType(FloatingBottomNavBar);
+        final initial = tester.getRect(support);
+        expect(initial.size, const Size.square(48));
+        expect(
+          rtl ? initial.left : initial.right,
+          rtl ? padding.left : size.width - padding.right,
+        );
+        expect(initial.bottom, lessThan(tester.getTopLeft(navBar).dy));
+
+        await tester.drag(
+          support,
+          Offset((rtl ? 1 : -1) * size.width * .65, size.height),
+        );
+        await tester.pumpAndSettle();
+        final snapped = tester.getRect(support);
+        expect(
+          rtl ? snapped.right : snapped.left,
+          rtl ? size.width - padding.right : padding.left,
+        );
+        expect(snapped.bottom, lessThan(tester.getTopLeft(navBar).dy));
+
+        await tester.tap(find.text(UserNavItem.more.title));
+        await tester.pumpAndSettle();
+        expect(support, findsOneWidget);
+        expect(tester.getRect(support), snapped);
+
+        tester.view.viewInsets = const FakeViewPadding(bottom: 160);
+        await tester.pumpAndSettle();
+        expect(support, findsNothing);
+        tester.view.resetViewInsets();
+        await tester.pumpAndSettle();
+        expect(tester.getRect(support), snapped);
+
+        ApiConfig.isGuest = true;
+        await tester.tap(support);
+        await tester.pumpAndSettle();
+        expect(find.byType(AlertDialog), findsOneWidget);
+        expect(support, findsNothing);
+        Navigator.of(tester.element(find.byType(AlertDialog))).pop();
+        await tester.pumpAndSettle();
+
+        ApiConfig.isGuest = false;
+        await tester.tap(support);
+        await tester.pumpAndSettle();
+        expect(router.current.name, SupportChatRoute.name);
+        expect(find.text('Support destination'), findsOneWidget);
+        expect(support, findsNothing);
+
+        await router.maybePop();
+        await tester.pumpAndSettle();
+        expect(tester.getRect(support), snapped);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
 }

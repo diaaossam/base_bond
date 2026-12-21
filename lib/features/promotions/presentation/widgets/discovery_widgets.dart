@@ -416,14 +416,14 @@ class BundlePrices extends StatelessWidget {
         if (old != null && price != null && old > price)
           AppText(
             text: discoveryMoney(context, old),
-            textSize: 12,
+            textSize: 11,
             textDecoration: TextDecoration.lineThrough,
           ),
         if (price != null)
           AppText(
             text: discoveryMoney(context, price),
-            textSize: 12,
-            fontWeight: FontWeight.w800,
+            textSize: 11,
+            fontWeight: FontWeight.w600,
             color: colors.primary,
           ),
         if (percent != null && percent > 0)
@@ -524,9 +524,9 @@ class BundleCard extends StatelessWidget {
                           text: bundle.title?.trim().isNotEmpty == true
                               ? bundle.title!
                               : context.localizations.bundle,
-                          textSize: 14,
+                          textSize: 12,
                           maxLines: 1,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w600,
                         ),
                         AppText.body(
                           text: context.localizations.bundleItemCount(

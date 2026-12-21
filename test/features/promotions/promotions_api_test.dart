@@ -358,7 +358,7 @@ void main() {
       ApiConfig.language = Language.kurdishSorani;
       final source = ProductRemoteDataSourceImpl(dioConsumer: client.consumer);
       client.body = fixtures['promotionProducts'];
-      await source.getProducts(const ProductParams());
+      await source.getProducts(ProductParams());
       client.body = fixtures['productDetails'];
       final detail = await source.getProductDetails(4);
       expect(detail.id, 4);

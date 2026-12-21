@@ -91,6 +91,18 @@ class SubdivisionList extends StatelessWidget {
               ],
             ),
           ),
+          if (selectedSubCategory?.id != null)
+            IconButton(
+              tooltip: context.localizations.products,
+              icon: const Icon(Icons.shopping_bag_outlined),
+              onPressed: () => context.router.push(AllProductsRoute(
+                title: selectedSubCategory?.title ?? context.localizations.products,
+                initialParams: ProductParams(
+                  categoryId: categoryId.toInt(),
+                  subCategoryId: selectedSubCategory?.id,
+                ),
+              )),
+            ),
         ],
       ),
     );
@@ -305,6 +317,8 @@ class _SubdivisionCard extends StatelessWidget {
                 AllProductsRoute(
                   title: subdivision.title ?? '',
                   initialParams: ProductParams(
+                    categoryId: categoryId.toInt(),
+                    subCategoryId: selectedSubCategory?.id,
                     divisionId: subdivision.id,
                   ),
                 ),

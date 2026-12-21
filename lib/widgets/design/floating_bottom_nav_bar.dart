@@ -32,7 +32,7 @@ class FloatingBottomNavBar extends StatelessWidget {
       child: Material(
         color: scheme.surfaceContainer.withValues(alpha: 0),
         child: Container(
-          height: 68.h,
+          height: 68.h.clamp(kMinInteractiveDimension, double.infinity),
           decoration: BoxDecoration(
             color: scheme.surfaceContainer,
             borderRadius: BorderRadius.circular(28.r),

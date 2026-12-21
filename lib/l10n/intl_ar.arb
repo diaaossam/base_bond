@@ -1,4 +1,7 @@
 {
+  "bestDeals": "أفضل العروض",
+  "defaultProductSort": "الترتيب الافتراضي",
+  "invalidProductPriceRange": "أدخل أسعارًا غير سالبة، بحيث لا يتجاوز الحد الأدنى الحد الأقصى.",
   "arabic": "العربية",
   "english": "الإنجليزية",
   "error_fetch_data": "خطأ أثناء الاتصال",
@@ -64,6 +67,7 @@
   "loginViaGoogle": "تسجيل الدخول بواسطة جوجل",
   "loginViaApple": "تسجيل الدخول بواسطة آبل",
   "seeAll": "عرض الكل",
+  "seeMore": "عرض المزيد",
   "bestSellers": "الأكثر مبيعاً",
   "newArrivals": "وصل حديثاً",
   "recommendedProducts": "موصى به",
@@ -73,6 +77,7 @@
   "reset": "إعادة تعيين",
   "category": "الفئة",
   "brand": "العلامة التجارية",
+  "brands": "العلامات التجارية",
   "priceRange": "نطاق السعر",
   "from": "من",
   "to": "إلى",

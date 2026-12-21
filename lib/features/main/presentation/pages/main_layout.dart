@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/core/extensions/color_extensions.dart';
 import 'package:bond/core/utils/api_config.dart';
+import 'package:bond/features/floating_assistant/presentation/widget/floating_assistant_widget.dart';
 import 'package:bond/features/main/data/models/nav_enum.dart';
 import 'package:bond/features/orders/presentation/cubit/cart/cart_cubit.dart';
 import 'package:bond/features/orders/presentation/cubit/cart/cart_state_data.dart';
@@ -27,6 +28,7 @@ class MainLayoutScreen extends StatefulWidget {
 
 class _MainLayoutScreenState extends State<MainLayoutScreen> {
   bool _initialIndexApplied = false;
+  bool _openingCustomerSupport = false;
 
   @override
   void initState() {
@@ -44,11 +46,35 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     ];
   }
 
+  Future<void> _openCustomerSupport() async {
+    if (_openingCustomerSupport) return;
+
+    _openingCustomerSupport = true;
+    try {
+      await SettingsHelper().openCustomerSupport(context);
+    } finally {
+      _openingCustomerSupport = false;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final routes = _buildRoutes(context);
+    final keyboardVisible = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final assistant = FloatingAssistantWidget(
+      onTap: _openCustomerSupport,
+      keyboardVisible: keyboardVisible,
+    );
+
     return AutoTabsScaffold(
       routes: routes,
+      transitionBuilder: (context, child, animation) => Stack(
+        fit: StackFit.expand,
+        children: [
+          FadeTransition(opacity: animation, child: child),
+          assistant,
+        ],
+      ),
       appBarBuilder: (_, tabsRouter) =>
           tabsRouter.current.name == HomeRoute.name
           ? null

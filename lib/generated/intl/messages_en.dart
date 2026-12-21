@@ -117,6 +117,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "back": MessageLookupByLibrary.simpleMessage("Back"),
     "backToLogin": MessageLookupByLibrary.simpleMessage("Back to Login"),
+    "bestDeals": MessageLookupByLibrary.simpleMessage("Best Deals"),
     "bestSellers": MessageLookupByLibrary.simpleMessage("Best Sellers"),
     "boardingDescription1": MessageLookupByLibrary.simpleMessage(
       "Discover thousands of products and choose what suits you quickly and easily from anywhere.",
@@ -133,6 +134,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Secure Payment & Fast Delivery",
     ),
     "brand": MessageLookupByLibrary.simpleMessage("Brand"),
+    "brands": MessageLookupByLibrary.simpleMessage("Brands"),
     "bundle": MessageLookupByLibrary.simpleMessage("Bundle"),
     "bundleAddToCart": MessageLookupByLibrary.simpleMessage(
       "Add bundle to cart",
@@ -307,6 +309,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "customerSupport": MessageLookupByLibrary.simpleMessage("Customer Support"),
     "darkMode": MessageLookupByLibrary.simpleMessage("Dark Mode"),
     "defaultAddress": MessageLookupByLibrary.simpleMessage("Default Address"),
+    "defaultProductSort": MessageLookupByLibrary.simpleMessage("Default order"),
     "deleiverd": MessageLookupByLibrary.simpleMessage("Delivered"),
     "deleiveryType": MessageLookupByLibrary.simpleMessage("Delivery Method"),
     "delete": MessageLookupByLibrary.simpleMessage("Delete"),
@@ -511,6 +514,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "insurance_feature_tracking": MessageLookupByLibrary.simpleMessage(
       "Easily Track Your Orders",
+    ),
+    "invalidProductPriceRange": MessageLookupByLibrary.simpleMessage(
+      "Enter nonnegative prices with the minimum at or below the maximum.",
     ),
     "invoice": MessageLookupByLibrary.simpleMessage("Invoice"),
     "iqd": MessageLookupByLibrary.simpleMessage("EGP"),
@@ -914,6 +920,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "saveLocation": MessageLookupByLibrary.simpleMessage("Save Address"),
     "searchHint": MessageLookupByLibrary.simpleMessage("Search ... "),
     "seeAll": MessageLookupByLibrary.simpleMessage("See All"),
+    "seeMore": MessageLookupByLibrary.simpleMessage("See More"),
     "selectInsuranceCompany": MessageLookupByLibrary.simpleMessage(
       "Select Insurance Company",
     ),

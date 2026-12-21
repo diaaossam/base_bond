@@ -199,8 +199,8 @@ class PromotionSummary extends StatelessWidget {
                 ),
               AppText(
                 text: title,
-                textSize: details ? 22 : 14,
-                fontWeight: FontWeight.w700,
+                textSize: details ? 16 : 12,
+                fontWeight: FontWeight.w600,
                 maxLines: details ? 3 : 1,
               ),
               if (distinctValue != null) ...[
@@ -209,17 +209,17 @@ class PromotionSummary extends StatelessWidget {
                   label: distinctValue,
                   fill: isExpired ? light : dark,
                   ink: isExpired ? dark : Colors.white,
-                  size: 17,
+                  size: 11,
                 ),
               ],
               if (helper != null) ...[
                 const SizedBox(height: 3),
                 AppText(
                   text: helper,
-                  textSize: 12,
+                  textSize: 11,
                   maxLines: 1,
                   color: helperColor,
-                  fontWeight: soon ? FontWeight.w700 : FontWeight.w500,
+                  fontWeight: soon ? FontWeight.w600 : FontWeight.w500,
                 ),
               ],
               for (final line in secondary) ...[
@@ -230,7 +230,7 @@ class PromotionSummary extends StatelessWidget {
                       : TextDirection.ltr,
                   child: AppText(
                     text: line,
-                    textSize: 13,
+                    textSize: 12,
                     maxLines: details ? null : 1,
                     color: colors.onSurface.withValues(alpha: 0.75),
                   ),

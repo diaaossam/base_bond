@@ -33,8 +33,7 @@ class FavouriteProductsScreen extends StatelessWidget {
                   onFavTapped: (data, item) {
                     item.isAddedToFavourite = data;
                     context.read<WishlistCubit>().toggleWishList(
-                      productId: item.id ?? 0,
-                    );
+                      productId: item.id ?? 0, liked: data);
                   },
                 ),
               ],

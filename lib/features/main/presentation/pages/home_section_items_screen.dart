@@ -237,7 +237,7 @@ class _HomeSectionItemsView extends StatelessWidget {
       return;
     }
     product.isAddedToFavourite = liked;
-    context.read<WishlistCubit>().toggleWishList(productId: product.id ?? 0);
+    context.read<WishlistCubit>().toggleWishList(productId: product.id ?? 0, liked: liked);
   }
 
   bool _isEmpty(HomeSectionModel section) =>

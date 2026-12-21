@@ -141,7 +141,7 @@ class _PromotionProductsSectionState extends State<PromotionProductsSection> {
                       return;
                     }
                     product.isAddedToFavourite = liked;
-                    _wishlist.toggleWishList(productId: product.id!);
+                    _wishlist.toggleWishList(productId: product.id!, liked: liked);
                   },
                 ),
               ),

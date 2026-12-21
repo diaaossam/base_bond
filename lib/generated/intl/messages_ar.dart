@@ -110,6 +110,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "back": MessageLookupByLibrary.simpleMessage("رجوع"),
     "backToLogin": MessageLookupByLibrary.simpleMessage("العودة لتسجيل الدخول"),
+    "bestDeals": MessageLookupByLibrary.simpleMessage("أفضل العروض"),
     "bestSellers": MessageLookupByLibrary.simpleMessage("الأكثر مبيعاً"),
     "boardingDescription1": MessageLookupByLibrary.simpleMessage(
       "اكتشف آلاف المنتجات واختر ما يناسبك بسرعة وسهولة من أي مكان.",
@@ -126,6 +127,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "دفع آمن وتوصيل سريع",
     ),
     "brand": MessageLookupByLibrary.simpleMessage("العلامة التجارية"),
+    "brands": MessageLookupByLibrary.simpleMessage("العلامات التجارية"),
     "bundle": MessageLookupByLibrary.simpleMessage("باقة"),
     "bundleAddToCart": MessageLookupByLibrary.simpleMessage(
       "إضافة الباقة للسلة",
@@ -288,6 +290,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "customerSupport": MessageLookupByLibrary.simpleMessage("دعم العملاء"),
     "darkMode": MessageLookupByLibrary.simpleMessage("الوضع الداكن"),
     "defaultAddress": MessageLookupByLibrary.simpleMessage("العنوان الافتراضي"),
+    "defaultProductSort": MessageLookupByLibrary.simpleMessage(
+      "الترتيب الافتراضي",
+    ),
     "deleiverd": MessageLookupByLibrary.simpleMessage("تم التوصيل"),
     "deleiveryType": MessageLookupByLibrary.simpleMessage("طريقة التوصيل"),
     "delete": MessageLookupByLibrary.simpleMessage("حذف"),
@@ -476,6 +481,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "insurance_feature_tracking": MessageLookupByLibrary.simpleMessage(
       "تتبع طلباتك بسهولة",
+    ),
+    "invalidProductPriceRange": MessageLookupByLibrary.simpleMessage(
+      "أدخل أسعارًا غير سالبة، بحيث لا يتجاوز الحد الأدنى الحد الأقصى.",
     ),
     "invoice": MessageLookupByLibrary.simpleMessage("الفاتورة"),
     "iqd": MessageLookupByLibrary.simpleMessage("ج.م"),
@@ -845,6 +853,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "saveLocation": MessageLookupByLibrary.simpleMessage("حفظ العنوان"),
     "searchHint": MessageLookupByLibrary.simpleMessage("بحث ... "),
     "seeAll": MessageLookupByLibrary.simpleMessage("عرض الكل"),
+    "seeMore": MessageLookupByLibrary.simpleMessage("عرض المزيد"),
     "selectInsuranceCompany": MessageLookupByLibrary.simpleMessage(
       "اختر شركة التأمين",
     ),

@@ -16,7 +16,14 @@ class NotificationRepositoryImpl with ApiHandlerMixin {
     return handleApi(() => notificationRemoteDataSource.getAllNotification());
   }
 
-  Future<Either<Failure, String>> deleteNotification({required String id}) async {
+  Future<Either<Failure, Unit>> markAllAsRead() => handleApi(() async {
+    await notificationRemoteDataSource.markAllAsRead();
+    return unit;
+  });
+
+  Future<Either<Failure, String>> deleteNotification({
+    required String id,
+  }) async {
     return handleApi(
       () => notificationRemoteDataSource.deleteNotification(id: id),
     );

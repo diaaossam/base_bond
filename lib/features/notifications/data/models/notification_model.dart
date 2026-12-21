@@ -1,50 +1,83 @@
+import 'package:bond/core/services/notification_service/notification_payload.dart';
+
 class NotificationModel {
   NotificationModel({
     this.id,
     this.title,
     this.description,
+    this.redirectType,
+    this.redirectId,
+    this.redirectUrl,
+    this.redirectPath,
     this.isRead,
     this.readAt,
     this.readAtForHumans,
     this.createdAt,
+    this.createdAtForHumans,
   });
 
-  NotificationModel.fromJson(dynamic json) {
-    id = json['id'];
-    title = json['title'];
-    description = json['description'];
-    isRead = json['is_read'];
-    readAt = json['read_at'];
-    readAtForHumans = json['read_at_for_humans'];
-    createdAt = json['created_at'] != null
-        ? DateTime.parse(json['created_at'])
-        : DateTime.now();
+  factory NotificationModel.fromJson(Object? json) {
+    final data = json is Map ? json : const {};
+    return NotificationModel(
+      id: notificationText(data['id']),
+      title: notificationText(data['title']),
+      description: notificationText(data['description']),
+      redirectType: notificationText(data['redirect_type']),
+      redirectId: notificationResourceId(data['redirect_id']),
+      redirectUrl: notificationText(data['redirect_url']),
+      redirectPath: notificationText(data['redirect_path']),
+      isRead: switch (data['is_read']) {
+        true || 1 || 'true' || '1' => true,
+        false || 0 || 'false' || '0' => false,
+        _ => null,
+      },
+      readAt: notificationText(data['read_at']),
+      readAtForHumans: notificationText(data['read_at_for_humans']),
+      createdAt: DateTime.tryParse(notificationText(data['created_at']) ?? ''),
+      createdAtForHumans: notificationText(data['created_at_for_humans']),
+    );
   }
 
-  String? id;
-  String? title;
-  String? description;
-  bool? isRead;
-  String? readAt;
-  String? readAtForHumans;
-  DateTime? createdAt;
+  final String? id;
+  final String? title;
+  final String? description;
+  final String? redirectType;
+  final int? redirectId;
+  final String? redirectUrl;
+  final String? redirectPath;
+  final bool? isRead;
+  final String? readAt;
+  final String? readAtForHumans;
+  final DateTime? createdAt;
+  final String? createdAtForHumans;
 
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['id'] = id;
-    map['title'] = title;
-    map['description'] = description;
-    map['is_read'] = isRead;
-    map['read_at'] = readAt;
-    map['read_at_for_humans'] = readAtForHumans;
-    map['created_at'] = createdAt;
-    return map;
-  }
+  NotificationModel asRead() => NotificationModel(
+    id: id,
+    title: title,
+    description: description,
+    redirectType: redirectType,
+    redirectId: redirectId,
+    redirectUrl: redirectUrl,
+    redirectPath: redirectPath,
+    isRead: true,
+    readAt: readAt,
+    readAtForHumans: readAtForHumans,
+    createdAt: createdAt,
+    createdAtForHumans: createdAtForHumans,
+  );
 
-  static List<NotificationModel> fromJsonList(Map<String, dynamic> response) {
-    final List<dynamic> dataList = response['data'] as List<dynamic>;
-    return dataList
-        .map((item) => NotificationModel.fromJson(item as Map<String, dynamic>))
-        .toList();
-  }
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'title': title,
+    'description': description,
+    'redirect_type': redirectType,
+    'redirect_id': redirectId,
+    'redirect_url': redirectUrl,
+    'redirect_path': redirectPath,
+    'is_read': isRead,
+    'read_at': readAt,
+    'read_at_for_humans': readAtForHumans,
+    'created_at': createdAt?.toIso8601String(),
+    'created_at_for_humans': createdAtForHumans,
+  };
 }

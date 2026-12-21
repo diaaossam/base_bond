@@ -1,26 +1,24 @@
-import 'dart:convert';
-import 'package:bond/core/services/notification_service/ticket_notifications.dart';
+import 'dart:async';
+import 'dart:math';
+
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+
+import 'notification_tap_handler.dart';
 
 class LocalNotificationService {
   LocalNotificationService();
 
   final _localNotificationService = FlutterLocalNotificationsPlugin();
 
-  Future<void> initializeNotification() async {
+  Future<void> initializeNotification(void Function(String?) onTap) async {
     const AndroidInitializationSettings androidInitializationSettings =
         AndroidInitializationSettings('ic_notification');
-    _localNotificationService
-        .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >()
-        ?.requestNotificationsPermission();
-
     DarwinInitializationSettings iosInitialization =
         const DarwinInitializationSettings(
-          requestAlertPermission: true,
-          requestBadgePermission: true,
-          requestSoundPermission: true,
+          requestAlertPermission: false,
+          requestBadgePermission: false,
+          requestSoundPermission: false,
         );
 
     final InitializationSettings settings = InitializationSettings(
@@ -30,20 +28,34 @@ class LocalNotificationService {
 
     await _localNotificationService.initialize(
       settings,
-      onDidReceiveNotificationResponse: _onDidReceiveNotificationResponse,
-      onDidReceiveBackgroundNotificationResponse: notificationTapBackground,
+      onDidReceiveNotificationResponse: (response) => onTap(response.payload),
     );
+    unawaited(_requestPermission());
   }
 
-  void _onDidReceiveNotificationResponse(
-    NotificationResponse notificationResponse,
-  ) async {
-    final payload = notificationResponse.payload;
-    if (payload == null || payload.isEmpty) return;
-    final decoded = jsonDecode(payload);
-    if (decoded is Map) {
-      TicketNotifications.openFromData(decoded);
+  Future<void> _requestPermission() async {
+    try {
+      await _localNotificationService
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >()
+          ?.requestNotificationsPermission();
+      await _localNotificationService
+          .resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin
+          >()
+          ?.requestPermissions(alert: true, badge: true, sound: true);
+    } on Exception {
+      // Permission prompts are independent of reading launch details.
     }
+  }
+
+  Future<NotificationResponse?> getLaunchResponse() async {
+    final launch = await _localNotificationService
+        .getNotificationAppLaunchDetails();
+    return launch?.didNotificationLaunchApp == true
+        ? launch?.notificationResponse
+        : null;
   }
 
   Future<NotificationDetails> _notificationDetails() async {
@@ -66,25 +78,15 @@ class LocalNotificationService {
     );
   }
 
-  Future<void> showNotification({
-    required int id,
-    required String title,
-    required String body,
-    required Map<String, dynamic> payload,
-  }) async {
-    final payloadJson = jsonEncode(payload);
-    final details = await _notificationDetails();
+  Future<void> showRemoteMessage(RemoteMessage message) async {
+    final title = message.notification?.title;
+    if (title == null || title.isEmpty) return;
     await _localNotificationService.show(
-      id,
+      Random().nextInt(1 << 31),
       title,
-      body,
-      details,
-      payload: payloadJson,
+      message.notification?.body ?? '',
+      await _notificationDetails(),
+      payload: NotificationTapHandler.localPayload(message),
     );
   }
-}
-
-@pragma('vm:entry-point')
-void notificationTapBackground(NotificationResponse notificationResponse) {
-  // handle action
 }

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:bond/features/product/data/models/request/product_params.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../config/dependencies/injectable_dependencies.dart';
@@ -45,14 +46,17 @@ class _OffersListState extends State<_OffersList> {
     return Scaffold(
       backgroundColor: colors.surface,
       appBar: CustomAppBar(
-        titleWidget: AppText(
-          text: l.offersTitle,
-          textSize: 21,
-          fontWeight: FontWeight.w800,
-          color: colors.primary,
-        ),
-        leadingWidth: 56,
-        leadingWidget: const BackButton(),
+        title: l.offersTitle,
+        actions: [
+          IconButton(
+            tooltip: l.bestDeals,
+            icon: const Icon(Icons.sell_outlined),
+            onPressed: () => context.router.push(AllProductsRoute(
+              title: l.bestDeals,
+              initialParams: ProductParams(sortBy: ProductParams.bestDealsSort),
+            )),
+          ),
+        ],
       ),
       body:
           BlocBuilder<

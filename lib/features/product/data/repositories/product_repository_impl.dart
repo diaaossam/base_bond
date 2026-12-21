@@ -1,3 +1,6 @@
+import 'package:bond/core/utils/api_config.dart';
+import 'package:flutter/foundation.dart';
+import 'package:bond/core/global_models/paginated_response.dart';
 import 'package:bond/core/services/api/api_handler_mixin.dart';
 import 'package:bond/features/product/data/models/request/product_params.dart';
 import 'package:bond/features/product/data/models/response/product_model.dart';
@@ -24,6 +27,10 @@ class ProductRepositoryImpl with ApiHandlerMixin {
     );
     return response;
   }
+
+  Future<Either<Failure, PaginatedResponse<ProductModel>>> getProductPage(
+    ProductParams params,
+  ) => handleApi(() => productRemoteDataSource.getProductPage(params));
 
   Future<Either<Failure, List<ProductModel>>> getSimilarProducts(num id) {
     return handleApi(() => productRemoteDataSource.getSimilarProducts(id));
@@ -85,10 +92,33 @@ class ProductRepositoryImpl with ApiHandlerMixin {
     return response;
   }
 
-  Future<Either<Failure, String>> toggleWishList(num productId) async {
+  final _favoriteRevision = ValueNotifier<int>(0);
+  final _favoriteOverrides = <num, bool>{};
+  String? _favoriteAccount;
+
+  ValueListenable<int> get favoriteChanges => _favoriteRevision;
+
+  bool? favoriteOverride(num? productId) =>
+      _favoriteOverrides.isNotEmpty && _favoriteAccount == ApiConfig.userToken
+      ? _favoriteOverrides[productId]
+      : null;
+
+  Future<Either<Failure, String>> toggleWishList(
+    num productId, {
+    bool? liked,
+  }) async {
+    final account = ApiConfig.userToken;
     final response = await handleApi(
       () => productRemoteDataSource.toggleWishList(productId),
     );
+    if (response.isRight() && liked != null && account == ApiConfig.userToken) {
+      if (_favoriteAccount != account) {
+        _favoriteOverrides.clear();
+        _favoriteAccount = account;
+      }
+      _favoriteOverrides[productId] = liked;
+      _favoriteRevision.value++;
+    }
     return response;
   }
 

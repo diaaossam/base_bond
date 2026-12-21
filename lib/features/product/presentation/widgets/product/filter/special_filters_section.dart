@@ -8,9 +8,9 @@ class SpecialFiltersSection extends StatelessWidget {
   final bool isFeatured;
   final bool isNewArrival;
   final bool isBestSeller;
-  final Function(bool) onFeaturedChanged;
-  final Function(bool) onNewArrivalChanged;
-  final Function(bool) onBestSellerChanged;
+  final ValueChanged<bool>? onFeaturedChanged;
+  final ValueChanged<bool>? onNewArrivalChanged;
+  final ValueChanged<bool>? onBestSellerChanged;
 
   const SpecialFiltersSection({
     super.key,
@@ -35,17 +35,23 @@ class SpecialFiltersSection extends StatelessWidget {
             ToggleChipWidget(
               label: context.localizations.featured,
               isSelected: isFeatured,
-              onTap: () => onFeaturedChanged(!isFeatured),
+              onTap: onFeaturedChanged == null
+                  ? null
+                  : () => onFeaturedChanged!(!isFeatured),
             ),
             ToggleChipWidget(
               label: context.localizations.newArrivals,
               isSelected: isNewArrival,
-              onTap: () => onNewArrivalChanged(!isNewArrival),
+              onTap: onNewArrivalChanged == null
+                  ? null
+                  : () => onNewArrivalChanged!(!isNewArrival),
             ),
             ToggleChipWidget(
               label: context.localizations.bestSellers,
               isSelected: isBestSeller,
-              onTap: () => onBestSellerChanged(!isBestSeller),
+              onTap: onBestSellerChanged == null
+                  ? null
+                  : () => onBestSellerChanged!(!isBestSeller),
             ),
           ],
         ),
@@ -53,7 +59,3 @@ class SpecialFiltersSection extends StatelessWidget {
     );
   }
 }
-
-
-
-

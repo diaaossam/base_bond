@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class FilterChipWidget extends StatelessWidget {
   final String label;
   final bool isSelected;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   const FilterChipWidget({
     super.key,
@@ -20,8 +20,8 @@ class FilterChipWidget extends StatelessWidget {
     return FilterChip(
       label: AppText(text: label),
       selected: isSelected,
-      onSelected: (_) => onTap(),
-      selectedColor: context.colorScheme.primary.withOpacity(0.2),
+      onSelected: onTap == null ? null : (_) => onTap!(),
+      selectedColor: context.colorScheme.primary.withValues(alpha: 0.2),
       checkmarkColor: context.colorScheme.primary,
       labelStyle: TextStyle(
         color: isSelected
@@ -39,7 +39,3 @@ class FilterChipWidget extends StatelessWidget {
     );
   }
 }
-
-
-
-

@@ -1,4 +1,7 @@
 {
+  "bestDeals": "Best Deals",
+  "defaultProductSort": "Default order",
+  "invalidProductPriceRange": "Enter nonnegative prices with the minimum at or below the maximum.",
   "arabic": "Arabic",
   "english": "English",
   "error_fetch_data": "Error during communication",
@@ -64,6 +67,7 @@
   "loginViaGoogle": "Login with Google",
   "loginViaApple": "Login with Apple",
   "seeAll": "See All",
+  "seeMore": "See More",
   "bestSellers": "Best Sellers",
   "newArrivals": "New Arrivals",
   "recommendedProducts": "Recommended",
@@ -73,6 +77,7 @@
   "reset": "Reset",
   "category": "Category",
   "brand": "Brand",
+  "brands": "Brands",
   "priceRange": "Price Range",
   "from": "From",
   "to": "To",

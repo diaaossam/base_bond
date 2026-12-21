@@ -1,3 +1,4 @@
+import 'package:bond/core/global_models/paginated_response.dart';
 import 'package:bond/features/product/data/models/request/product_params.dart';
 import 'package:bond/features/product/data/models/response/product_model.dart';
 import 'package:dartz/dartz.dart';
@@ -13,6 +14,8 @@ import '../models/response/product_comparison_model.dart';
 
 abstract class ProductRemoteDataSource {
   Future<List<ProductModel>> getProducts(ProductParams params);
+
+  Future<PaginatedResponse<ProductModel>> getProductPage(ProductParams params);
 
   Future<ProductModel> getProductDetails(num id);
 
@@ -54,15 +57,33 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
   ProductRemoteDataSourceImpl({required this.dioConsumer});
 
   @override
-  Future<List<ProductModel>> getProducts(ProductParams params) async {
-    final data = await dioConsumer
-        .get<List<ProductModel>>(EndPoints.products)
+  Future<List<ProductModel>> getProducts(ProductParams params) async =>
+      (await getProductPage(params)).data;
+
+  @override
+  Future<PaginatedResponse<ProductModel>> getProductPage(
+    ProductParams params,
+  ) async {
+    return await dioConsumer
+        .get<PaginatedResponse<ProductModel>>(EndPoints.products)
         .headers(ApiLanguageHeaders.arabicOrEnglish())
         .params(params.toJson())
-        .factory(ProductModel.fromJsonList)
+        .factory(_parseProductPage)
         .execute();
-    return data;
   }
+
+  PaginatedResponse<ProductModel> _parseProductPage(Map<String, dynamic> json) {
+    final meta = json['meta'];
+    final pagination = meta is Map<String, dynamic> ? meta : json;
+    return PaginatedResponse(
+      data: ProductModel.fromJsonList(json),
+      pageNumber: _readInt(pagination['current_page'] ?? json['pageNumber']),
+      totalPages: _readInt(pagination['last_page'] ?? json['totalPages']),
+      totalDataCount: _readInt(pagination['total'] ?? json['totalDataCount']),
+    );
+  }
+
+  int? _readInt(Object? value) => int.tryParse(value.toString());
 
   @override
   Future<List<CategoryModel>> getCategories() async {

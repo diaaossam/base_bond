@@ -31,7 +31,7 @@ class ProductShimmer extends StatelessWidget {
                 highlightColor: Colors.grey[100]!,
                 child: Container(
                   width: 160.w,
-                  margin: EdgeInsets.only(right: 12.w),
+                  margin: EdgeInsetsDirectional.only(end: 12.w),
                   decoration: BoxDecoration(
                     color: context.colorScheme.surface,
                     borderRadius: BorderRadius.circular(16.r),

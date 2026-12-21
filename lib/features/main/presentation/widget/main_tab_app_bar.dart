@@ -143,7 +143,7 @@ class _MainTabActions extends StatelessWidget {
                 onPressed: () => context.router.push(
                   AllProductsRoute(
                     title: context.localizations.products,
-                    initialParams: const ProductParams(page: 1),
+                    initialParams: ProductParams(page: 1),
                     fromHome: true,
                   ),
                 ),

@@ -1,4 +1,6 @@
-import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
+import 'package:bond/config/router/app_router.gr.dart';
+import 'package:bond/features/product/data/models/request/product_params.dart';
 import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/core/extensions/app_localizations_extension.dart';
 import 'package:bond/features/main/data/models/category_model.dart';
@@ -26,6 +28,17 @@ class CategoriesDetailsScreen extends StatelessWidget {
       child: Scaffold(
         appBar: CustomAppBar(
           title: category.title ?? context.localizations.categories,
+          actions: [
+            if (category.id != null)
+              IconButton(
+                tooltip: context.localizations.products,
+                icon: const Icon(Icons.shopping_bag_outlined),
+                onPressed: () => context.router.push(AllProductsRoute(
+                  title: category.title ?? context.localizations.products,
+                  initialParams: ProductParams(categoryId: category.id?.toInt()),
+                )),
+              ),
+          ],
         ),
         body: BlocBuilder<CategoryDetailsCubit, BaseState<CategoryDetailsData>>(
           builder: (context, state) {

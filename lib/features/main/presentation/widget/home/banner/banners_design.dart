@@ -1,5 +1,6 @@
 import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/core/extensions/color_extensions.dart';
+import 'package:bond/features/main/data/models/banner_positions.dart';
 import 'package:bond/features/main/data/models/banners_model.dart';
 import 'package:bond/widgets/image_picker/app_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
@@ -70,8 +71,7 @@ class _HomeBannersImageState extends State<HomeBannersImage>
   }
 
   List<BannersModel> _orderedBanners(List<BannersModel> data) {
-    final banners = data.where((banner) => banner.isCarouselItem).toList()
-      ..sort(_compareByDisplayOrder);
+    final banners = BannerCatalog.fromBanners(data).sliders;
 
     if (_currentIndex >= banners.length && banners.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -82,16 +82,6 @@ class _HomeBannersImageState extends State<HomeBannersImage>
     }
 
     return banners;
-  }
-
-  int _compareByDisplayOrder(BannersModel first, BannersModel second) {
-    final orderCompare = first.normalizedDisplayOrder.compareTo(
-      second.normalizedDisplayOrder,
-    );
-    if (orderCompare != 0) {
-      return orderCompare;
-    }
-    return (first.id ?? 0).compareTo(second.id ?? 0);
   }
 
   Widget _buildAnimatedCarousel(List<BannersModel> data) {
@@ -151,9 +141,9 @@ class _HomeBannersImageState extends State<HomeBannersImage>
             child: ClipRRect(
               borderRadius: BorderRadius.circular(22.r),
               child: Hero(
-                tag: 'banner_${banner.id}',
+                tag: 'banner_${banner.stableKey}',
                 child: AppImage.network(
-                  remoteImage: banner.image ?? "",
+                  remoteImage: banner.resolvedImageUrl ?? "",
                   fit: BoxFit.cover,
                   width: SizeConfig.screenWidth,
                 ),

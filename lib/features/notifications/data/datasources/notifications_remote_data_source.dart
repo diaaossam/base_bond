@@ -8,6 +8,8 @@ abstract class NotificationRemoteDataSource {
   Future<List<NotificationModel>> getAllNotification();
 
   Future<String> deleteNotification({required String id});
+
+  Future<void> markAllAsRead();
 }
 
 @Injectable(as: NotificationRemoteDataSource)
@@ -17,12 +19,15 @@ class NotificationRemoteDataSourceImpl implements NotificationRemoteDataSource {
   NotificationRemoteDataSourceImpl({required this.dioConsumer});
 
   @override
-  Future<List<NotificationModel>> getAllNotification() async {
+  Future<void> markAllAsRead() async {
     await dioConsumer
         .post(EndPoints.markAllAsRead)
         .factory((json) => null)
         .execute();
+  }
 
+  @override
+  Future<List<NotificationModel>> getAllNotification() async {
     return await dioConsumer
         .get<List<NotificationModel>>(EndPoints.notfications)
         .execute(

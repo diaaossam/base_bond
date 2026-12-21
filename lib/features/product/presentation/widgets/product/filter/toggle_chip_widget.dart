@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class ToggleChipWidget extends StatelessWidget {
   final String label;
   final bool isSelected;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   const ToggleChipWidget({
     super.key,
@@ -20,7 +20,7 @@ class ToggleChipWidget extends StatelessWidget {
     return ChoiceChip(
       label: AppText(text: label),
       selected: isSelected,
-      onSelected: (_) => onTap(),
+      onSelected: onTap == null ? null : (_) => onTap!(),
       selectedColor: context.colorScheme.primary.withValues(alpha: 0.2),
       labelStyle: TextStyle(
         color: isSelected
@@ -31,13 +31,9 @@ class ToggleChipWidget extends StatelessWidget {
       side: BorderSide(
         color: isSelected
             ? context.colorScheme.primary
-            : context.colorScheme.outline.withOpacity(0.3),
+            : context.colorScheme.outline.withValues(alpha: 0.3),
       ),
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
     );
   }
 }
-
-
-
-

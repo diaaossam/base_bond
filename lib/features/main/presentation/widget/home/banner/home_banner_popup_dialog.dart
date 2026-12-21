@@ -38,7 +38,6 @@ class HomeBannerPopupDialog extends StatelessWidget {
         return FadeTransition(
           opacity: progress,
           child: ScaleTransition(
-            alignment: Alignment.topCenter,
             scale: Tween<double>(begin: 0.97, end: 1).animate(progress),
             child: child,
           ),
@@ -51,9 +50,7 @@ class HomeBannerPopupDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final title = banner.title?.trim() ?? '';
     final description = banner.description?.trim() ?? '';
-    final image = banner.imageUrl?.trim().isNotEmpty == true
-        ? banner.imageUrl!.trim()
-        : banner.image?.trim() ?? '';
+    final image = banner.resolvedImageUrl ?? '';
     final showProductsAction =
         BannerLink.resolve(banner)?.opensProductList == true;
     final productsLabel = context.localizations.products;
@@ -66,8 +63,7 @@ class HomeBannerPopupDialog extends StatelessWidget {
             final maxWidth = math.min(constraints.maxWidth * 0.75, 420.0);
             final placeholderSize = math.min(maxWidth, constraints.maxHeight);
 
-            return Align(
-              alignment: Alignment.topCenter,
+            return Center(
               child: ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: maxWidth),
                 child: Material(

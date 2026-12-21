@@ -23,12 +23,14 @@ void main() {
 
   setUp(() {
     SocketService.retrySchedule = SocketService.defaultRetryDelays;
-    TicketNotifications.debugReset();
+    TicketPresence.ticketId = null;
+    TicketPresence.messageIds.clear();
   });
 
   tearDown(() {
     SocketService.retrySchedule = SocketService.defaultRetryDelays;
-    TicketNotifications.debugReset();
+    TicketPresence.ticketId = null;
+    TicketPresence.messageIds.clear();
   });
 
   group('authentication lifecycle', () {
@@ -601,22 +603,6 @@ void main() {
         }),
         isFalse,
       );
-    });
-
-    test('opens a ticket once and keeps a terminated launch until flush', () {
-      final opened = <int>[];
-      TicketNotifications.debugOpen = opened.add;
-      TicketNotifications.remember({
-        'redirect_type': 'ticket',
-        'redirect_id': '9',
-        'message_id': '3',
-      });
-      TicketNotifications.flush();
-      TicketNotifications.openFromData({
-        'redirect_type': 'ticket',
-        'redirect_id': '9',
-      });
-      expect(opened, [9]);
     });
   });
 

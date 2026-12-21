@@ -67,14 +67,7 @@ class _BundlesListState extends State<_BundlesList> {
     return Scaffold(
       backgroundColor: colors.surface,
       appBar: CustomAppBar(
-        titleWidget: AppText(
-          text: l.bundlesTitle,
-          textSize: 21,
-          fontWeight: FontWeight.w800,
-          color: colors.primary,
-        ),
-        leadingWidth: 56,
-        leadingWidget: const BackButton(),
+       title: l.bundlesTitle,
       ),
       body:
           BlocBuilder<BundlesCubit, BaseState<DiscoveryListData<BundleModel>>>(

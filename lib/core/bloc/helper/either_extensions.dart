@@ -16,6 +16,7 @@ mixin AsyncHandler<T> on Cubit<BaseState<T>> {
   }) async {
     emit(state.copyWith(status: BaseStatus.loading, identifier: identifier));
     final result = await call();
+    if (isClosed) return null;
     return result.fold(
       (failure) {
         final context= NavigationService.navigatorKey.currentContext;

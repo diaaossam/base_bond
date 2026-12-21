@@ -271,6 +271,7 @@ class _ProductItemWidgetState extends State<ProductItemWidget> {
                         ),
                         SizedBox(width: 6.w),
                         LikeButtonDesign(
+                          productId: widget.product.id,
                           onTapped: widget.onFavTapped,
                           isLiked: widget.isLiked,
                           size: 28,

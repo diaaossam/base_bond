@@ -131,13 +131,7 @@ class SettingsListDesign extends StatelessWidget {
             ),
             SettingsItemDesign(
               text: context.localizations.customerSupport,
-              press: () {
-                if (ApiConfig.isGuest == true) {
-                  SettingsHelper().showGuestDialog(context);
-                  return;
-                }
-                context.router.push(const SupportChatRoute());
-              },
+              press: () => SettingsHelper().openCustomerSupport(context),
               image: Assets.images.chatting01.path,
             ),
             SettingsItemDesign(

@@ -37,36 +37,57 @@ class BannerLink {
   static BannerLink? resolve(BannersModel banner) {
     final type = banner.redirectType?.trim().toLowerCase();
     if (type == null || type.isEmpty) {
+      final pathLink = _fromRedirectPath(banner.redirectPath);
+      if (pathLink?.kind == BannerRedirectKind.productList) {
+        return _productList(banner.ids);
+      }
+      if (pathLink != null) return pathLink;
       if (banner.ids == null || banner.ids!.isEmpty) return null;
-      return BannerLink._(
-        kind: BannerRedirectKind.productList,
-        ids: banner.ids,
-        fromHome: true,
-      );
+      return _productList(banner.ids);
     }
 
+    return fromRedirect(
+      type: type,
+      id: banner.redirectId,
+      url: banner.redirectUrl,
+      path: banner.redirectPath,
+      ids: banner.ids,
+    );
+  }
+
+  static BannerLink? fromRedirect({
+    required String type,
+    num? id,
+    String? url,
+    String? path,
+    List<num>? ids,
+  }) {
     switch (type) {
       case 'product':
       case 'category':
       case 'brand':
-        final id = _positiveId(banner.redirectId);
-        if (id == null) return null;
-        return BannerLink._(kind: _kindFor(type), id: id);
+        final resourceId =
+            _positiveId(id) ?? (id == null ? _idFromPathForType(type, path) : null);
+        if (resourceId == null) return null;
+        return BannerLink._(kind: _kindFor(type), id: resourceId);
       case 'offers':
         return const BannerLink._(kind: BannerRedirectKind.offers);
       case 'product_list':
-        return const BannerLink._(
-          kind: BannerRedirectKind.productList,
-          fromHome: true,
-        );
+        return _productList(ids);
       case 'external':
-        final uri = _externalUri(banner.redirectUrl);
+        final uri = _externalUri(url);
         if (uri == null) return null;
         return BannerLink._(kind: BannerRedirectKind.external, uri: uri);
       default:
         return null;
     }
   }
+
+  static BannerLink _productList(List<num>? ids) => BannerLink._(
+    kind: BannerRedirectKind.productList,
+    ids: ids == null ? null : List<num>.unmodifiable(ids),
+    fromHome: true,
+  );
 
   PageRouteInfo? route({
     required String productsTitle,
@@ -112,7 +133,10 @@ Future<bool> openBannerLink(BuildContext context, BannersModel banner) async {
     return true;
   }
 
-  final uri = link.uri;
+  return openExternalBannerUrl(link.uri);
+}
+
+Future<bool> openExternalBannerUrl(Uri? uri) async {
   if (uri == null) return false;
   try {
     return await launchUrl(uri, mode: LaunchMode.externalApplication);
@@ -136,9 +160,81 @@ int? _positiveId(num? id) {
 
 Uri? _externalUri(String? raw) {
   final value = raw?.trim();
-  if (value == null || value.isEmpty) return null;
+  if (value == null ||
+      value.isEmpty ||
+      RegExp(r'[\s\x00-\x1f\x7f\\]').hasMatch(value))
+    return null;
   final uri = Uri.tryParse(value);
-  if (uri == null || !uri.hasScheme || uri.host.isEmpty) return null;
+  if (uri == null ||
+      !uri.hasScheme ||
+      uri.host.isEmpty ||
+      uri.userInfo.isNotEmpty)
+    return null;
   if (uri.scheme != 'http' && uri.scheme != 'https') return null;
   return uri;
+}
+
+BannerLink? _fromRedirectPath(String? rawPath) {
+  final segments = _pathSegments(rawPath);
+  if (segments.isEmpty) return null;
+
+  final head = segments.first;
+  if (segments.length == 1) {
+    return switch (head) {
+      'offers' => const BannerLink._(kind: BannerRedirectKind.offers),
+      'products' || 'product_list' => const BannerLink._(
+        kind: BannerRedirectKind.productList,
+        fromHome: true,
+      ),
+      _ => null,
+    };
+  }
+
+  if (segments.length == 2) {
+    final parsedId = num.tryParse(segments[1]);
+    final resourceId = _positiveId(parsedId);
+    if (resourceId == null) return null;
+    return switch (head) {
+      'product' || 'products' => BannerLink._(
+        kind: BannerRedirectKind.product,
+        id: resourceId,
+      ),
+      'category' || 'categories' => BannerLink._(
+        kind: BannerRedirectKind.category,
+        id: resourceId,
+      ),
+      'brand' || 'brands' => BannerLink._(
+        kind: BannerRedirectKind.brand,
+        id: resourceId,
+      ),
+      _ => null,
+    };
+  }
+
+  return null;
+}
+
+int? _idFromPathForType(String type, String? rawPath) {
+  final segments = _pathSegments(rawPath);
+  if (segments.length != 2) return null;
+  final head = segments.first;
+  final matches = switch (type) {
+    'product' => head == 'product' || head == 'products',
+    'category' => head == 'category' || head == 'categories',
+    'brand' => head == 'brand' || head == 'brands',
+    _ => false,
+  };
+  if (!matches) return null;
+  return _positiveId(num.tryParse(segments[1]));
+}
+
+List<String> _pathSegments(String? rawPath) {
+  final value = rawPath?.trim();
+  if (value == null || value.isEmpty) return const [];
+  final uri = Uri.tryParse(value);
+  if (uri == null || uri.hasScheme) return const [];
+  return uri.pathSegments
+      .map((segment) => segment.trim().toLowerCase())
+      .where((segment) => segment.isNotEmpty)
+      .toList(growable: false);
 }

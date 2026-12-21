@@ -12,7 +12,7 @@ import '../../active_substance/substance_loading_shimmer.dart';
 
 class ActiveSubstancesFilterSection extends StatelessWidget {
   final int? selectedActiveSubstanceId;
-  final Function(int?) onActiveSubstanceSelected;
+  final ValueChanged<int?>? onActiveSubstanceSelected;
 
   const ActiveSubstancesFilterSection({
     super.key,
@@ -27,49 +27,53 @@ class ActiveSubstancesFilterSection extends StatelessWidget {
       children: [
         FilterSectionTitle(title: context.localizations.activeSubstances),
         BlocProvider(
-          create: (context) => sl<ActiveSubstancesCubit>()..getActiveSubstances(),
-          child: BlocBuilder<ActiveSubstancesCubit, BaseState<List<GenericModel>>>(
-            builder: (context, state) {
-              if (state.isLoading) {
-                return SubstanceLoadingShimmer();
-              }
-              final activeSubstances = state.data ?? [];
-              return Wrap(
-                spacing: 8.w,
-                runSpacing: 8.h,
-                children: [
-                  FilterChipWidget(
-                    label: context.localizations.all,
-                    isSelected: selectedActiveSubstanceId == null,
-                    onTap: () => onActiveSubstanceSelected(null),
-                  ),
-                  ...activeSubstances.map((substance) {
-                    final id = substance.id;
-                    final isSelected = id == selectedActiveSubstanceId;
-                    return FilterChipWidget(
-                      label: substance.title ?? '',
-                      isSelected: isSelected,
-                      onTap: () => onActiveSubstanceSelected(isSelected ? null : id),
+          create: (context) =>
+              sl<ActiveSubstancesCubit>()..getActiveSubstances(),
+          child:
+              BlocBuilder<ActiveSubstancesCubit, BaseState<List<GenericModel>>>(
+                builder: (context, state) {
+                  if (state.isLoading) {
+                    return SubstanceLoadingShimmer();
+                  }
+                  if (state.isFailure) {
+                    return TextButton(
+                      onPressed: () => context
+                          .read<ActiveSubstancesCubit>()
+                          .getActiveSubstances(),
+                      child: Text(context.localizations.discoveryTryAgain),
                     );
-                  }),
-                ],
-              );
-            },
-          ),
+                  }
+                  final activeSubstances = state.data ?? [];
+                  return Wrap(
+                    spacing: 8.w,
+                    runSpacing: 8.h,
+                    children: [
+                      FilterChipWidget(
+                        label: context.localizations.all,
+                        isSelected: selectedActiveSubstanceId == null,
+                        onTap: onActiveSubstanceSelected == null
+                            ? null
+                            : () => onActiveSubstanceSelected!(null),
+                      ),
+                      ...activeSubstances.map((substance) {
+                        final id = substance.id;
+                        final isSelected = id == selectedActiveSubstanceId;
+                        return FilterChipWidget(
+                          label: substance.title ?? '',
+                          isSelected: isSelected,
+                          onTap: onActiveSubstanceSelected == null
+                              ? null
+                              : () => onActiveSubstanceSelected!(
+                                  isSelected ? null : id,
+                                ),
+                        );
+                      }),
+                    ],
+                  );
+                },
+              ),
         ),
       ],
     );
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-

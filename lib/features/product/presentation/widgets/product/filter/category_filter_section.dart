@@ -12,7 +12,7 @@ import '../../active_substance/substance_loading_shimmer.dart';
 
 class CategoryFilterSection extends StatelessWidget {
   final int? selectedCategoryId;
-  final Function(int?) onCategorySelected;
+  final ValueChanged<int?>? onCategorySelected;
 
   const CategoryFilterSection({
     super.key,
@@ -33,6 +33,13 @@ class CategoryFilterSection extends StatelessWidget {
               if (state.isLoading) {
                 return SubstanceLoadingShimmer();
               }
+              if (state.isFailure) {
+                return TextButton(
+                  onPressed: () =>
+                      context.read<CategoryCubit>().getCategories(),
+                  child: Text(context.localizations.discoveryTryAgain),
+                );
+              }
               final categories = state.data ?? [];
               return Wrap(
                 spacing: 8.w,
@@ -41,7 +48,9 @@ class CategoryFilterSection extends StatelessWidget {
                   FilterChipWidget(
                     label: context.localizations.all,
                     isSelected: selectedCategoryId == null,
-                    onTap: () => onCategorySelected(null),
+                    onTap: onCategorySelected == null
+                        ? null
+                        : () => onCategorySelected!(null),
                   ),
                   ...categories.map((category) {
                     final id = category.id?.toInt();
@@ -49,7 +58,9 @@ class CategoryFilterSection extends StatelessWidget {
                     return FilterChipWidget(
                       label: category.title ?? '',
                       isSelected: isSelected,
-                      onTap: () => onCategorySelected(isSelected ? null : id),
+                      onTap: onCategorySelected == null
+                          ? null
+                          : () => onCategorySelected!(isSelected ? null : id),
                     );
                   }),
                 ],
@@ -61,4 +72,3 @@ class CategoryFilterSection extends StatelessWidget {
     );
   }
 }
-

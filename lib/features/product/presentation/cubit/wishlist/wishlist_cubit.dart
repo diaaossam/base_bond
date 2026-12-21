@@ -12,15 +12,15 @@ class WishlistCubit extends Cubit<BaseState<List<ProductModel>>>
 
   WishlistCubit(this.productRepositoryImpl) : super(BaseState());
 
-  Future<void> toggleWishList({required num productId}) async {
-    handleAsync(
-      call: () => productRepositoryImpl.toggleWishList(productId),
+  Future<void> toggleWishList({required num productId, bool? liked}) async {
+    await handleAsync(
+      call: () => productRepositoryImpl.toggleWishList(productId, liked: liked),
       onSuccess: (data) => state.data ?? [],
     );
   }
 
   Future<void> getWishList() async {
-    handleAsync(
+    await handleAsync(
       call: () => productRepositoryImpl.getWishList(),
       onSuccess: (data) => data,
     );

@@ -16,6 +16,7 @@ class CategoryDetailsCubit extends Cubit<BaseState<CategoryDetailsData>>
     : super(BaseState(data: CategoryDetailsData()));
 
   Future<void> getSubCategories({required num categoryId}) async {
+    _divisionRequest++;
     await handleAsync(
       call: () => productRepositoryImpl.getSubcategory(id: categoryId),
       identifier: 'subcategories',
@@ -31,23 +32,36 @@ class CategoryDetailsCubit extends Cubit<BaseState<CategoryDetailsData>>
     );
 
     final selectedSub = state.data?.selectedSubCategory;
-    if (selectedSub?.id != null) {
+    if (!isClosed && selectedSub?.id != null) {
       getSubDivisions(categoryId: categoryId, id: selectedSub!.id!);
     }
   }
 
-  /// Fetch subdivisions for a given subcategory
+  int _divisionRequest = 0;
+
   Future<void> getSubDivisions({
     required num id,
     required num categoryId,
   }) async {
-    await handleAsync(
-      call: () => productRepositoryImpl.getSubDivision(id: id, categoryId: categoryId),
-      identifier: 'subdivisions',
-      onSuccess: (data) {
-        final currentData = state.data ?? CategoryDetailsData();
-        return currentData.copyWith(subDivisionList: data);
-      },
+    final request = ++_divisionRequest;
+    const identifier = 'subdivisions';
+    emit(state.copyWith(status: BaseStatus.loading, identifier: identifier));
+    final result = await productRepositoryImpl.getSubDivision(
+      id: id,
+      categoryId: categoryId,
+    );
+    if (isClosed || request != _divisionRequest) return;
+
+    result.fold(
+      (_) => emit(state.copyWith(status: BaseStatus.failure)),
+      (divisions) => emit(
+        state.copyWith(
+          status: BaseStatus.success,
+          data: (state.data ?? CategoryDetailsData()).copyWith(
+            subDivisionList: divisions,
+          ),
+        ),
+      ),
     );
   }
 
