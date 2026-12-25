@@ -42,6 +42,7 @@ class BundleDetailsScreen extends StatelessWidget {
                 message: context.localizations.discoveryUnavailable,
               );
             }
+            final note = bundle.note?.trim() ?? '';
             return RefreshIndicator(
               onRefresh: () => context.read<BundleDetailsCubit>().load(
                 bundleId,
@@ -74,6 +75,11 @@ class BundleDetailsScreen extends StatelessWidget {
                     },
                     textSize: 12,
                   ),
+                  if (note.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 16),
+                      child: DiscoveryNote(note: note),
+                    ),
                   const SizedBox(height: 20),
                   AppText(
                     text: context.localizations.bundleComponents,

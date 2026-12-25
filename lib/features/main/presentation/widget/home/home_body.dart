@@ -1,9 +1,12 @@
+import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/features/main/data/models/banner_positions.dart';
 import 'package:bond/features/main/presentation/cubit/banner/banners_cubit.dart';
 import 'package:bond/features/main/presentation/cubit/home_product_sections/home_product_sections_cubit.dart';
 import 'package:bond/features/orders/presentation/cubit/cart/cart_cubit.dart';
 import 'package:bond/features/product/presentation/cubit/brand/brand_cubit.dart';
 import 'package:bond/features/promotions/presentation/widgets/home_offers_entries.dart';
+import 'package:bond/features/settings/data/models/app_settings.dart';
+import 'package:bond/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -15,7 +18,6 @@ import '../main_tab_app_bar.dart';
 import 'home_brands_section.dart';
 import 'home_product_section_widget.dart';
 import 'home_sections.dart';
-import 'our_services.dart';
 
 class HomeBody extends StatefulWidget {
   const HomeBody({super.key});
@@ -59,8 +61,23 @@ class _HomeBodyState extends State<HomeBody> {
             const SliverBannerSlot(position: BannerPosition.homeTop),
             const HomeBannersImage(),
             const SliverBannerSlot(position: BannerPosition.afterSlider),
-            const OurServicesDesign(),
-            const SliverToBoxAdapter(child: HomeOffersEntries()),
+            SliverToBoxAdapter(
+              child:
+                  BlocSelector<
+                    SettingsCubit,
+                    BaseState<AppSettings>,
+                    ({String? offerIcon, String? bundleIcon})
+                  >(
+                    selector: (state) => (
+                      offerIcon: state.data?.offerIcon,
+                      bundleIcon: state.data?.bundleIcon,
+                    ),
+                    builder: (context, icons) => HomeOffersEntries(
+                      offerIcon: icons.offerIcon,
+                      bundleIcon: icons.bundleIcon,
+                    ),
+                  ),
+            ),
             const HomeCategoriesSection(),
             const SliverBannerSlot(position: BannerPosition.afterCategories),
             const HomeBrandsSection(),

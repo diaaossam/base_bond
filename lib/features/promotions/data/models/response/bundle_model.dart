@@ -5,6 +5,7 @@ class BundleModel {
     this.id,
     this.title,
     this.description,
+    this.note,
     this.image,
     this.originalTotal,
     this.price,
@@ -24,6 +25,7 @@ class BundleModel {
     id = json['id'] as num?;
     title = json['title'] as String?;
     description = json['description'] as String?;
+    note = json['note'] as String?;
     image = json['image'] as String?;
     originalTotal = json['original_total'] as num?;
     price = json['price'] as num?;
@@ -50,6 +52,7 @@ class BundleModel {
   num? id;
   String? title;
   String? description;
+  String? note;
   String? image;
   num? originalTotal;
   num? price;
@@ -68,6 +71,7 @@ class BundleModel {
     'id': id,
     'title': title,
     'description': description,
+    'note': note,
     'image': image,
     'original_total': originalTotal,
     'price': price,

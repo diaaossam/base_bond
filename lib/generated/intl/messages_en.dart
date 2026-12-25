@@ -28,43 +28,46 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m2(percent) => "Save ${percent}";
 
-  static String m3(count, max) => "${count} of ${max}";
+  static String m3(count) =>
+      "${Intl.plural(count, one: '${count} product', other: '${count} products')}";
 
-  static String m4(count) => "New messages (${count})";
+  static String m4(count, max) => "${count} of ${max}";
 
-  static String m5(count) =>
+  static String m5(count) => "New messages (${count})";
+
+  static String m6(count) =>
       "${Intl.plural(count, one: '1 active offer', other: '${count} active offers')}";
 
-  static String m6(buy, get) => "Buy ${buy}, get ${get} free";
+  static String m7(buy, get) => "Buy ${buy}, get ${get} free";
 
-  static String m7(buy, get) => "${buy}+${get} free";
+  static String m8(buy, get) => "${buy}+${get} free";
 
-  static String m8(buy, percent) =>
+  static String m9(buy, percent) =>
       "Buy ${buy}, get ${percent} off a reward item";
 
-  static String m9(percent) => "${percent} off";
+  static String m10(percent) => "${percent} off";
 
-  static String m10(days) =>
+  static String m11(days) =>
       "${Intl.plural(days, one: 'Ends in 1 day', other: 'Ends in ${days} days')}";
 
-  static String m11(type) => "No ${type} offers";
+  static String m12(type) => "No ${type} offers";
 
-  static String m12(amount) => "Min. spend ${amount}";
+  static String m13(amount) => "Min. spend ${amount}";
 
-  static String m13(amount) => "${amount} off";
+  static String m14(amount) => "${amount} off";
 
-  static String m14(value) => "Save ${value}";
+  static String m15(value) => "Save ${value}";
 
-  static String m15(amount) => "Spend ${amount}";
+  static String m16(amount) => "Spend ${amount}";
 
-  static String m16(date) => "Starts ${date}";
+  static String m17(date) => "Starts ${date}";
 
-  static String m17(date) => "Until ${date}";
+  static String m18(date) => "Until ${date}";
 
-  static String m18(phone) =>
+  static String m19(phone) =>
       "Code sent to ${phone}. Edit below to resend to a new number.";
 
-  static String m19(target) => "We\'ve sent a 6-digit code to ${target}";
+  static String m20(target) => "We\'ve sent a 6-digit code to ${target}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -135,6 +138,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "brand": MessageLookupByLibrary.simpleMessage("Brand"),
     "brands": MessageLookupByLibrary.simpleMessage("Brands"),
+    "browseDivisions": MessageLookupByLibrary.simpleMessage("Browse divisions"),
     "bundle": MessageLookupByLibrary.simpleMessage("Bundle"),
     "bundleAddToCart": MessageLookupByLibrary.simpleMessage(
       "Add bundle to cart",
@@ -208,6 +212,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "cash": MessageLookupByLibrary.simpleMessage("Cash"),
     "categories": MessageLookupByLibrary.simpleMessage("Categories"),
     "category": MessageLookupByLibrary.simpleMessage("Category"),
+    "categoryProductCount": m3,
     "changeProfilePicture": MessageLookupByLibrary.simpleMessage(
       "Change Profile Picture",
     ),
@@ -275,7 +280,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "compareSelectMore": MessageLookupByLibrary.simpleMessage(
       "Select at least 2 products to compare",
     ),
-    "compareSelectedCount": m3,
+    "compareSelectedCount": m4,
     "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
     "confirmOrder": MessageLookupByLibrary.simpleMessage(
       "Are you sure you want to place this order?",
@@ -446,6 +451,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "guestLogin": MessageLookupByLibrary.simpleMessage(
       "Sorry, this feature requires login. Please log in to continue enjoying all the app\'s features.",
     ),
+    "hideDivisions": MessageLookupByLibrary.simpleMessage("Hide divisions"),
     "hideRating": MessageLookupByLibrary.simpleMessage("Hide Rating"),
     "home": MessageLookupByLibrary.simpleMessage("Home"),
     "homeDelivery": MessageLookupByLibrary.simpleMessage("Home Delivery"),
@@ -564,9 +570,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "nearest": MessageLookupByLibrary.simpleMessage("Nearest"),
     "newArrivals": MessageLookupByLibrary.simpleMessage("New Arrivals"),
     "newPassword": MessageLookupByLibrary.simpleMessage("New Password"),
-    "newTicketMessages": m4,
+    "newTicketMessages": m5,
     "next": MessageLookupByLibrary.simpleMessage("Next"),
     "noCart": MessageLookupByLibrary.simpleMessage("Cart is empty"),
+    "noCategories": MessageLookupByLibrary.simpleMessage(
+      "No categories available",
+    ),
     "noData": MessageLookupByLibrary.simpleMessage(
       "No Data Found , please try again later",
     ),
@@ -614,17 +623,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "notifyWhenAvailableSuccess": MessageLookupByLibrary.simpleMessage(
       "We will notify you when the product is available",
     ),
-    "offerActiveCount": m5,
+    "offerActiveCount": m6,
     "offerAllProducts": MessageLookupByLibrary.simpleMessage(
       "Applies to all products",
     ),
     "offerBuyDiscount": MessageLookupByLibrary.simpleMessage("Rewards"),
-    "offerBuyFreeTitle": m6,
-    "offerBuyFreeValue": m7,
+    "offerBuyFreeTitle": m7,
+    "offerBuyFreeValue": m8,
     "offerBuyGet": MessageLookupByLibrary.simpleMessage("Buy & get"),
     "offerBuyProducts": MessageLookupByLibrary.simpleMessage("Buy products"),
     "offerBuyQuantity": MessageLookupByLibrary.simpleMessage("Buy quantity"),
-    "offerBuyRewardTitle": m8,
+    "offerBuyRewardTitle": m9,
     "offerClearFilter": MessageLookupByLibrary.simpleMessage("Clear filter"),
     "offerConditions": MessageLookupByLibrary.simpleMessage("Offer conditions"),
     "offerCoupons": MessageLookupByLibrary.simpleMessage(
@@ -645,18 +654,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "offerDiscountProducts": MessageLookupByLibrary.simpleMessage(
       "Discounted products",
     ),
-    "offerDiscountValue": m9,
+    "offerDiscountValue": m10,
     "offerEligibleProducts": MessageLookupByLibrary.simpleMessage(
       "Offer products",
     ),
     "offerEnds": MessageLookupByLibrary.simpleMessage("Ends"),
-    "offerEndsSoon": m10,
+    "offerEndsSoon": m11,
     "offerExclusive": MessageLookupByLibrary.simpleMessage("Exclusive offer"),
     "offerExpired": MessageLookupByLibrary.simpleMessage("Expired"),
     "offerFilteredBody": MessageLookupByLibrary.simpleMessage(
       "Try another type or see all offers.",
     ),
-    "offerFilteredTitle": m11,
+    "offerFilteredTitle": m12,
     "offerGetQuantity": MessageLookupByLibrary.simpleMessage("Reward quantity"),
     "offerIncludedProducts": MessageLookupByLibrary.simpleMessage(
       "Included products",
@@ -664,8 +673,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "offerListFailure": MessageLookupByLibrary.simpleMessage(
       "Couldn\'t load offers. Check your connection and try again.",
     ),
-    "offerMinimum": m12,
-    "offerMoneyOff": m13,
+    "offerMinimum": m13,
+    "offerMoneyOff": m14,
     "offerNoneBody": MessageLookupByLibrary.simpleMessage(
       "New deals are added regularly. Check back soon.",
     ),
@@ -684,16 +693,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "offerSameProducts": MessageLookupByLibrary.simpleMessage(
       "Reward uses the same products",
     ),
-    "offerSaveValue": m14,
+    "offerSaveValue": m15,
     "offerShopNow": MessageLookupByLibrary.simpleMessage("Shop now"),
     "offerSpendReward": MessageLookupByLibrary.simpleMessage("Spend & get"),
     "offerSpendThreshold": MessageLookupByLibrary.simpleMessage(
       "Spend threshold",
     ),
-    "offerSpendTitle": m15,
+    "offerSpendTitle": m16,
     "offerStarts": MessageLookupByLibrary.simpleMessage("Starts"),
-    "offerStartsDate": m16,
-    "offerUntilDate": m17,
+    "offerStartsDate": m17,
+    "offerUntilDate": m18,
     "offersTitle": MessageLookupByLibrary.simpleMessage("Offers"),
     "optional": MessageLookupByLibrary.simpleMessage("(optional)"),
     "or": MessageLookupByLibrary.simpleMessage("Or"),
@@ -744,8 +753,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "otpBody": MessageLookupByLibrary.simpleMessage(
       "We’ve sent a 6-digit code to your phone number",
     ),
-    "otpBodyPhone": m18,
-    "otpSentTo": m19,
+    "otpBodyPhone": m19,
+    "otpSentTo": m20,
     "otpTitle": MessageLookupByLibrary.simpleMessage(
       "Enter Verification Code (OTP)",
     ),
@@ -932,6 +941,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "sendCode": MessageLookupByLibrary.simpleMessage("Send Code"),
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "shippingCost": MessageLookupByLibrary.simpleMessage("Shipping Cost"),
+    "shopAllProducts": MessageLookupByLibrary.simpleMessage(
+      "Shop All Products",
+    ),
     "showLess": MessageLookupByLibrary.simpleMessage("Show Less"),
     "showMore": MessageLookupByLibrary.simpleMessage("Show More"),
     "similarProducts": MessageLookupByLibrary.simpleMessage("Similar products"),

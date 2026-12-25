@@ -517,5 +517,17 @@
     }
   },
   "messagesLoadFailed": "تعذر تحميل الرسائل",
-  "tryAgain": "إعادة المحاولة"
+  "tryAgain": "إعادة المحاولة",
+  "shopAllProducts": "تسوّق كل المنتجات",
+  "browseDivisions": "تصفّح الأقسام",
+  "hideDivisions": "إخفاء الأقسام",
+  "noCategories": "لا توجد أقسام متاحة",
+  "categoryProductCount": "{count, plural, zero{{count} منتج} one{منتج واحد} two{منتجان} few{{count} منتجات} other{{count} منتج}}",
+  "@categoryProductCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

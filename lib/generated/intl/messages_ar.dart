@@ -28,43 +28,46 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m2(percent) => "وفّر ${percent}";
 
-  static String m3(count, max) => "${count} من ${max}";
+  static String m3(count) =>
+      "${Intl.plural(count, zero: '${count} منتج', one: 'منتج واحد', two: 'منتجان', few: '${count} منتجات', other: '${count} منتج')}";
 
-  static String m4(count) => "رسائل جديدة (${count})";
+  static String m4(count, max) => "${count} من ${max}";
 
-  static String m5(count) =>
+  static String m5(count) => "رسائل جديدة (${count})";
+
+  static String m6(count) =>
       "${Intl.plural(count, one: 'عرض نشط واحد', two: 'عرضان نشطان', other: '${count} عروض نشطة')}";
 
-  static String m6(buy, get) => "اشترِ ${buy} واحصل على ${get} مجانًا";
+  static String m7(buy, get) => "اشترِ ${buy} واحصل على ${get} مجانًا";
 
-  static String m7(buy, get) => "${buy}+${get} مجانًا";
+  static String m8(buy, get) => "${buy}+${get} مجانًا";
 
-  static String m8(buy, percent) =>
+  static String m9(buy, percent) =>
       "اشترِ ${buy} واحصل على خصم ${percent} على منتج المكافأة";
 
-  static String m9(percent) => "خصم ${percent}";
+  static String m10(percent) => "خصم ${percent}";
 
-  static String m10(days) =>
+  static String m11(days) =>
       "${Intl.plural(days, one: 'ينتهي خلال يوم', two: 'ينتهي خلال يومين', other: 'ينتهي خلال ${days} أيام')}";
 
-  static String m11(type) => "لا توجد عروض من نوع «${type}»";
+  static String m12(type) => "لا توجد عروض من نوع «${type}»";
 
-  static String m12(amount) => "الحد الأدنى للشراء ${amount}";
+  static String m13(amount) => "الحد الأدنى للشراء ${amount}";
 
-  static String m13(amount) => "خصم ${amount}";
+  static String m14(amount) => "خصم ${amount}";
 
-  static String m14(value) => "وفّر ${value}";
+  static String m15(value) => "وفّر ${value}";
 
-  static String m15(amount) => "أنفق ${amount}";
+  static String m16(amount) => "أنفق ${amount}";
 
-  static String m16(date) => "يبدأ في ${date}";
+  static String m17(date) => "يبدأ في ${date}";
 
-  static String m17(date) => "حتى ${date}";
+  static String m18(date) => "حتى ${date}";
 
-  static String m18(phone) =>
+  static String m19(phone) =>
       "تم إرسال الرمز إلى ${phone}. عدّل الرقم أدناه لإعادة الإرسال إلى رقم جديد.";
 
-  static String m19(target) =>
+  static String m20(target) =>
       "لقد أرسلنا رمزاً مكوناً من 6 أرقام إلى ${target}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -128,6 +131,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "brand": MessageLookupByLibrary.simpleMessage("العلامة التجارية"),
     "brands": MessageLookupByLibrary.simpleMessage("العلامات التجارية"),
+    "browseDivisions": MessageLookupByLibrary.simpleMessage("تصفّح الأقسام"),
     "bundle": MessageLookupByLibrary.simpleMessage("باقة"),
     "bundleAddToCart": MessageLookupByLibrary.simpleMessage(
       "إضافة الباقة للسلة",
@@ -193,6 +197,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "cash": MessageLookupByLibrary.simpleMessage("نقدي"),
     "categories": MessageLookupByLibrary.simpleMessage("الفئات"),
     "category": MessageLookupByLibrary.simpleMessage("الفئة"),
+    "categoryProductCount": m3,
     "changeProfilePicture": MessageLookupByLibrary.simpleMessage(
       "تغيير صورة الملف الشخصي",
     ),
@@ -258,7 +263,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "compareSelectMore": MessageLookupByLibrary.simpleMessage(
       "اختر منتجين على الأقل للمقارنة",
     ),
-    "compareSelectedCount": m3,
+    "compareSelectedCount": m4,
     "confirm": MessageLookupByLibrary.simpleMessage("تأكيد"),
     "confirmOrder": MessageLookupByLibrary.simpleMessage(
       "هل أنت متأكد من تقديم هذا الطلب؟",
@@ -417,6 +422,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "guestLogin": MessageLookupByLibrary.simpleMessage(
       "عذراً، هذه الميزة تتطلب تسجيل الدخول. يرجى تسجيل الدخول للاستمتاع بجميع ميزات التطبيق.",
     ),
+    "hideDivisions": MessageLookupByLibrary.simpleMessage("إخفاء الأقسام"),
     "hideRating": MessageLookupByLibrary.simpleMessage("إخفاء التقييم"),
     "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
     "homeDelivery": MessageLookupByLibrary.simpleMessage("توصيل للمنزل"),
@@ -535,8 +541,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "nearest": MessageLookupByLibrary.simpleMessage("الأقرب"),
     "newArrivals": MessageLookupByLibrary.simpleMessage("وصل حديثاً"),
     "newPassword": MessageLookupByLibrary.simpleMessage("كلمة المرور الجديدة"),
-    "newTicketMessages": m4,
+    "newTicketMessages": m5,
     "noCart": MessageLookupByLibrary.simpleMessage("السلة فارغة"),
+    "noCategories": MessageLookupByLibrary.simpleMessage("لا توجد أقسام متاحة"),
     "noData": MessageLookupByLibrary.simpleMessage(
       "لا توجد بيانات، يرجى المحاولة لاحقاً",
     ),
@@ -578,17 +585,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "notifyWhenAvailableSuccess": MessageLookupByLibrary.simpleMessage(
       "سنعلمك عند توفر المنتج",
     ),
-    "offerActiveCount": m5,
+    "offerActiveCount": m6,
     "offerAllProducts": MessageLookupByLibrary.simpleMessage(
       "ينطبق على جميع المنتجات",
     ),
     "offerBuyDiscount": MessageLookupByLibrary.simpleMessage("المكافآت"),
-    "offerBuyFreeTitle": m6,
-    "offerBuyFreeValue": m7,
+    "offerBuyFreeTitle": m7,
+    "offerBuyFreeValue": m8,
     "offerBuyGet": MessageLookupByLibrary.simpleMessage("اشترِ واحصل"),
     "offerBuyProducts": MessageLookupByLibrary.simpleMessage("منتجات الشراء"),
     "offerBuyQuantity": MessageLookupByLibrary.simpleMessage("كمية الشراء"),
-    "offerBuyRewardTitle": m8,
+    "offerBuyRewardTitle": m9,
     "offerClearFilter": MessageLookupByLibrary.simpleMessage("إلغاء الفلتر"),
     "offerConditions": MessageLookupByLibrary.simpleMessage("شروط العرض"),
     "offerCoupons": MessageLookupByLibrary.simpleMessage(
@@ -603,18 +610,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "offerDiscountProducts": MessageLookupByLibrary.simpleMessage(
       "المنتجات المخفضة",
     ),
-    "offerDiscountValue": m9,
+    "offerDiscountValue": m10,
     "offerEligibleProducts": MessageLookupByLibrary.simpleMessage(
       "منتجات العرض",
     ),
     "offerEnds": MessageLookupByLibrary.simpleMessage("ينتهي"),
-    "offerEndsSoon": m10,
+    "offerEndsSoon": m11,
     "offerExclusive": MessageLookupByLibrary.simpleMessage("عرض حصري"),
     "offerExpired": MessageLookupByLibrary.simpleMessage("منتهي"),
     "offerFilteredBody": MessageLookupByLibrary.simpleMessage(
       "جرّب نوعًا آخر أو استعرض كل العروض.",
     ),
-    "offerFilteredTitle": m11,
+    "offerFilteredTitle": m12,
     "offerGetQuantity": MessageLookupByLibrary.simpleMessage("كمية المكافأة"),
     "offerIncludedProducts": MessageLookupByLibrary.simpleMessage(
       "المنتجات المشمولة",
@@ -622,8 +629,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "offerListFailure": MessageLookupByLibrary.simpleMessage(
       "تعذّر تحميل العروض. تحقق من اتصالك وحاول مرة أخرى.",
     ),
-    "offerMinimum": m12,
-    "offerMoneyOff": m13,
+    "offerMinimum": m13,
+    "offerMoneyOff": m14,
     "offerNoneBody": MessageLookupByLibrary.simpleMessage(
       "نضيف عروضًا جديدة باستمرار. تحقق مرة أخرى قريبًا.",
     ),
@@ -640,14 +647,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "offerSameProducts": MessageLookupByLibrary.simpleMessage(
       "المكافأة من نفس المنتجات",
     ),
-    "offerSaveValue": m14,
+    "offerSaveValue": m15,
     "offerShopNow": MessageLookupByLibrary.simpleMessage("تسوّق الآن"),
     "offerSpendReward": MessageLookupByLibrary.simpleMessage("أنفق واحصل"),
     "offerSpendThreshold": MessageLookupByLibrary.simpleMessage("حد الإنفاق"),
-    "offerSpendTitle": m15,
+    "offerSpendTitle": m16,
     "offerStarts": MessageLookupByLibrary.simpleMessage("يبدأ"),
-    "offerStartsDate": m16,
-    "offerUntilDate": m17,
+    "offerStartsDate": m17,
+    "offerUntilDate": m18,
     "offersTitle": MessageLookupByLibrary.simpleMessage("العروض"),
     "or": MessageLookupByLibrary.simpleMessage("أو"),
     "orderCanceled": MessageLookupByLibrary.simpleMessage("تم إلغاء الطلب"),
@@ -687,8 +694,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "otpBody": MessageLookupByLibrary.simpleMessage(
       "لقد أرسلنا رمزاً مكوناً من 6 أرقام إلى بريدك الإلكتروني",
     ),
-    "otpBodyPhone": m18,
-    "otpSentTo": m19,
+    "otpBodyPhone": m19,
+    "otpSentTo": m20,
     "otpTitle": MessageLookupByLibrary.simpleMessage("أدخل رمز التحقق (OTP)"),
     "ourBranches": MessageLookupByLibrary.simpleMessage("فروعنا"),
     "ourServices": MessageLookupByLibrary.simpleMessage("خدماتنا"),
@@ -865,6 +872,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "sendCode": MessageLookupByLibrary.simpleMessage("إرسال الرمز"),
     "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
     "shippingCost": MessageLookupByLibrary.simpleMessage("تكلفة الشحن"),
+    "shopAllProducts": MessageLookupByLibrary.simpleMessage(
+      "تسوّق كل المنتجات",
+    ),
     "showLess": MessageLookupByLibrary.simpleMessage("عرض أقل"),
     "showMore": MessageLookupByLibrary.simpleMessage("عرض المزيد"),
     "similarProducts": MessageLookupByLibrary.simpleMessage("منتجات مشابهة"),

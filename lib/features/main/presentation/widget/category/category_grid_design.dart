@@ -136,7 +136,7 @@ class _HomeCategoriesRowState extends State<HomeCategoriesRow>
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 110.h,
+      height: CategoryItemDesign.iconDiameter.w + 46.h,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
@@ -167,7 +167,6 @@ class _HomeCategoriesRowState extends State<HomeCategoriesRow>
               child: CategoryItemDesign(
                 category: widget.categories[index],
                 index: index,
-                compact: true,
               ),
             ),
           );

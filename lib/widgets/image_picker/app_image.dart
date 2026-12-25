@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_blurhash/flutter_blurhash.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 enum Source { assets, network, file }
@@ -99,6 +98,10 @@ class AppImage extends StatelessWidget {
         case Source.network:
           return SvgPicture.network(
             path,
+            placeholderBuilder: loadingBuilder,
+            errorBuilder: failedBuilder == null
+                ? null
+                : (context, _, _) => failedBuilder!(context),
             colorFilter: color != null
                 ? ColorFilter.mode(color!, BlendMode.srcIn)
                 : null,
@@ -139,8 +142,12 @@ class AppImage extends StatelessWidget {
             fit: fit,
             height: getHeight(),
             width: getWidth(),
-            placeholder: (context, url) => _buildImagePlaceholder(),
-            errorWidget: (context, url, error) => _buildImagePlaceholder(),
+            placeholder: (context, url) =>
+                placeholder?.call(context, url) ??
+                loadingBuilder?.call(context) ??
+                _buildImagePlaceholder(),
+            errorWidget: (context, url, error) =>
+                failedBuilder?.call(context) ?? _buildImagePlaceholder(),
           );
         case Source.file:
           return Image.file(

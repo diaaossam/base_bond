@@ -643,5 +643,17 @@
     }
   },
   "messagesLoadFailed": "Couldn't load messages",
-  "tryAgain": "Try again"
+  "tryAgain": "Try again",
+  "shopAllProducts": "Shop All Products",
+  "browseDivisions": "Browse divisions",
+  "hideDivisions": "Hide divisions",
+  "noCategories": "No categories available",
+  "categoryProductCount": "{count, plural, one{{count} product} other{{count} products}}",
+  "@categoryProductCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

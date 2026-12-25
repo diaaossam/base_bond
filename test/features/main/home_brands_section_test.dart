@@ -278,16 +278,46 @@ void main() {
         expect(find.text(S.current.brands), findsOneWidget);
         expect(find.text(S.current.seeMore), findsOneWidget);
 
-        // Next card is partially visible (4th card starts inside 390px viewport).
         final listFinder = find.byKey(const ValueKey('home_brands_list'));
-        final card1Rect = tester.getRect(
-          find.byKey(const ValueKey('brand_card_1')),
-        );
-        expect(card1Rect.width, inInclusiveRange(98.0, 132.0));
+        expect(tester.getSize(listFinder).height, closeTo(82.0, 0.01));
 
-        // Logo uses BoxFit.contain.
-        final logoImage = tester.widget<Image>(find.byType(Image).first);
-        expect(logoImage.fit, BoxFit.contain);
+        final card1 = find.byKey(const ValueKey('brand_card_1'));
+        final card1Rect = tester.getRect(card1);
+        expect(card1Rect.width, closeTo(125.0, 0.01));
+        expect(card1Rect.height, closeTo(70.0, 0.01));
+
+        // The logo uses BoxFit.contain inside ClipRRect(8) with internal padding, and no text label.
+        final clipRRectFinder = find.descendant(
+          of: card1,
+          matching: find.byType(ClipRRect),
+        );
+        expect(clipRRectFinder, findsOneWidget);
+        expect(
+          tester.widget<ClipRRect>(clipRRectFinder).borderRadius,
+          BorderRadius.circular(8),
+        );
+
+        final logo = find.descendant(of: card1, matching: find.byType(Image));
+        expect(tester.widget<Image>(logo).fit, BoxFit.contain);
+        final logoRect = tester.getRect(logo);
+        final innerPaddedRect = Rect.fromLTRB(
+          card1Rect.left + 15,
+          card1Rect.top + 11,
+          card1Rect.right - 15,
+          card1Rect.bottom - 11,
+        );
+        expect(logoRect.left, greaterThanOrEqualTo(innerPaddedRect.left - 0.1));
+        expect(
+          logoRect.right,
+          lessThanOrEqualTo(innerPaddedRect.right + 0.1),
+        );
+        expect(logoRect.top, greaterThanOrEqualTo(innerPaddedRect.top - 0.1));
+        expect(
+          logoRect.bottom,
+          lessThanOrEqualTo(innerPaddedRect.bottom + 0.1),
+        );
+        expect(find.text('Brand 1'), findsNothing);
+        expect(find.text('Brand 2'), findsNothing);
 
         // after_brands banner renders immediately below Brands section (not duplicated in home_bottom).
         expect(
@@ -309,16 +339,25 @@ void main() {
         // Scrolling reveals brands past 6 (proving no 6-brand limit).
         await tester.drag(
           listFinder,
-          Offset(locale == 'ar' ? 900 : -900, 0),
+          Offset(locale == 'ar' ? 1200 : -1200, 0),
         );
         await tester.pumpAndSettle();
-        expect(find.text('Brand 10'), findsOneWidget);
+        final lastBrand = find.byKey(const ValueKey('brand_card_10'));
+        expect(lastBrand.hitTestable(), findsOneWidget);
+        expect(find.text('Brand 10'), findsNothing);
+        await tester.tap(lastBrand);
+        await tester.pumpAndSettle();
+        expect(openedBrandArgs?.initialParams.brandId, 10);
+        expect(openedBrandArgs?.title, 'Brand 10');
+        await router.maybePop();
+        await tester.pumpAndSettle();
 
         // Tapping "See More" opens AllBrandsScreen without a duplicate API call.
         final callsBeforeSeeMore = remote.getBrandsCalls;
         await tester.tap(find.text(S.current.seeMore));
         await tester.pumpAndSettle();
         expect(find.byType(AllBrandsScreen), findsOneWidget);
+        expect(find.text('Brand 1'), findsOneWidget);
         expect(remote.getBrandsCalls, callsBeforeSeeMore);
 
         // Tapping a brand opens AllProductsRoute with brandId filter.

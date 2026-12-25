@@ -6,14 +6,12 @@ import '../../../../core/bloc/helper/base_state.dart';
 import '../../../../core/extensions/app_localizations_extension.dart';
 import '../../../../widgets/app_bar/custom_app_bar.dart';
 import '../../../../widgets/main_widget/app_text.dart';
-import '../../../../widgets/main_widget/custom_button.dart';
 import '../../../product/presentation/widgets/product/product_shimmer.dart';
 import '../../data/models/response/promotion_model.dart';
 import '../cubit/discovery_details_cubit.dart';
 import '../widgets/discovery_widgets.dart';
 import '../widgets/promotion_products_section.dart';
 import '../widgets/promotion_summary.dart';
-import '../widgets/promotion_conditions.dart';
 
 @RoutePage()
 class PromotionDetailsScreen extends StatelessWidget {
@@ -88,6 +86,7 @@ class _PromotionDetailsBodyState extends State<_PromotionDetailsBody> {
   @override
   Widget build(BuildContext context) {
     final p = widget.promotion;
+    final note = p.note?.trim() ?? '';
     final now = DateTime.now();
     return Column(
       children: [
@@ -113,7 +112,7 @@ class _PromotionDetailsBodyState extends State<_PromotionDetailsBody> {
                             ),
                           ),
                         ),
-                        PromotionConditions(promotion: p),
+                        if (note.isNotEmpty) DiscoveryNote(note: note),
                       ],
                     ),
                   ),
@@ -138,7 +137,6 @@ class _PromotionDetailsBodyState extends State<_PromotionDetailsBody> {
             ),
           ),
         ),
-
       ],
     );
   }

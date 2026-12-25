@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shimmer/shimmer.dart';
 
+import 'category_item_design.dart';
+
 class CategoryShimmer extends StatelessWidget {
   const CategoryShimmer({super.key});
 
@@ -43,7 +45,7 @@ class CategoryShimmer extends StatelessWidget {
           ),
         ),
         SizedBox(
-          height: 110.h,
+          height: CategoryItemDesign.iconDiameter.w + 46.h,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             physics: const NeverScrollableScrollPhysics(),
@@ -57,8 +59,8 @@ class CategoryShimmer extends StatelessWidget {
                 child: Column(
                   children: [
                     Container(
-                      width: 64.w,
-                      height: 64.w,
+                      width: CategoryItemDesign.iconDiameter.w,
+                      height: CategoryItemDesign.iconDiameter.w,
                       decoration: BoxDecoration(
                         color: scheme.shadow,
                         shape: BoxShape.circle,

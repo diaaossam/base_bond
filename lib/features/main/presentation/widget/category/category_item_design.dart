@@ -10,15 +10,15 @@ import '../../../data/models/category_model.dart';
 
 /// Compact modern category tile: soft tinted circle + title.
 class CategoryItemDesign extends StatefulWidget {
+  static const double iconDiameter = 72;
+
   final CategoryModel category;
   final int index;
-  final bool compact;
 
   const CategoryItemDesign({
     super.key,
     required this.category,
     required this.index,
-    this.compact = false,
   });
 
   @override
@@ -54,7 +54,7 @@ class _CategoryItemDesignState extends State<CategoryItemDesign>
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
     final accent = _categoryAccent(scheme, widget.index);
-    final size = widget.compact ? 64.w : 72.w;
+    final size = CategoryItemDesign.iconDiameter.w;
 
     return GestureDetector(
       onTapDown: (_) => _controller.forward(),
@@ -108,7 +108,7 @@ class _CategoryItemDesignState extends State<CategoryItemDesign>
             ),
             SizedBox(height: 8.h),
             SizedBox(
-              width: size + 8.w,
+              width: size,
               child: AppText(
                 text: widget.category.title ?? '',
                 textSize: 9,

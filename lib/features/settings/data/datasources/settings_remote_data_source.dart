@@ -19,8 +19,13 @@ class SettingsRemoteDataSourceImpl implements SettingsRemoteDataSource {
   @override
   Future<AppSettings> getAppSettings() async {
     final response = await dioConsumer
-        .get(EndPoints.appSettings)
-        .factory(AppSettings.fromJson)
+        .get<AppSettings>(EndPoints.appSettings)
+        .factory((json) {
+          final data = json['data'];
+          return AppSettings.fromJson(
+            data is Map<String, dynamic> ? data : json,
+          );
+        })
         .execute();
     return response;
   }

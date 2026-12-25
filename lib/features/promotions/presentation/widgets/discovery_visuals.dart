@@ -65,6 +65,46 @@ class DiscoveryImage extends StatelessWidget {
   }
 }
 
+class DiscoveryNote extends StatelessWidget {
+  const DiscoveryNote({super.key, required this.note});
+
+  final String note;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.primaryContainer,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 8,
+          children: [
+            Icon(
+              Icons.info_outline,
+              color: colors.onPrimaryContainer,
+              size: 20,
+            ),
+            Expanded(
+              child: Text(
+                note,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: colors.onPrimaryContainer,
+                  height: 1.45,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class DiscoveryPill extends StatelessWidget {
   const DiscoveryPill({
     super.key,

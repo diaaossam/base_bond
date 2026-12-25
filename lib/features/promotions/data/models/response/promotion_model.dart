@@ -4,6 +4,7 @@ class PromotionModel {
     this.type,
     this.title,
     this.description,
+    this.note,
     this.rule,
     this.image,
     this.buyQuantity,
@@ -27,6 +28,7 @@ class PromotionModel {
     type = json['type'] as String?;
     title = json['title'] as String?;
     description = json['description'] as String?;
+    note = json['note'] as String?;
     rule = json['rule'] as String?;
     image = json['image'] as String?;
     buyQuantity = json['buy_quantity'] as num?;
@@ -53,6 +55,7 @@ class PromotionModel {
   String? type;
   String? title;
   String? description;
+  String? note;
   String? rule;
   String? image;
   num? buyQuantity;
@@ -75,6 +78,7 @@ class PromotionModel {
     'type': type,
     'title': title,
     'description': description,
+    'note': note,
     'rule': rule,
     'image': image,
     'buy_quantity': buyQuantity,

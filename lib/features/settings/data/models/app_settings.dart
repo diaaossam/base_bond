@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 class AppSettings {
   AppSettings({
     String? title,
@@ -24,6 +22,8 @@ class AppSettings {
     String? pinterestLink,
     String? logo,
     String? userProfileImage,
+    String? bundleIcon,
+    String? offerIcon,
   }) {
     _title = title;
     _description = description;
@@ -47,6 +47,8 @@ class AppSettings {
     _pinterestLink = pinterestLink;
     _logo = logo;
     _userProfileImage = userProfileImage;
+    _bundleIcon = bundleIcon;
+    _offerIcon = offerIcon;
   }
 
   AppSettings.fromJson(dynamic json) {
@@ -72,6 +74,8 @@ class AppSettings {
     _pinterestLink = json['pinterest_link'];
     _logo = json['logo'];
     _userProfileImage = json['user_profile_image'];
+    if (json['bundle_icon'] case final String url) _bundleIcon = url;
+    if (json['offer_icon'] case final String url) _offerIcon = url;
   }
 
   String? _title;
@@ -96,6 +100,8 @@ class AppSettings {
   String? _pinterestLink;
   String? _logo;
   String? _userProfileImage;
+  String? _bundleIcon;
+  String? _offerIcon;
 
   AppSettings copyWith({
     String? title,
@@ -120,6 +126,8 @@ class AppSettings {
     String? pinterestLink,
     String? logo,
     String? userProfileImage,
+    String? bundleIcon,
+    String? offerIcon,
   }) => AppSettings(
     title: title ?? _title,
     description: description ?? _description,
@@ -143,6 +151,8 @@ class AppSettings {
     pinterestLink: pinterestLink ?? _pinterestLink,
     logo: logo ?? _logo,
     userProfileImage: userProfileImage ?? _userProfileImage,
+    bundleIcon: bundleIcon ?? _bundleIcon,
+    offerIcon: offerIcon ?? _offerIcon,
   );
 
   String? get title => _title;
@@ -189,6 +199,10 @@ class AppSettings {
 
   String? get userProfileImage => _userProfileImage;
 
+  String? get bundleIcon => _bundleIcon;
+
+  String? get offerIcon => _offerIcon;
+
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['title'] = _title;
@@ -213,6 +227,8 @@ class AppSettings {
     map['pinterest_link'] = _pinterestLink;
     map['logo'] = _logo;
     map['user_profile_image'] = _userProfileImage;
+    map['bundle_icon'] = _bundleIcon;
+    map['offer_icon'] = _offerIcon;
     return map;
   }
 }

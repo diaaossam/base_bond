@@ -38,8 +38,10 @@ import 'package:bond/features/promotions/presentation/promotion_navigation.dart'
 import 'package:bond/features/promotions/presentation/widgets/bundle_purchase_controls.dart';
 import 'package:bond/features/promotions/presentation/widgets/discovery_widgets.dart';
 import 'package:bond/features/promotions/presentation/widgets/home_offers_entries.dart';
+import 'package:bond/features/settings/data/models/app_settings.dart';
 import 'package:bond/generated/l10n.dart';
 import 'package:bond/widgets/main_widget/custom_button.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dartz/dartz.dart' hide State;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -412,6 +414,37 @@ void main() {
       },
     );
   }
+  for (final bundle in [false, true]) {
+    for (final (label, note) in [
+      ('missing', null),
+      ('empty', ''),
+      ('blank', ' \n '),
+      ('multiline', '  سطر أول\nسطر تاني  '),
+    ]) {
+      final hasNote = note?.trim().isNotEmpty == true;
+      uiTest('${bundle ? 'Bundle' : 'Offer'} details with a $label note', (
+        tester,
+      ) async {
+        repository.promotion = (_) async => Right(offer()..note = note);
+        repository.bundle = (_) async => Right(bundleFixture()..note = note);
+        await pump(
+          tester,
+          bundle
+              ? const BundleDetailsScreen(bundleId: 8)
+              : const PromotionDetailsScreen(promotionId: 1),
+          language: bundle ? 'ar' : 'en',
+          dark: bundle,
+        );
+        await drain(tester);
+        expect(
+          find.byType(DiscoveryNote),
+          hasNote ? findsOneWidget : findsNothing,
+        );
+        if (hasNote) expect(find.text(note!.trim()), findsOneWidget);
+        expect(find.text(S.current.offerConditions), findsNothing);
+      });
+    }
+  }
   uiTest(
     'promotion details respects same-as-buy and renders existing product cards',
     (tester) async {
@@ -662,5 +695,142 @@ void main() {
     await tester.tap(find.text(S.current.offersTitle));
     await drain(tester);
     expect(repository.offerCalls, hasLength(1));
+  });
+
+  uiTest('Home artwork fills each card and falls back without resizing', (
+    tester,
+  ) async {
+    final settings = ValueNotifier(AppSettings());
+    addTearDown(settings.dispose);
+
+    Completer<ImageInfo> pendingImage(String url) {
+      final provider = CachedNetworkImageProvider(url);
+      final pending = Completer<ImageInfo>();
+      final cache = PaintingBinding.instance.imageCache;
+      cache.putIfAbsent(
+        provider,
+        () => OneFrameImageStreamCompleter(pending.future),
+      );
+      addTearDown(() => cache.evict(provider));
+      return pending;
+    }
+
+    ImageInfo artwork() {
+      final recorder = ui.PictureRecorder();
+      Canvas(recorder).drawPaint(Paint()..color = Colors.teal);
+      final picture = recorder.endRecording();
+      final image = picture.toImageSync(320, 100);
+      picture.dispose();
+      return ImageInfo(image: image);
+    }
+
+    await pump(
+      tester,
+      SingleChildScrollView(
+        child: ValueListenableBuilder<AppSettings>(
+          valueListenable: settings,
+          builder: (_, settings, _) => HomeOffersEntries(
+            offerIcon: settings.offerIcon,
+            bundleIcon: settings.bundleIcon,
+          ),
+        ),
+      ),
+    );
+
+    final entries = find.byType(HomeOffersEntries);
+    final cards = find.descendant(of: entries, matching: find.byType(Card));
+    final offerCard = cards.at(0);
+    final bundleCard = cards.at(1);
+    final offerTapTarget = find.descendant(
+      of: offerCard,
+      matching: find.byType(InkWell),
+    );
+    final bundleTapTarget = find.descendant(
+      of: bundleCard,
+      matching: find.byType(InkWell),
+    );
+    final offerBounds = tester.getRect(offerTapTarget);
+    final bundleBounds = tester.getRect(bundleTapTarget);
+    final offerTitle = find.text(S.current.offersTitle).hitTestable();
+    final bundleTitle = find.text(S.current.bundlesTitle).hitTestable();
+    final offerIcon = find.byIcon(Icons.local_offer_outlined).hitTestable();
+    final bundleIcon = find.byIcon(Icons.inventory_2_outlined).hitTestable();
+    expect(offerTitle, findsOneWidget);
+    expect(bundleTitle, findsOneWidget);
+    expect(offerIcon, findsOneWidget);
+    expect(bundleIcon, findsOneWidget);
+
+    const offerUrl = 'https://example.invalid/home-offers.png';
+    const bundleUrl = 'https://example.invalid/home-bundles.png';
+    final offerImage = pendingImage(offerUrl);
+    final bundleImage = pendingImage(bundleUrl);
+    settings.value = AppSettings.fromJson({
+      'offer_icon': ' $offerUrl ',
+      'bundle_icon': bundleUrl,
+    });
+    await tester.pump();
+    expect(offerTitle, findsOneWidget);
+    expect(bundleTitle, findsOneWidget);
+
+    offerImage.complete(artwork());
+    bundleImage.completeError(StateError('Image unavailable'));
+    await tester.pumpAndSettle();
+    final renderedOffer = find.descendant(
+      of: offerCard,
+      matching: find.byType(RawImage),
+    );
+    expect(tester.widget<RawImage>(renderedOffer).fit, BoxFit.cover);
+    expect(tester.widget<RawImage>(renderedOffer).color, isNull);
+    expect(tester.getRect(renderedOffer), offerBounds);
+    expect(tester.getRect(bundleTapTarget), bundleBounds);
+    final card = tester.widget<Card>(offerCard);
+    expect(card.clipBehavior, Clip.antiAlias);
+    expect(
+      (card.shape! as RoundedRectangleBorder).borderRadius,
+      BorderRadius.circular(16),
+    );
+    expect(offerTitle, findsNothing);
+    expect(offerIcon, findsNothing);
+    expect(bundleTitle, findsOneWidget);
+    expect(bundleIcon, findsOneWidget);
+    expect(repository.offerCalls, isEmpty);
+    expect(repository.bundleCalls, isEmpty);
+
+    await tester.tapAt(offerBounds.topLeft + const Offset(16, 8));
+    await drain(tester);
+    expect(router!.current.name, AllOffersRoute.name);
+    router!.pop();
+    await drain(tester);
+
+    const updatedBundleUrl = 'https://example.invalid/home-bundles-v2.png';
+    pendingImage(updatedBundleUrl).complete(artwork());
+    settings.value = AppSettings(
+      offerIcon: '/relative/path.png',
+      bundleIcon: updatedBundleUrl,
+    );
+    await tester.pumpAndSettle();
+    final renderedBundle = find.descendant(
+      of: bundleCard,
+      matching: find.byType(RawImage),
+    );
+    expect(tester.widget<RawImage>(renderedBundle).fit, BoxFit.cover);
+    expect(tester.getRect(renderedBundle), bundleBounds);
+    expect(tester.getRect(offerTapTarget), offerBounds);
+    expect(offerTitle, findsOneWidget);
+    expect(offerIcon, findsOneWidget);
+    expect(bundleTitle, findsNothing);
+    expect(bundleIcon, findsNothing);
+
+    await tester.tapAt(bundleBounds.topLeft + const Offset(16, 8));
+    await drain(tester);
+    expect(router!.current.name, AllBundlesRoute.name);
+    router!.pop();
+    await drain(tester);
+
+    settings.value = AppSettings(offerIcon: '', bundleIcon: '  ');
+    await tester.pumpAndSettle();
+    expect(offerTitle, findsOneWidget);
+    expect(bundleTitle, findsOneWidget);
+    expect(find.byType(CachedNetworkImage), findsNothing);
   });
 }

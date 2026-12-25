@@ -20,6 +20,12 @@ import 'package:shimmer/shimmer.dart';
 
 import 'banner/dynamic_banner_slot.dart';
 
+const double _homeBrandCardWidth = 125;
+const double _homeBrandCardHeight = 70;
+const double _homeBrandListHeight = 82;
+const double _homeBrandListVerticalPadding =
+    (_homeBrandListHeight - _homeBrandCardHeight) / 2;
+
 /// Filters and orders brands safely while preserving backend order for equal
 /// or omitted `display_order` values. Does not impose an arbitrary item cap.
 List<BrandModel> visibleHomeBrands(List<BrandModel> brands) {
@@ -102,31 +108,26 @@ class HomeBrandsSection extends StatelessWidget {
                 onActionTap: () => _openAllBrands(context),
               ),
               SizedBox(height: 6.h),
-              LayoutBuilder(
-                builder: (context, constraints) {
-                  // Size cards so ~3.35 cards span the viewport, keeping the
-                  // next card partially visible to encourage horizontal scroll.
-                  final cardWidth = ((constraints.maxWidth - 32) / 3.35)
-                      .clamp(98.0, 132.0);
-                  final cardHeight = (cardWidth * 1.18).clamp(118.0, 154.0);
-
-                  return SizedBox(
-                    height: cardHeight,
-                    child: ListView.separated(
-                      key: const ValueKey('home_brands_list'),
-                      scrollDirection: Axis.horizontal,
-                      physics: const BouncingScrollPhysics(),
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      itemCount: brands.length,
-                      separatorBuilder: (_, _) => SizedBox(width: 12.w),
-                      itemBuilder: (context, index) => BrandSliderCard(
-                        key: ValueKey('brand_card_${brands[index].id ?? index}'),
-                        brand: brands[index],
-                        width: cardWidth,
-                      ),
-                    ),
-                  );
-                },
+              SizedBox(
+                height: _homeBrandListHeight,
+                child: ListView.separated(
+                  key: const ValueKey('home_brands_list'),
+                  scrollDirection: Axis.horizontal,
+                  physics: const BouncingScrollPhysics(),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 16.w,
+                    vertical: _homeBrandListVerticalPadding,
+                  ),
+                  itemCount: brands.length,
+                  separatorBuilder: (_, _) => const SizedBox(width: 12),
+                  itemBuilder: (context, index) => BrandSliderCard(
+                    key: ValueKey('brand_card_${brands[index].id ?? index}'),
+                    brand: brands[index],
+                    width: _homeBrandCardWidth,
+                    height: _homeBrandCardHeight,
+                    showName: false,
+                  ),
+                ),
               ),
               SizedBox(height: 10.h),
             ],
@@ -157,17 +158,20 @@ class HomeBrandsBannerSliver extends StatelessWidget {
   }
 }
 
-/// Modern, clean rounded brand card with logo (`BoxFit.contain`) and name
-/// below. Reusable across the Home slider and the All Brands grid.
+/// Brand logo card with an optional visible name below the logo.
 class BrandSliderCard extends StatelessWidget {
   const BrandSliderCard({
     super.key,
     required this.brand,
     this.width,
+    this.height,
+    this.showName = true,
   });
 
   final BrandModel brand;
   final double? width;
+  final double? height;
+  final bool showName;
 
   @override
   Widget build(BuildContext context) {
@@ -176,6 +180,11 @@ class BrandSliderCard extends StatelessWidget {
     final displayName = name.isEmpty ? context.localizations.brand : name;
     final canOpen = brand.id != null && brand.id! > 0;
     final logoUrl = brand.image?.trim() ?? '';
+    final logo = _BrandLogoArtwork(
+      logoUrl: logoUrl,
+      scheme: scheme,
+      fit: BoxFit.contain,
+    );
 
     return Semantics(
       button: canOpen,
@@ -191,51 +200,68 @@ class BrandSliderCard extends StatelessWidget {
             : null,
         child: Container(
           width: width,
-          padding: EdgeInsets.fromLTRB(8.w, 8.h, 8.w, 8.h),
+          height: height,
+          padding: showName
+              ? EdgeInsets.fromLTRB(8.w, 8.h, 8.w, 8.h)
+              : const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
-            color: scheme.surfaceContainer,
-            borderRadius: BorderRadius.circular(16.r),
+            color: showName ? scheme.surfaceContainer : Colors.white,
+            borderRadius: BorderRadius.circular(showName ? 16.r : 14),
             border: Border.all(
-              color: scheme.outline.withValues(alpha: 0.45),
+              color: showName
+                  ? scheme.outline.withValues(alpha: 0.45)
+                  : Colors.grey.withValues(alpha: 0.18),
+              width: 1,
             ),
             boxShadow: [
-              BoxShadow(
-                color: scheme.shadow.withValues(alpha: 0.05),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
-              ),
+              if (showName)
+                BoxShadow(
+                  color: scheme.shadow.withValues(alpha: 0.05),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                )
+              else
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.04),
+                  blurRadius: 8,
+                  offset: const Offset(0, 3),
+                ),
             ],
           ),
-          child: Column(
-            children: [
-              Expanded(
-                child: Container(
-                  width: double.infinity,
-                  padding: EdgeInsets.all(10.w),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12.r),
-                    border: Border.all(
-                      color: scheme.outline.withValues(alpha: 0.2),
+          child: showName
+              ? Column(
+                  children: [
+                    Expanded(
+                      child: Container(
+                        width: double.infinity,
+                        padding: EdgeInsets.all(10.w),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12.r),
+                          border: Border.all(
+                            color: scheme.outline.withValues(alpha: 0.2),
+                          ),
+                        ),
+                        child: logo,
+                      ),
                     ),
-                  ),
-                  child: _BrandLogoArtwork(
-                    logoUrl: logoUrl,
-                    scheme: scheme,
+                    SizedBox(height: 8.h),
+                    AppText(
+                      text: displayName,
+                      textSize: 9.5,
+                      maxLines: 1,
+                      align: TextAlign.center,
+                      fontWeight: FontWeight.w600,
+                      color: scheme.onSurface,
+                    ),
+                  ],
+                )
+              : Center(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: logo,
                   ),
                 ),
-              ),
-              SizedBox(height: 8.h),
-              AppText(
-                text: displayName,
-                textSize: 9.5,
-                maxLines: 1,
-                align: TextAlign.center,
-                fontWeight: FontWeight.w600,
-                color: scheme.onSurface,
-              ),
-            ],
-          ),
         ),
       ),
     );
@@ -246,10 +272,12 @@ class _BrandLogoArtwork extends StatelessWidget {
   const _BrandLogoArtwork({
     required this.logoUrl,
     required this.scheme,
+    required this.fit,
   });
 
   final String logoUrl;
   final ColorScheme scheme;
+  final BoxFit fit;
 
   @override
   Widget build(BuildContext context) {
@@ -269,13 +297,15 @@ class _BrandLogoArtwork extends StatelessWidget {
       return fallback;
     }
 
-    final loading = Shimmer.fromColors(
-      baseColor: Colors.grey.shade200,
-      highlightColor: Colors.grey.shade100,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: Colors.grey.shade200,
-          borderRadius: BorderRadius.circular(8),
+    final loading = SizedBox.expand(
+      child: Shimmer.fromColors(
+        baseColor: Colors.grey.shade200,
+        highlightColor: Colors.grey.shade100,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: Colors.grey.shade200,
+            borderRadius: BorderRadius.circular(8),
+          ),
         ),
       ),
     );
@@ -283,7 +313,7 @@ class _BrandLogoArtwork extends StatelessWidget {
     if (uri.path.toLowerCase().endsWith('.svg')) {
       return SvgPicture.network(
         logoUrl,
-        fit: BoxFit.contain,
+        fit: fit,
         placeholderBuilder: (_) => loading,
         errorBuilder: (_, error, stackTrace) => fallback,
         excludeFromSemantics: true,
@@ -292,7 +322,7 @@ class _BrandLogoArtwork extends StatelessWidget {
 
     return Image(
       image: CachedNetworkImageProvider(logoUrl),
-      fit: BoxFit.contain,
+      fit: fit,
       excludeFromSemantics: true,
       frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
         if (wasSynchronouslyLoaded || frame != null) return child;
@@ -343,62 +373,35 @@ class BrandsSectionShimmer extends StatelessWidget {
           ),
         ),
         SizedBox(height: 6.h),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final cardWidth = ((constraints.maxWidth - 32) / 3.35)
-                .clamp(98.0, 132.0);
-            final cardHeight = (cardWidth * 1.18).clamp(118.0, 154.0);
-
-            return SizedBox(
-              height: cardHeight,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                physics: const NeverScrollableScrollPhysics(),
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                itemCount: 4,
-                separatorBuilder: (_, _) => SizedBox(width: 12.w),
-                itemBuilder: (_, _) => Shimmer.fromColors(
-                  baseColor: scheme.surfaceContainerHighest.withValues(
-                    alpha: 0.7,
-                  ),
-                  highlightColor: scheme.surfaceContainerLowest,
-                  child: Container(
-                    width: cardWidth,
-                    padding: EdgeInsets.all(8.w),
-                    decoration: BoxDecoration(
-                      color: scheme.surfaceContainer,
-                      borderRadius: BorderRadius.circular(16.r),
-                      border: Border.all(
-                        color: scheme.outline.withValues(alpha: 0.35),
-                      ),
-                    ),
-                    child: Column(
-                      children: [
-                        Expanded(
-                          child: Container(
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              color: scheme.surfaceContainerHighest,
-                              borderRadius: BorderRadius.circular(12.r),
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: 8.h),
-                        Container(
-                          width: cardWidth * 0.65,
-                          height: 11.h,
-                          decoration: BoxDecoration(
-                            color: scheme.surfaceContainerHighest,
-                            borderRadius: BorderRadius.circular(4.r),
-                          ),
-                        ),
-                      ],
-                    ),
+        SizedBox(
+          height: _homeBrandListHeight,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: EdgeInsets.symmetric(
+              horizontal: 16.w,
+              vertical: _homeBrandListVerticalPadding,
+            ),
+            itemCount: 4,
+            separatorBuilder: (_, _) => const SizedBox(width: 12),
+            itemBuilder: (_, _) => Shimmer.fromColors(
+              baseColor: scheme.surfaceContainerHighest.withValues(
+                alpha: 0.7,
+              ),
+              highlightColor: scheme.surfaceContainerLowest,
+              child: Container(
+                width: _homeBrandCardWidth,
+                height: _homeBrandCardHeight,
+                decoration: BoxDecoration(
+                  color: scheme.surfaceContainer,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: Colors.grey.withValues(alpha: 0.18),
                   ),
                 ),
               ),
-            );
-          },
+            ),
+          ),
         ),
         SizedBox(height: 10.h),
       ],

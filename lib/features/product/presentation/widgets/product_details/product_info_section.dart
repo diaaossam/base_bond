@@ -206,7 +206,7 @@ class ProductInfoSection extends StatelessWidget {
     }
     final stock = int.tryParse(product.currentStock ?? '0') ?? 0;
     if (stock > 0) {
-      return '${context.localizations.available} ($stock)';
+      return context.localizations.available;
     }
     return context.localizations.notAvailable;
   }

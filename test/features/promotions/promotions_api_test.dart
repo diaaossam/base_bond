@@ -91,9 +91,14 @@ void main() {
   );
 
   test('promotion detail unwraps data', () async {
-    client.body = fixtures['promotionDetails'];
+    final response = fixtures['promotionDetails'] as Map<String, dynamic>;
+    client.body = {
+      ...response,
+      'data': {...response['data'] as Map, 'note': 'While stocks last'},
+    };
     final result = success(await promotions.getPromotionDetails(id: 1));
     expect(result!.title, 'Demo Buy 2 Get 1');
+    expect(result.note, 'While stocks last');
     expect(client.requests.single.uri.path, '/api/v1/promotions/1');
   });
 
@@ -129,10 +134,15 @@ void main() {
       expect(list.data.single.price, 250);
       expect(list.totalDataCount, 5);
       expect(client.requests.last.uri.path, '/api/v1/bundles');
-      client.body = fixtures['bundleDetails'];
+      final response = fixtures['bundleDetails'] as Map<String, dynamic>;
+      client.body = {
+        ...response,
+        'data': {...response['data'] as Map, 'note': 'ملاحظة الباقة'},
+      };
       final detail = success(await promotions.getBundleDetails(id: 8));
       expect(detail!.price, 220);
       expect(detail.components, hasLength(2));
+      expect(detail.note, 'ملاحظة الباقة');
       expect(client.requests.last.uri.path, '/api/v1/bundles/8');
     },
   );

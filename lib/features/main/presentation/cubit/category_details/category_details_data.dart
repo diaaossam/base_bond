@@ -1,32 +1,30 @@
+import 'package:bond/core/bloc/helper/base_state.dart';
 import 'package:bond/core/global_models/generic_model.dart';
+import 'package:bond/features/main/data/models/category_model.dart';
+import 'package:bond/features/product/data/models/request/product_params.dart';
 
 class CategoryDetailsData {
-  final List<GenericModel> subCategoryList;
-  final List<GenericModel> subDivisionList;
-  final GenericModel? selectedSubCategory;
-  final int? selectedSubDivisionId;
+  final BaseState<List<CategoryModel>> catalog;
+  final CategoryModel? category;
+  final BaseState<List<GenericModel>> subcategories;
+  final int? expandedSubcategoryId;
+  final BaseState<List<GenericModel>> divisions;
 
-  CategoryDetailsData({
-    this.subCategoryList = const [],
-    this.subDivisionList = const [],
-    this.selectedSubCategory,
-    this.selectedSubDivisionId,
+  const CategoryDetailsData({
+    this.catalog = const BaseState(),
+    this.category,
+    this.subcategories = const BaseState(),
+    this.expandedSubcategoryId,
+    this.divisions = const BaseState(),
   });
 
-  CategoryDetailsData copyWith({
-    List<GenericModel>? subCategoryList,
-    List<GenericModel>? subDivisionList,
-    GenericModel? selectedSubCategory,
-    int? selectedSubDivisionId,
-    bool clearSelectedSubDivision = false,
-  }) {
-    return CategoryDetailsData(
-      subCategoryList: subCategoryList ?? this.subCategoryList,
-      subDivisionList: subDivisionList ?? this.subDivisionList,
-      selectedSubCategory: selectedSubCategory ?? this.selectedSubCategory,
-      selectedSubDivisionId: clearSelectedSubDivision
-          ? null
-          : (selectedSubDivisionId ?? this.selectedSubDivisionId),
+  ProductParams? productScope({int? subcategoryId, int? divisionId}) {
+    final categoryId = category?.id?.toInt();
+    if (categoryId == null) return null;
+    return ProductParams(
+      categoryId: categoryId,
+      subCategoryId: subcategoryId,
+      divisionId: divisionId,
     );
   }
 }

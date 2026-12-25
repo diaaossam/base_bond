@@ -1,5 +1,7 @@
+import 'package:bond/core/extensions/app_localizations_extension.dart';
+import 'package:bond/core/extensions/color_extensions.dart';
+import 'package:bond/widgets/main_widget/app_text.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class EmptyCategories extends StatelessWidget {
   const EmptyCategories({super.key});
@@ -8,22 +10,15 @@ class EmptyCategories extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
             Icons.category_outlined,
-            size: 80.sp,
-            color: Colors.grey.shade400,
+            size: 48,
+            color: context.colorScheme.onSurfaceVariant,
           ),
-          SizedBox(height: 16.h),
-          Text(
-            'لا توجد أقسام متاحة',
-            style: TextStyle(
-              fontSize: 16.sp,
-              fontWeight: FontWeight.w500,
-              color: Colors.grey.shade600,
-            ),
-          ),
+          const SizedBox(height: 12),
+          AppText.body(text: context.localizations.noCategories),
         ],
       ),
     );

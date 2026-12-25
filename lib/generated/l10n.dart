@@ -1,6 +1,7 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
 import 'intl/messages_all.dart';
 
 // **************************************************************************
@@ -4425,6 +4426,58 @@ class S {
   /// `Try again`
   String get tryAgain {
     return Intl.message('Try again', name: 'tryAgain', desc: '', args: []);
+  }
+
+  /// `Shop All Products`
+  String get shopAllProducts {
+    return Intl.message(
+      'Shop All Products',
+      name: 'shopAllProducts',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Browse divisions`
+  String get browseDivisions {
+    return Intl.message(
+      'Browse divisions',
+      name: 'browseDivisions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hide divisions`
+  String get hideDivisions {
+    return Intl.message(
+      'Hide divisions',
+      name: 'hideDivisions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No categories available`
+  String get noCategories {
+    return Intl.message(
+      'No categories available',
+      name: 'noCategories',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, one{{count} product} other{{count} products}}`
+  String categoryProductCount(int count) {
+    return Intl.plural(
+      count,
+      one: '$count product',
+      other: '$count products',
+      name: 'categoryProductCount',
+      desc: '',
+      args: [count],
+    );
   }
 }
 
